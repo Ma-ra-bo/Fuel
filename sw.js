@@ -1,7 +1,7 @@
 // Fuel service worker: keeps the whole app on the phone for offline use,
 // always tries to load the newest app first, and caches map tiles you've viewed.
-const V='fuel-v20';
-const PRE=['./','./fonts/dm-sans-latin-400-normal.woff2','./fonts/dm-sans-latin-500-normal.woff2','./fonts/dm-sans-latin-700-normal.woff2','./fonts/dm-sans-latin-ext-400-normal.woff2','./fonts/dm-sans-latin-ext-500-normal.woff2','./fonts/dm-sans-latin-ext-700-normal.woff2','./fonts/fraunces-latin-600-normal.woff2','./fonts/fraunces-latin-700-normal.woff2','./fonts/fraunces-latin-ext-600-normal.woff2','./fonts/fraunces-latin-ext-700-normal.woff2','./fonts/ibm-plex-mono-latin-400-normal.woff2','./fonts/ibm-plex-mono-latin-500-normal.woff2','./fonts/ibm-plex-mono-latin-700-normal.woff2','./fonts/ibm-plex-mono-latin-ext-400-normal.woff2','./fonts/ibm-plex-mono-latin-ext-500-normal.woff2','./fonts/ibm-plex-mono-latin-ext-700-normal.woff2','./fonts/quicksand-latin-500-normal.woff2','./fonts/quicksand-latin-700-normal.woff2','./fonts/quicksand-latin-ext-500-normal.woff2','./fonts/quicksand-latin-ext-700-normal.woff2','./fonts/sora-latin-600-normal.woff2','./fonts/sora-latin-700-normal.woff2','./fonts/sora-latin-ext-600-normal.woff2','./fonts/sora-latin-ext-700-normal.woff2','./fonts/space-grotesk-latin-400-normal.woff2','./fonts/space-grotesk-latin-500-normal.woff2','./fonts/space-grotesk-latin-700-normal.woff2','./fonts/space-grotesk-latin-ext-400-normal.woff2','./fonts/space-grotesk-latin-ext-500-normal.woff2','./fonts/space-grotesk-latin-ext-700-normal.woff2','./icons/icon-192.png','./icons/icon-512-maskable.png','./icons/icon-512.png','./index.html','./lib/foods.json','./lib/leaflet/images/layers-2x.png','./lib/leaflet/images/layers.png','./lib/leaflet/images/marker-icon-2x.png','./lib/leaflet/images/marker-icon.png','./lib/leaflet/images/marker-shadow.png','./lib/leaflet/leaflet.css','./lib/leaflet/leaflet.js','./lib/recipes.json','./lib/sakura/arch.svg','./lib/sakura/bottom.svg','./lib/sakura/left.svg','./lib/sakura/over.svg','./lib/sakura/side.svg','./lib/sakura/side2.svg','./lib/sakura/top.svg','./lib/tesseract/core/tesseract-core-lstm.wasm.js','./lib/tesseract/core/tesseract-core-relaxedsimd-lstm.wasm.js','./lib/tesseract/core/tesseract-core-simd-lstm.wasm.js','./lib/tesseract/lang/eng.traineddata.gz','./lib/tesseract/lang/lit.traineddata.gz','./lib/tesseract/tesseract.min.js','./lib/tesseract/worker.min.js','./lib/zxing/zxing.min.js','./manifest.webmanifest'];
+const V='fuel-v21';
+const PRE=['./','./fonts/dm-sans-latin-400-normal.woff2','./fonts/dm-sans-latin-500-normal.woff2','./fonts/dm-sans-latin-700-normal.woff2','./fonts/dm-sans-latin-ext-400-normal.woff2','./fonts/dm-sans-latin-ext-500-normal.woff2','./fonts/dm-sans-latin-ext-700-normal.woff2','./fonts/fraunces-latin-600-normal.woff2','./fonts/fraunces-latin-700-normal.woff2','./fonts/fraunces-latin-ext-600-normal.woff2','./fonts/fraunces-latin-ext-700-normal.woff2','./fonts/ibm-plex-mono-latin-400-normal.woff2','./fonts/ibm-plex-mono-latin-500-normal.woff2','./fonts/ibm-plex-mono-latin-700-normal.woff2','./fonts/ibm-plex-mono-latin-ext-400-normal.woff2','./fonts/ibm-plex-mono-latin-ext-500-normal.woff2','./fonts/ibm-plex-mono-latin-ext-700-normal.woff2','./fonts/quicksand-latin-500-normal.woff2','./fonts/quicksand-latin-700-normal.woff2','./fonts/quicksand-latin-ext-500-normal.woff2','./fonts/quicksand-latin-ext-700-normal.woff2','./fonts/sora-latin-600-normal.woff2','./fonts/sora-latin-700-normal.woff2','./fonts/sora-latin-ext-600-normal.woff2','./fonts/sora-latin-ext-700-normal.woff2','./fonts/space-grotesk-latin-400-normal.woff2','./fonts/space-grotesk-latin-500-normal.woff2','./fonts/space-grotesk-latin-700-normal.woff2','./fonts/space-grotesk-latin-ext-400-normal.woff2','./fonts/space-grotesk-latin-ext-500-normal.woff2','./fonts/space-grotesk-latin-ext-700-normal.woff2','./icons/badge.png','./icons/icon-192.png','./icons/icon-512-maskable.png','./icons/icon-512.png','./index.html','./lib/foods.json','./lib/leaflet/images/layers-2x.png','./lib/leaflet/images/layers.png','./lib/leaflet/images/marker-icon-2x.png','./lib/leaflet/images/marker-icon.png','./lib/leaflet/images/marker-shadow.png','./lib/leaflet/leaflet.css','./lib/leaflet/leaflet.js','./lib/recipes.json','./lib/sakura/arch.svg','./lib/sakura/bottom.svg','./lib/sakura/left.svg','./lib/sakura/over.svg','./lib/sakura/side.svg','./lib/sakura/side2.svg','./lib/sakura/top.svg','./lib/tesseract/core/tesseract-core-lstm.wasm.js','./lib/tesseract/core/tesseract-core-relaxedsimd-lstm.wasm.js','./lib/tesseract/core/tesseract-core-simd-lstm.wasm.js','./lib/tesseract/lang/eng.traineddata.gz','./lib/tesseract/lang/lit.traineddata.gz','./lib/tesseract/tesseract.min.js','./lib/tesseract/worker.min.js','./lib/zxing/zxing.min.js','./manifest.webmanifest','./remind.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='fuel-tiles').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='version')e.source&&e.source.postMessage({version:V})});
@@ -37,3 +37,51 @@ async function trim(c){
   if(trimming)return;trimming=true;
   try{const ks=await c.keys();if(ks.length>MAX_TILES)for(const k of ks.slice(0,ks.length-MAX_TILES))await c.delete(k)}finally{trimming=false}
 }
+
+// ---------- reminders (water and medication) ----------
+importScripts('./remind.js');
+const dbOpen=()=>new Promise((res,rej)=>{const r=indexedDB.open('fuel',1);r.onupgradeneeded=()=>r.result.createObjectStore('docs');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function dbAll(db){return new Promise((res,rej)=>{const out=new Map(),c=db.transaction('docs').objectStore('docs').openCursor();c.onsuccess=()=>{const x=c.result;if(x){out.set(x.key,x.value);x.continue()}else res(out)};c.onerror=()=>rej(c.error)})}
+const dbGet=(db,k)=>new Promise((res,rej)=>{const r=db.transaction('docs').objectStore('docs').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const dbPut=(db,k,v)=>new Promise((res,rej)=>{const t=db.transaction('docs','readwrite');t.objectStore('docs').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)});
+let checking=null;
+async function checkReminders(){
+  if(checking)return checking;
+  checking=(async()=>{
+    if(self.Notification&&Notification.permission!=='granted')return 0;
+    const db=await dbOpen();
+    try{
+      const docs=await dbAll(db),fired=Object.assign({},(docs.get('_fired')||{}).k);
+      const list=FuelRemind.due(docs,Date.now(),fired);
+      for(const n of list)await self.registration.showNotification(n.title,{body:n.body,tag:n.tag,renotify:true,icon:'icons/icon-192.png',badge:'icons/badge.png',data:n.data,actions:n.actions||[],requireInteraction:!!n.requireInteraction,vibrate:[120,60,120]});
+      await dbPut(db,'_fired',{type:'_fired',k:fired});
+      return list.length;
+    }finally{db.close()}
+  })().finally(()=>{checking=null});
+  return checking;
+}
+async function tellPages(msg){(await self.clients.matchAll({type:'window',includeUncontrolled:true})).forEach(c=>c.postMessage(msg))}
+self.addEventListener('message',e=>{
+  const m=e.data||{};
+  if(m.type==='check')e.waitUntil(checkReminders());
+  if(m.type==='test')e.waitUntil(self.registration.showNotification('Fuel reminders are on',{body:'This is what a water reminder will look like.',tag:'test',icon:'icons/icon-192.png',badge:'icons/badge.png',data:{kind:'water'},actions:[{action:'water',title:'+1 glass'}]}));
+});
+self.addEventListener('periodicsync',e=>{if(e.tag==='fuel-remind')e.waitUntil(checkReminders())});
+self.addEventListener('notificationclick',e=>{
+  const n=e.notification,d=n.data||{};n.close();
+  e.waitUntil((async()=>{
+    if(e.action==='water'||e.action==='taken'){
+      const db=await dbOpen();
+      try{
+        const now=Date.now(),day=FuelRemind.ymd(new Date(now));
+        if(e.action==='water'){const h=(await dbGet(db,'h_'+day))||{type:'water',date:day,n:0};await dbPut(db,'h_'+day,{...h,type:'water',date:day,n:(h.n||0)+1,last:now})}
+        else await dbPut(db,'dose_'+now.toString(36)+Math.random().toString(36).slice(2,6),{type:'dose',med:d.id,at:now,date:day});
+      }finally{db.close()}
+      await tellPages({type:'reload'});return;
+    }
+    const url=d.kind==='water'?'./#today':'./#goals/meds';
+    const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+    for(const c of cs){if('focus'in c){c.postMessage({type:'goto',kind:d.kind});return c.focus()}}
+    return self.clients.openWindow(url);
+  })());
+});

@@ -85,8 +85,14 @@ TIPS
 - Barcode lookups need internet, except for products you've scanned before.
 - Label reading: photograph only the nutrition table, close up, flat, in good
   light. Always check the numbers before tapping Add.
-- Reminders: notifications only show while the app is open. Use "Add to
-  calendar" on each medication or appointment for reminders when it's closed.
+- Reminders: Plan > Meds > Water & medication reminders. Tap "Allow
+  notifications" once. Water reminders run every 1-3 hours between the times
+  you pick and stop when you reach your goal. Medication reminders come at the
+  time you set, appointments 1 hour or 1 day before. Buttons on the
+  notification ("+1 glass", "Taken") log it without opening the app.
+  Notifications come while Fuel is open or running in the background. If
+  Android closes it, they wait until you open it again. For reminders you must
+  never miss, use "Add to calendar" too.
 
 Map data (c) OpenStreetMap contributors. Barcode data from Open Food Facts (ODbL).
 Food library: USDA FoodData Central (SR Legacy, public domain) via the TempoLife

@@ -7,6 +7,7 @@
 <meta name="claude:search" content="An offline mobile calorie, activity and weight tracker app with GPS route maps. Log foods with calories and protein, or photograph a nutrition label to fill them in automatically, log workouts like running, cycling and pull-ups with estimated calories burned, pace and personal bests, tap water glasses, record weigh-ins and see a weight trend chart against a goal. A bold tomato-red header holds a ring showing calories left today, with tabs for Today, Weight and Goals, like a simple food diary or diet log.">
 <meta name="theme-color" content="#e2452b">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="remind.js"></script>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="lib/leaflet/leaflet.css">
@@ -47,6 +48,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.tog{display:flex!important;gap:10px;align-items:center;font-size:15px;color:var(--ink)}.tog input{width:22px!important;height:22px!important;min-height:22px!important;flex:none;accent-color:var(--tom);margin:0}.linkbtn{all:unset;cursor:pointer;color:var(--mute);font-weight:600}.linkbtn:focus-visible{outline:2px solid var(--sun)}
+
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 h1,h2{font-family:var(--fh);line-height:1.1;margin:0}
 h2{font-size:20px;margin:28px 0 12px}
@@ -451,7 +454,7 @@ details.card[open]>summary{margin-bottom:12px}
       <p class="note" id="rcTot"></p>
       <button type="button" class="primary" id="rcSave" style="width:100%;margin-top:8px">Save meal</button>
     </details>
-    <div class="card"><h3 class="ct">Water <small id="waterTxt"></small></h3><div class="water" id="water"></div></div>
+    <div class="card"><h3 class="ct">Water <small id="waterTxt"></small></h3><div class="water" id="water"></div><button type="button" class="linkbtn" id="waterRem" style="margin-top:10px;font-size:13px">🔔 <span id="waterRemTxt">Set water reminders</span></button></div>
   </div>
 
   <div class="subp" data-sub="week" hidden>
@@ -710,10 +713,26 @@ details.card[open]>summary{margin-bottom:12px}
   </div>
 
   <div class="subp" data-sub="meds" hidden>
-    <div class="card"><h3 class="ct">Medications &amp; appointments</h3><div id="medList"></div>
-      <button type="button" class="ghostbtn" id="notifBtn" style="width:100%;margin-top:10px">Allow reminder notifications</button>
-      <p class="note" id="notifNote">Notifications only appear while the app is open. For reminders when it's closed, tap "Add to calendar" on each item, and your phone's calendar will remind you.</p>
+    <div class="card" id="remCard"><h3 class="ct">Water &amp; medication reminders <small id="remState"></small></h3>
+      <div id="remPerm" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="primary" id="notifBtn" style="flex:1">Allow notifications</button><button type="button" class="ghostbtn" id="remTest" style="flex:1">Send a test</button></div>
+      <p class="note" id="remBlocked" hidden>Notifications are blocked for Fuel. Turn them on in your phone’s Settings › Apps › Fuel › Notifications, then come back.</p>
+      <label class="tog" style="margin-top:16px"><input type="checkbox" id="rwOn"> <b>Water reminders</b></label>
+      <div class="form2" id="rwOpts" style="margin-top:8px">
+        <label>Every<select id="rwEvery"><option value="60">1 hour</option><option value="90">1½ hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></label>
+        <label>From<input type="time" id="rwFrom" value="08:00"></label>
+        <label>Until<input type="time" id="rwTo" value="21:00"></label>
+        <label class="full tog"><input type="checkbox" id="rwStop" checked> Stop once I reach my water goal</label>
+        <p class="note full" id="rwTimes" style="margin:0"></p>
+      </div>
+      <label class="tog" style="margin-top:16px"><input type="checkbox" id="rmOn" checked> <b>Medication reminders</b></label>
+      <label style="display:block;margin-top:8px">Appointments and blood tests<select id="rmAppt"><option value="0">Remind me at the time</option><option value="1h">1 hour before</option><option value="1d">The day before and 1 hour before</option></select></label>
+      <p class="note">Each notification has a button, so you can log a glass of water or mark a dose as taken without opening the app.</p>
+      <details style="margin-top:6px"><summary style="font-size:14px;font-weight:600">When do notifications arrive?</summary>
+        <p class="note">Fuel sends them while it’s open or running in the background. Android may stop it after you swipe it away or after a while unused. Then reminders wait until you open Fuel again; some phones also wake it now and then. For reminders you must never miss, add them to your calendar too. Your calendar app alerts you even when Fuel is closed.</p>
+        <button type="button" class="ghostbtn" id="rwIcs" style="width:100%">Add water reminders to calendar</button>
+      </details>
     </div>
+    <div class="card"><h3 class="ct">Medications &amp; appointments</h3><div id="medList"></div></div>
     <details class="card" id="medAddCard"><summary id="medAddSum">Add medication or appointment</summary>
       <form id="medForm" class="form2" autocomplete="off">
         <label class="full">Name<input id="mdName" required maxlength="60" placeholder="e.g. Estradiol gel, Testosterone injection, Blood test"></label>
@@ -1128,7 +1147,7 @@ document.addEventListener('click',e=>{
   const r=e.target.closest('[data-rec]');
   if(r&&store){const f=$('#recent')._rec[+r.dataset.rec];logFood({...f,meal:curMeal},f.name+' added');return}
   const w=e.target.closest('[data-w]');
-  if(w&&store){const i=+w.dataset.w,cur=(docs.get('h_'+view.date)||{}).n||0,n=cur===i+1?i:i+1;store.set('h_'+view.date,{type:'water',date:view.date,n});return}
+  if(w&&store){const i=+w.dataset.w,cur=(docs.get('h_'+view.date)||{}).n||0,n=cur===i+1?i:i+1;store.set('h_'+view.date,{type:'water',date:view.date,n,last:n>cur?Date.now():(docs.get('h_'+view.date)||{}).last});return}
   const rg=e.target.closest('#ranges button');
   if(rg){view.range=+rg.dataset.r;renderWeight(S())}
 });
@@ -2585,7 +2604,7 @@ function renderMeds(){
   const D=all('dose').map(([id,d])=>({id,...d})).sort((a,b)=>b.at-a.at).slice(0,40);
   $('#medLog').innerHTML=D.length?D.map(d=>{const m=docs.get(d.med);return`<li><span class="nm">${esc(m?m.name:'Removed item')}<div class="muted" style="font-size:13px">${esc(dayName(ymd(new Date(d.at))))} ${esc(hm(d.at))}</div></span><button class="del" data-del="${esc(d.id)}" aria-label="Remove">×</button></li>`}).join(''):'<li class="empty">Nothing logged yet.</li>';
   const perm='Notification'in window?Notification.permission:'unsupported';
-  $('#notifBtn').hidden=perm!=='default';
+  renderRem();
 }
 $('#mdSched').addEventListener('change',()=>{$('#mdEveryL').hidden=$('#mdSched').value!=='every'});
 $('#medForm').addEventListener('submit',e=>{
@@ -2615,16 +2634,46 @@ function icsDownload(id,m){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=`${m.name.replace(/[^\w\- ]+/g,'').trim()||'reminder'}.ics`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
   toast('Open the downloaded file to add it to your calendar');
 }
-$('#notifBtn').addEventListener('click',async()=>{try{await Notification.requestPermission()}catch(e){}renderMeds()});
-function checkDue(){
-  if(!('Notification'in window)||Notification.permission!=='granted')return;
-  let seen={};try{seen=JSON.parse(localStorage.getItem('fuel.notified')||'{}')}catch(e){}
-  all('med').forEach(([id,m])=>{const t=nextDue({id,...m});if(t==null||t>Date.now()||Date.now()-t>6*3600000)return;const k=id+'@'+t;if(seen[k])return;seen[k]=1;
-    const body=(m.kind==='appt'||m.kind==='blood'?'Coming up: ':'Due now: ')+m.name;
-    navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification('Fuel reminder',{body,tag:k,icon:'icons/icon-192.png'})).catch(()=>{try{new Notification('Fuel reminder',{body})}catch(_){}})});
-  try{localStorage.setItem('fuel.notified',JSON.stringify(seen))}catch(e){}
+$('#notifBtn').addEventListener('click',async()=>{try{await Notification.requestPermission()}catch(e){}renderMeds();if(Notification.permission==='granted'){bgSync();remCheck();toast('Notifications are on')}});
+/* ---------- water & medication reminders (notifications sent by the service worker) ---------- */
+const RD=()=>FuelRemind.settings(docs);
+function saveRem(){if(!store)return;
+  const r={type:'remind',water:{on:$('#rwOn').checked,every:+$('#rwEvery').value,from:$('#rwFrom').value||'08:00',to:$('#rwTo').value||'21:00',stop:$('#rwStop').checked},meds:$('#rmOn').checked,appt:$('#rmAppt').value};
+  store.set('remind',r);if(r.water.on||r.meds)askNotif();bgSync();remCheck();}
+async function askNotif(){if('Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}renderRem();if(Notification.permission==='granted'){bgSync();remCheck()}}}
+function renderRem(){
+  if(!$('#remCard'))return;
+  const r=RD(),perm='Notification'in window?Notification.permission:'unsupported',a=document.activeElement;
+  if(!(a&&$('#remCard').contains(a)&&a.tagName!=='BUTTON')){
+    $('#rwOn').checked=r.water.on;$('#rwEvery').value=String(r.water.every);$('#rwFrom').value=r.water.from;$('#rwTo').value=r.water.to;$('#rwStop').checked=r.water.stop;$('#rmOn').checked=r.meds!==false;$('#rmAppt').value=r.appt;}
+  $('#rwOpts').hidden=!$('#rwOn').checked;
+  const sl=FuelRemind.waterSlots(r.water).map(m=>pad(Math.floor(m/60))+':'+pad(m%60));
+  $('#rwTimes').textContent=sl.length?`${sl.length} reminder${sl.length===1?'':'s'} a day: ${sl.join(', ')}`:'No reminder times between those hours.';
+  $('#notifBtn').hidden=perm!=='default';$('#remTest').hidden=perm!=='granted';$('#remBlocked').hidden=perm!=='denied';
+  $('#remState').textContent=perm==='granted'?'notifications on':perm==='denied'?'notifications blocked':perm==='unsupported'?'not supported in this browser':'';
+  const ev=r.water.every;$('#waterRemTxt').textContent=r.water.on?`Water reminders every ${ev%60?ev/60+' h':ev/60+(ev===60?' hour':' hours')}`:'Set water reminders';
 }
-setInterval(checkDue,60000);
+function swPost(m){if(!('serviceWorker'in navigator))return false;navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage(m)).catch(()=>{});return true}
+function remCheck(){if(!('Notification'in window)||Notification.permission!=='granted')return;swPost({type:'check'})}
+async function bgSync(){try{const r=await navigator.serviceWorker.ready;if(!('periodicSync'in r))return;const R=RD(),on=R.water.on||R.meds!==false;
+  if(!on){await r.periodicSync.unregister('fuel-remind');return}
+  const st=await navigator.permissions.query({name:'periodic-background-sync'});if(st.state==='granted')await r.periodicSync.register('fuel-remind',{minInterval:15*60000})}catch(e){}}
+$('#remCard').addEventListener('change',e=>{if(e.target.closest('input,select')){saveRem();renderRem()}});
+$('#remTest').addEventListener('click',()=>{swPost({type:'test'});toast('Test sent. It should pop up in a moment.')});
+$('#waterRem').addEventListener('click',()=>{location.hash='#goals';goSub('goals','meds');setTimeout(()=>$('#remCard').scrollIntoView({behavior:'smooth',block:'start'}),150)});
+function saveIcs(name,ics){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Open the downloaded file to add it to your calendar')}
+$('#rwIcs').addEventListener('click',()=>{
+  const sl=FuelRemind.waterSlots(RD().water);if(!sl.length){toast('No reminder times set');return}
+  const d=new Date(),ds=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`,now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ev=sl.map(m=>['BEGIN:VEVENT',`UID:fuel-water-${m}@fuel`,`DTSTAMP:${now}`,`DTSTART:${ds}T${pad(Math.floor(m/60))}${pad(m%60)}00`,'DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Drink a glass of water','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Drink a glass of water','TRIGGER:PT0M','END:VALARM','END:VEVENT'].join('\r\n'));
+  saveIcs('Water reminders.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fuel//EN',...ev,'END:VCALENDAR'].join('\r\n'));
+});
+if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',async e=>{const m=e.data||{};
+  if(m.type==='reload'&&store===phone){try{docs=await IDB.all();render()}catch(_){}}
+  if(m.type==='goto'){if(m.kind==='water')location.hash='#today';else{location.hash='#goals';goSub('goals','meds')}}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')remCheck()});
+setInterval(remCheck,60000);setTimeout(()=>{remCheck();bgSync()},3000);
+
 
 /* ---------- measured maintenance (adaptive TDEE) ---------- */
 function adaptive(){
@@ -2682,7 +2731,7 @@ function renderWeek(){
 }
 
 /* ---------- routing ---------- */
-function route(){const h=location.hash.slice(1);view.tab=TABS.includes(h)?h:'today';render();if(view.tab==='goals')fillGoals();if(view.tab==='weight')draw()}
+function route(){const[h,sub]=location.hash.slice(1).split('/');view.tab=TABS.includes(h)?h:'today';if(sub&&TABS.includes(h))goSub(h,sub);render();if(view.tab==='goals')fillGoals();if(view.tab==='weight')draw()}
 addEventListener('hashchange',route);
 
 /* ---------- app updates ---------- */
