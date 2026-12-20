@@ -251,6 +251,16 @@ details.card summary{cursor:pointer;font-weight:700;min-height:28px}
 #estOut{background:var(--chip);border-radius:var(--rs);padding:12px;font-size:15px}
 </style>
 <style>
+.fsearch input[type=search]{font-size:16px;min-height:50px}
+.fsres{list-style:none;margin:6px 0 0;padding:0;max-height:52vh;overflow:auto;border:var(--bw) solid var(--line);border-radius:var(--rs);background:var(--card)}
+.fsres li{border-bottom:1px solid var(--line)}.fsres li:last-child{border:0}
+.fsres li.empty{padding:12px;color:var(--mute);font-size:14px}
+.fsres button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 12px;cursor:pointer;min-height:48px}
+.fsres button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.fsres .nm{font-size:15px;line-height:1.3}.fsres small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.fsres .kc{text-align:end;font-weight:700;white-space:nowrap}
+.fspick{margin-top:10px;padding:14px;border-radius:var(--rs);background:var(--soft)}
+.fspick .ghostbtn{background:var(--card);border:var(--bw) solid var(--line)}
 .subnav{display:flex;gap:6px;margin:18px 0 4px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .subnav::-webkit-scrollbar{display:none}
 .subnav button{flex:1 1 auto;min-height:42px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:500;font-size:14px;padding:0 12px;white-space:nowrap;border:var(--bw) solid transparent}
@@ -304,6 +314,22 @@ details.card[open]>summary{margin-bottom:12px}
   <div class="subp" data-sub="log">
     <div class="card" id="scanCard">
       <h3 class="ct">Add food</h3>
+      <div class="fsearch">
+        <input id="fsQ" type="search" placeholder="Search foods, e.g. chicken thigh raw" autocomplete="off" enterkeyhint="search" aria-label="Search the food library">
+        <ul class="fsres" id="fsRes" hidden></ul>
+        <div id="fsPick" hidden class="fspick">
+          <b id="fsName" style="display:block;font-size:16px"></b>
+          <div class="muted" id="fsPer" style="font-size:13px;margin:4px 0 10px"></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <label style="display:flex;align-items:center;gap:6px;font-weight:700"><input id="fsG" type="number" inputmode="decimal" min="0" max="5000" step="1" value="100" style="width:100px;font-size:20px;font-weight:700;text-align:center">g</label>
+            <button type="button" class="ghostbtn" data-fsg="-10" aria-label="10 g less" style="min-width:44px">−10</button><button type="button" class="ghostbtn" data-fsg="+10" aria-label="10 g more" style="min-width:44px">+10</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="chip" data-fsg="50">50 g</button><button type="button" class="chip" data-fsg="100">100 g</button><button type="button" class="chip" data-fsg="150">150 g</button><button type="button" class="chip" data-fsg="200">200 g</button><button type="button" class="chip" data-fsg="250">250 g</button></div>
+          <div id="fsOut" style="font-size:17px;margin:12px 0"></div>
+          <div style="display:flex;gap:8px"><button type="button" class="primary" id="fsAdd" style="flex:1">Add to today</button><button type="button" class="ghostbtn" id="fsRate">Rate</button><button type="button" class="ghost" id="fsCancel">Cancel</button></div>
+        </div>
+        <p class="muted" style="font-size:12px;margin:6px 0 12px">Library of about 7,600 foods per 100 g, mostly from USDA FoodData Central. Or scan a pack:</p>
+      </div>
       <div class="btnrow">
         <button type="button" class="scanbtn" id="bcBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M16 6v12M20 6v12"/></svg>Scan barcode</button>
         <label class="scanbtn button" id="scanLbl" role="button" tabindex="0" style="border-radius:var(--rs);font-weight:700;cursor:pointer">
@@ -1587,6 +1613,67 @@ function showLabel(r,src){
   applyAmount();
 }
 
+/* ---------- food library (USDA / TempoLife) ---------- */
+let FOODS=null,FCATS=[],fsPick=null,fsTimer=0;
+async function loadFoods(){if(FOODS)return FOODS;const r=await fetch('lib/foods.json');const j=await r.json();FCATS=j.cats;FOODS=j.foods.map(a=>({n:a[0],c:a[1],k:a[2],p:a[3],cb:a[4],f:a[5],fi:a[6],su:a[7],sf:a[8],sa:a[9],l:a[0].toLowerCase()}));return FOODS}
+const FS_BRAND=/^(kfc|popeyes|mcdonald|burger king|wendy|taco bell|subway|domino|pizza hut|papa john|little caesars|fast foods?|restaurant|school lunch|babyfood|carl's|jack in the box|dairy queen|denny|applebee|olive garden|chick-fil-a|sonic|arby)/;
+function searchFoods(q){
+  const ws=q.toLowerCase().split(/[\s,]+/).filter(Boolean).map(w=>w.length>3?w.replace(/(oes|es|s)$/,m=>m==='oes'?'o':''):w);
+  if(!ws.length)return[];
+  const cook=/cook|roast|fri|fry|boil|grill|bak|stew|steam|brais|smok/.test(q);
+  const res=[];
+  for(const f of FOODS){
+    let s=0,ok=true;
+    for(const w of ws){
+      let i=-1,best=9;
+      for(let j=f.l.indexOf(w);j>=0;j=f.l.indexOf(w,j+1)){const st=j===0||/[\s,(\-]/.test(f.l[j-1]),en=!/[a-z]/.test(f.l[j+w.length]||'');const sc=(st?0:3)+(en?0:1.5);if(sc<best){best=sc;i=j}}
+      if(i<0){ok=false;break}s+=best+(i===0?0:.5);
+    }
+    if(!ok)continue;
+    const extra=(f.l.match(/[a-z]{3,}/g)||[]).filter(x=>!ws.some(w=>x.startsWith(w))&&!/^(raw|fresh|whole|plain|regular)$/.test(x)).length;
+    s+=extra*.6+f.l.length/60;
+    if(FS_BRAND.test(f.l))s+=8;
+    if(!cook&&/\braw\b/.test(f.l))s-=1.5;
+    res.push([s,f]);
+  }
+  return res.sort((a,b)=>a[0]-b[0]).slice(0,30).map(x=>x[1]);
+}
+function fsRender(){
+  const q=$('#fsQ').value.trim();
+  if(q.length<2){$('#fsRes').innerHTML='';$('#fsRes').hidden=true;return}
+  if(!FOODS){$('#fsRes').hidden=false;$('#fsRes').innerHTML='<li class="empty">Loading food library…</li>';loadFoods().then(fsRender).catch(()=>{$('#fsRes').innerHTML='<li class="empty">Couldn’t load the food library.</li>'});return}
+  const r=searchFoods(q);$('#fsRes').hidden=false;
+  $('#fsRes').innerHTML=r.length?r.map(f=>`<li><button type="button" data-fi="${FOODS.indexOf(f)}"><span class="nm">${esc(f.n)}<small>${esc(FCATS[f.c]||'')}</small></span><span class="kc">${esc(fmt(f.k))}<small>kcal · ${esc(w1(f.p))} g P</small></span></button></li>`).join('')
+    :'<li class="empty">No matches. Try fewer or different words, for example “chicken thigh” or “oats”.</li>';
+}
+$('#fsQ').addEventListener('input',()=>{clearTimeout(fsTimer);fsTimer=setTimeout(fsRender,150)});
+$('#fsQ').addEventListener('focus',()=>{loadFoods().catch(()=>{})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fi]');if(!b||!FOODS)return;fsOpen(FOODS[+b.dataset.fi])});
+function fsOpen(f){
+  fsPick=f;$('#fsRes').hidden=true;$('#fsPick').hidden=false;
+  $('#fsName').textContent=f.n;
+  const bits=[`${fmt(f.k)} kcal`,`${w1(f.p)} g protein`];if(f.cb!=null)bits.push(`${w1(f.cb)} g carbs`);if(f.f!=null)bits.push(`${w1(f.f)} g fat`);
+  $('#fsPer').textContent='Per 100 g: '+bits.join(' · ');
+  $('#fsG').value=100;fsCalc();
+}
+function fsCalc(){if(!fsPick)return;const g=Math.max(0,+$('#fsG').value||0);$('#fsOut').innerHTML=`<b>${fmt(fsPick.k*g/100)}</b> kcal · <b>${w1(fsPick.p*g/100)}</b> g protein`}
+$('#fsG').addEventListener('input',fsCalc);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fsg]');if(!b)return;const v=b.dataset.fsg;$('#fsG').value=/^[+-]/.test(v)?Math.max(0,(+$('#fsG').value||0)+ +v):v;fsCalc()});
+function fsClose(){fsPick=null;$('#fsPick').hidden=true}
+$('#fsCancel').addEventListener('click',fsClose);
+$('#fsAdd').addEventListener('click',()=>{
+  if(!fsPick||!store)return;const g=Math.round(+$('#fsG').value||0);if(!g){toast('Enter how many grams');return}
+  const nm=(fsPick.n.length>70?fsPick.n.slice(0,68)+'…':fsPick.n)+` (${g} g)`,id=uid('f_');
+  store.set(id,{type:'food',date:view.date,name:nm,kcal:Math.round(fsPick.k*g/100),protein:Math.round(fsPick.p*g/10)/10,t:Date.now()});
+  toast(`Added ${g} g`,()=>store.del(id));fsClose();$('#fsQ').value='';fsRender();
+});
+$('#fsRate').addEventListener('click',()=>{
+  if(!fsPick)return;const f=fsPick,cat=FCATS[f.c]||'';
+  const whole=/Vegetables|Fruit|Legumes/.test(cat)&&!/juice|canned in (heavy )?syrup|dried|fried|chips|candied/i.test(f.n);
+  const L={name:f.n,base:'g',kcal_100:f.k,protein_100:f.p,nut:{kj:f.k*4.184,sugars:f.su,sat:f.sf,salt:f.sa,fibre:f.fi,fvl:whole?100:0},drink:cat==='Drinks'};
+  scanMode='rate';openRate();showRating(L,'library');
+});
+
 /* ---------- food rating (Nutri-Score 2023, general foods) ---------- */
 let scanMode='add';
 const smsg=t=>{$(scanMode==='rate'?'#rateMsg':'#scanMsg').textContent=t};
@@ -1615,7 +1702,7 @@ function showRating(L,src){
   const missing=[['energy',kj],['sugars',n.sugars],['saturated fat',n.sat],['salt',n.salt],['protein',L.protein_100]].filter(([,v])=>v==null).map(([k])=>k);
   let h=`<div style="font:700 18px var(--fh);margin-bottom:10px">${esc(L.name||'This food')}</div>`;
   h+=`<div style="display:flex;gap:4px;align-items:center;margin-bottom:8px">${'ABCDE'.split('').map(x=>`<div style="flex:${x===g?1.6:1};height:${x===g?64:44}px;border-radius:${x===g?14:8}px;background:${NSC[x]};color:${x==='C'?'#222':'#fff'};display:grid;place-items:center;font:700 ${x===g?34:18}px var(--fh);opacity:${!g||x===g?1:.45}">${x}</div>`).join('')}</div>`;
-  if(g)h+=`<p style="margin:0 0 12px;font-size:15px"><b>Nutri-Score ${g}.</b> ${{A:'Very good nutritional quality.',B:'Good nutritional quality.',C:'Average. Fine in normal portions.',D:'Poor. Best as an occasional food.',E:'Very poor. Keep it to small, occasional portions.'}[g]} ${L.offGrade?'Official grade from Open Food Facts.':'Calculated from the label with the 2023 Nutri-Score rules.'}</p>`;
+  if(g)h+=`<p style="margin:0 0 12px;font-size:15px"><b>Nutri-Score ${g}.</b> ${{A:'Very good nutritional quality.',B:'Good nutritional quality.',C:'Average. Fine in normal portions.',D:'Poor. Best as an occasional food.',E:'Very poor. Keep it to small, occasional portions.'}[g]} ${L.offGrade?'Official grade from Open Food Facts.':src==='library'?'Calculated from the food library’s nutrient data with the 2023 Nutri-Score rules.':'Calculated from the label with the 2023 Nutri-Score rules.'}</p>`;
   else h+=`<p style="margin:0 0 12px;font-size:15px">${drink?'Drinks are rated on a separate Nutri-Score scale. Scan the barcode to get the official grade.':`Not enough data for a grade. Missing: ${esc(missing.join(', '))}. Try the barcode, or a clearer photo of the whole table.`}</p>`;
   const rows=[['Energy',kj!=null?`${fmt(kj/4.184)} kcal`:'–',ours?ours.parts.E:null,10,1],['Sugars',n.sugars!=null?w1(n.sugars)+' g':'–',ours?ours.parts.Su:null,15,1],['Saturated fat',n.sat!=null?w1(n.sat)+' g':'–',ours?ours.parts.Sf:null,10,1],['Salt',n.salt!=null?(Math.round(n.salt*100)/100)+' g':'–',ours?ours.parts.Sa:null,20,1],['Protein',L.protein_100!=null?w1(L.protein_100)+' g':'–',ours?(ours.pc?ours.parts.Pr:0):null,7,0],['Fibre',n.fibre!=null?w1(n.fibre)+' g':'not listed',ours?ours.parts.Fi:null,5,0]];
   h+=`<div class="card" style="margin:0 0 12px"><h3 class="ct">Per 100 ${esc(L.base||'g')} <small>${ours?'points':''}</small></h3>${rows.map(([k,v,p,mx,bad])=>`<div style="display:grid;grid-template-columns:110px minmax(0,1fr) 72px;gap:8px;align-items:center;padding:5px 0;font-size:14px"><span>${k}</span><div style="height:8px;border-radius:8px;background:var(--soft);overflow:hidden">${p!=null?`<i style="display:block;height:100%;width:${p/mx*100}%;background:${bad?'#ee8100':'#038141'}"></i>`:''}</div><span style="text-align:end"><b>${esc(v)}</b></span></div>`).join('')}

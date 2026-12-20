@@ -1,54 +1,80 @@
-FUEL: calorie, activity and weight tracker (offline Android web app)
-====================================================================
+FUEL: calorie, activity and body tracker (offline Android web app)
+==================================================================
 
-What's inside (4 tabs, each with sub-tabs)
-- TODAY: Log food (barcode scan via Open Food Facts, offline label reading, quick re-add)
-  and Week (7-day summary, calories per day, measured maintenance calories)
-- ACTIVITY: Start live workouts (GPS routes for outdoor sports, rep counter,
-  gym sets with weight/reps and a rest timer), History, Records (PBs, gym 1-rep max)
-- BODY: Weight trend, Body fat with calipers, tape Measurements, Progress photos
-- PLAN: Goals and profile (incl. trans profiles and hormone start date),
-  Training plans, Meds (schedule, dose log, calendar reminders), Settings (themes, backup)
-- All data is saved on the phone only (IndexedDB). Use Plan > Settings > Backup.
+WHAT'S INSIDE (4 tabs, each with sub-tabs)
+- TODAY
+  Log food: search a library of ~7,600 foods (raw ingredients included) and
+  enter grams, scan a barcode (Open Food Facts), or read a nutrition label on
+  the phone. Quick re-add of recent foods, water.
+  Rate a food: Nutri-Score A-E for a barcode or label, without logging it.
+  Week: 7-day summary, calories per day, measured maintenance calories.
+- ACTIVITY
+  Start: pick a workout from the dropdown and tap Start. GPS route map for
+  outdoor sports, rep counter, gym sets (exercise, weight, reps) with a rest timer.
+  History, Records (personal bests, gym 1-rep max).
+- BODY
+  Weight trend, Body fat with calipers (with diagram), tape Measurements
+  (with diagram), Progress photos with before/after.
+- PLAN
+  Goals: weekly weigh-in, profile (incl. trans profiles and hormone start date),
+  body goal, measured maintenance. Training plans. Meds (schedule, dose log,
+  calendar reminders). Settings (themes, backup).
+- All data is saved on the phone only. Use Plan > Settings > Backup now and then.
 
 WHY IT NEEDS HOSTING
-Android only lets a web app use GPS and work offline when it's opened from an
-https:// address. Opening index.html straight from your phone's files won't work.
-Free hosting takes about 5 minutes. After the first load, the app works offline.
+Android only lets a web app use GPS, the camera and offline mode when it's
+opened from an https:// address. Opening index.html straight from your phone's
+files won't work. Free hosting takes about 5 minutes, and you do it once.
 
-OPTION A: GitHub Pages (free, permanent)
-1. On a computer, make a free account at github.com.
-2. Click "+" > "New repository", name it e.g. fuel, set Public, Create.
-3. Click "uploading an existing file". Unzip fuel-app.zip and drag EVERYTHING
-   inside the fuel-app folder (index.html, sw.js, lib, fonts, icons, ...) into the page.
-   Click "Commit changes".
+STEP 1: PUT IT ONLINE (on a computer)
+
+Option A: GitHub Pages (free, permanent)
+1. Make a free account at github.com.
+2. Click "+" (top right) > "New repository". Name it fuel, choose Public, Create.
+3. Click "uploading an existing file". Unzip fuel-app.zip, open the fuel-app
+   folder, select EVERYTHING inside it (index.html, sw.js, manifest.webmanifest,
+   README.txt and the folders lib, fonts, icons) and drag it all onto the page.
+   Wait until every file is listed, then click "Commit changes".
 4. Go to Settings > Pages. Under "Branch" pick "main" and "/ (root)", Save.
-5. After 1-2 minutes your app is at https://YOUR-NAME.github.io/fuel/
+5. After 1-2 minutes your app is at https://YOUR-GITHUB-NAME.github.io/fuel/
 
-OPTION B: Netlify Drop (free account)
-1. On a computer, go to app.netlify.com/drop and sign up for free.
+Option B: Netlify Drop
+1. Go to app.netlify.com/drop and sign up for free.
 2. Drag the unzipped fuel-app folder onto the page. You get an https:// link.
 
-INSTALL ON THE PHONE
+STEP 2: INSTALL ON THE PHONE
 1. Open the link in Chrome on your Android phone.
 2. Chrome menu (three dots) > "Add to Home screen" > "Install".
-   Allow the camera when you first scan a barcode.
 3. Open Fuel from the home screen. It runs full screen like a normal app.
-4. The first time you track, allow location ("While using the app").
-5. Scan a label once while online. After that it works offline too.
+4. First setup: Plan > Goals > add your weekly weigh-in and "About you",
+   then set your goals. Plan > Settings to pick a theme.
+5. Allow the camera the first time you scan, and location ("While using the
+   app") the first time you track with GPS.
+6. Read one label while online. After that, label reading works offline too.
 
-WANT A REAL .APK FILE?
-Once it's hosted (step above), go to pwabuilder.com, paste your link,
-then "Package for stores" > Android > "Download". You get an APK you can
-install (allow "Install unknown apps" for your browser/files app). Free.
+WANT A REAL .APK FILE? (optional)
+Once it's hosted, go to pwabuilder.com, paste your link, then
+"Package for stores" > Android > "Download". You get an APK you can install
+(allow "Install unknown apps" for your browser or files app). Free.
+
+UPDATING LATER
+Upload the new files to the same place (GitHub: "Add file" > "Upload files",
+replace them, Commit). Close and reopen the app twice to get the new version.
+Your data stays on the phone.
 
 TIPS
+- Calories burned use your latest weigh-in. Weigh in once a week (Plan > Goals).
 - GPS: keep the screen on and the app open while tracking (it keeps the screen
-  awake automatically). If the app is reloaded mid-workout, it restores the workout.
-- Maps need internet. Areas you've already viewed are cached for offline use.
-  Your route always records, even without a map.
-- Calorie burn is an estimate. Log your weight first, since it's used in the formula.
-- Label scanning: photograph only the nutrition table, close up, flat, good light.
-  Always check the numbers before tapping Add.
+  awake). If the app reloads mid-workout, it restores the workout.
+- Maps need internet. Areas you've viewed are cached for offline use. Your
+  route always records, even without a map.
+- Barcode lookups need internet, except for products you've scanned before.
+- Label reading: photograph only the nutrition table, close up, flat, in good
+  light. Always check the numbers before tapping Add.
+- Reminders: notifications only show while the app is open. Use "Add to
+  calendar" on each medication or appointment for reminders when it's closed.
 
-Map data © OpenStreetMap contributors. Uses Leaflet (BSD-2) and Tesseract.js (Apache-2.0).
+Map data (c) OpenStreetMap contributors. Barcode data from Open Food Facts (ODbL).
+Food library: USDA FoodData Central (SR Legacy, public domain) via the TempoLife
+food dataset (tempolife.app), CC-BY-4.0.
+Uses Leaflet (BSD-2), Tesseract.js (Apache-2.0) and ZXing (Apache-2.0).

@@ -1,6 +1,6 @@
 // Fuel service worker: keeps the whole app on the phone for offline use,
 // and caches map tiles you've viewed.
-const V='fuel-v13';
+const V='fuel-v14';
 const PRE=[
 "./",
 "./fonts/dm-sans-latin-400-normal.woff2",
@@ -33,6 +33,7 @@ const PRE=[
 "./icons/icon-512-maskable.png",
 "./icons/icon-512.png",
 "./index.html",
+"./lib/foods.json",
 "./lib/leaflet/images/layers-2x.png",
 "./lib/leaflet/images/layers.png",
 "./lib/leaflet/images/marker-icon-2x.png",
