@@ -3,22 +3,28 @@ FUEL: calorie, activity and body tracker (offline Android web app)
 
 WHAT'S INSIDE (4 tabs, each with sub-tabs)
 - TODAY
-  Log food: search a library of ~7,600 foods (raw ingredients included) and
-  enter grams or household units (slice, cup, ml, tbsp, piece...), scan a barcode (Open Food Facts), or read a nutrition label on
+  Log food into Breakfast / Lunch / Dinner / Snacks (copy yesterday's meal in
+  one tap). Search a library of ~7,600 foods (raw ingredients included) and
+  enter grams or household units (slice, cup, ml, tbsp, piece...), star
+  favourites, save meals and recipes, scan a barcode (Open Food Facts), or read a nutrition label on
   the phone. Quick re-add of recent foods, water.
   Rate a food: Nutri-Score A-E for a barcode or label, without logging it.
+  Protein, carbs, fat and fibre tracked against targets.
   Week: 7-day summary, calories per day, measured maintenance calories.
 - ACTIVITY
   Start: pick a workout from the dropdown and tap Start. GPS route map for
-  outdoor sports, rep counter, gym sets (exercise, weight, reps) with a rest timer.
+  outdoor sports, rep counter, gym sets (exercise, weight, reps) with a rest timer,
+  templates, and optional Bluetooth heart-rate monitor for better calorie numbers.
+  Home: bodyweight and resistance-band routines with how-to for every exercise.
   History, Records (personal bests, gym 1-rep max).
 - BODY
-  Weight trend, Body fat with calipers (with diagram), tape Measurements
+  Weight trend, Progress charts with a goal-date estimate, Body fat with calipers (with diagram), tape Measurements
   (with diagram), Progress photos with before/after.
 - PLAN
   Goals: weekly weigh-in, profile (incl. trans profiles and hormone start date),
   body goal, measured maintenance. Training plans. Meds (schedule, dose log,
-  calendar reminders). Settings (themes, backup).
+  calendar reminders). Settings (themes, evening summary and weigh-in
+  reminders, updates, backup).
 - All data is saved on the phone only. Use Plan > Settings > Backup now and then.
 
 WHY IT NEEDS HOSTING

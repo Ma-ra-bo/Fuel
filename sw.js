@@ -1,6 +1,6 @@
 // Fuel service worker: keeps the whole app on the phone for offline use,
 // always tries to load the newest app first, and caches map tiles you've viewed.
-const V='fuel-v17';
+const V='fuel-v18';
 const PRE=[
 "./",
 "./fonts/dm-sans-latin-400-normal.woff2",
@@ -45,6 +45,10 @@ const PRE=[
 "./lib/leaflet/images/marker-shadow.png",
 "./lib/leaflet/leaflet.css",
 "./lib/leaflet/leaflet.js",
+"./lib/sakura/bottom.svg",
+"./lib/sakura/left.svg",
+"./lib/sakura/side.svg",
+"./lib/sakura/top.svg",
 "./lib/tesseract/core/tesseract-core-lstm.wasm.js",
 "./lib/tesseract/core/tesseract-core-relaxedsimd-lstm.wasm.js",
 "./lib/tesseract/core/tesseract-core-simd-lstm.wasm.js",
