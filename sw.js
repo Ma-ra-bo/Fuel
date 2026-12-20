@@ -1,6 +1,6 @@
 // Fuel service worker: keeps the whole app on the phone for offline use,
-// and caches map tiles you've viewed.
-const V='fuel-v14';
+// always tries to load the newest app first, and caches map tiles you've viewed.
+const V='fuel-v15';
 const PRE=[
 "./",
 "./fonts/dm-sans-latin-400-normal.woff2",
@@ -51,14 +51,27 @@ const PRE=[
 "./lib/zxing/zxing.min.js",
 "./manifest.webmanifest"
 ];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='fuel-tiles').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('message',e=>{if(e.data==='version')e.source&&e.source.postMessage({version:V})});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET')return;
   if(u.hostname==='tile.openstreetmap.org'){e.respondWith(tile(e.request));return}
-  if(u.origin===location.origin)e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)));
+  if(u.origin!==location.origin)return;
+  const isPage=e.request.mode==='navigate'||/\/(index\.html)?$/.test(u.pathname)||/\/sw\.js$/.test(u.pathname)||/manifest\.webmanifest$/.test(u.pathname);
+  if(isPage){e.respondWith(fresh(e.request));return}
+  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)));
 });
+// Newest page from the network when online (gives up after 4 s), cached copy otherwise.
+async function fresh(req){
+  const c=await caches.open(V),key=req.mode==='navigate'?'./index.html':req.url;
+  try{
+    const r=await Promise.race([fetch(req,{cache:'no-store'}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),4000))]);
+    if(r&&r.ok){c.put(key,r.clone());return r}
+    throw new Error('bad');
+  }catch(err){return (await c.match(key,{ignoreSearch:true}))||(await caches.match(req,{ignoreSearch:true}))||Response.error()}
+}
 const MAX_TILES=5000;let trimming=false;
 async function tile(req){
   const c=await caches.open('fuel-tiles');

@@ -597,6 +597,7 @@ details.card[open]>summary{margin-bottom:12px}
 
   <div class="subp" data-sub="settings" hidden>
     <div class="card"><h3 class="ct">Look</h3><div class="looks" id="looks"><button type="button" class="look" data-look="ember" aria-pressed="false"><i style="background:linear-gradient(150deg,#ee5a3b,#c9361e)"></i><span><b style="font-family:Sora,sans-serif">Ember</b>Warm tomato, rounded</span></button><button type="button" class="look" data-look="midnight" aria-pressed="false"><i style="background:radial-gradient(120% 140% at 100% 0%,#4a35b8,#1d1745 45%,#0b0c10)"></i><span><b style="font-family:'Space Grotesk',sans-serif">Midnight</b>Dark, violet and lime</span></button><button type="button" class="look" data-look="ocean" aria-pressed="false"><i style="background:linear-gradient(160deg,#12939d,#08374a)"></i><span><b style="font-family:Fraunces,Georgia,serif">Ocean</b>Teal, soft, serif headings</span></button><button type="button" class="look" data-look="mono" aria-pressed="false"><i style="background:#ffd400"></i><span><b style="font-family:'IBM Plex Mono',monospace">Mono</b>Bold black and yellow</span></button><button type="button" class="look" data-look="trans" aria-pressed="false"><i style="background:linear-gradient(135deg,#a9e3fb,#fff 50%,#f9c6d1)"></i><span><b style="font-family:Sora,sans-serif">Trans pastel</b>Soft blue, pink and white</span></button></div></div>
+    <div class="card"><h3 class="ct">App updates</h3><p id="verTxt" style="margin:0 0 10px;font-size:14px">App version: checking…</p><button type="button" class="ghostbtn" id="updCheck" style="width:100%">Check for updates</button><p class="note">The app checks for a new version each time you open it and shows an Update button when one is ready.</p></div>
     <div class="card">
       <h3 class="ct">Backup</h3>
       <p style="margin:0 0 10px">Everything is stored only on this phone. Save a backup now and then, so you don't lose your data if you clear the browser or change phones.</p>
@@ -735,6 +736,7 @@ nav a[aria-current=page]{color:var(--tom)}
   <div style="overflow:auto;padding:16px"><div style="max-width:640px;margin:0 auto"><p id="rateMsg" style="font-size:16px">Working…</p><div id="rateBody" hidden></div></div></div>
   <div class="obtns" style="padding-top:12px"><button type="button" class="primary" id="rateAdd" hidden>Add to today</button></div>
 </div>
+<div id="updBar" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:40;background:var(--plum);color:var(--onPlum);border-radius:var(--r);padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)"><span style="flex:1;font-size:15px"><b>New version ready.</b> Your data is kept.</span><button type="button" id="updNow" style="background:var(--onPlum);color:var(--plum)">Update</button></div>
 <div class="rest" id="sRest" hidden role="timer"><span style="font-size:14px">Rest</span><b id="sRestT">1:30</b><button type="button" id="sRestAdd">+15 s</button><button type="button" id="sRestSkip">Skip</button></div>
 <div id="toast" hidden role="status"><span id="toastTxt"></span><button id="undo" type="button">Undo</button></div>
 
@@ -2050,11 +2052,28 @@ function renderWeek(){
 function route(){const h=location.hash.slice(1);view.tab=TABS.includes(h)?h:'today';render();if(view.tab==='goals')fillGoals();if(view.tab==='weight')draw()}
 addEventListener('hashchange',route);
 
+/* ---------- app updates ---------- */
+let swReg=null;
+function showVer(){try{navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage('version')}catch(e){}}
+function updBanner(){const b=$('#updBar');b.hidden=false}
+$('#updNow').addEventListener('click',()=>location.reload());
+$('#updCheck').addEventListener('click',async()=>{
+  if(!swReg){$('#verTxt').textContent='Updates work in the installed app only.';return}
+  $('#verTxt').textContent='Checking for updates…';
+  try{await swReg.update();setTimeout(()=>{if(swReg.installing||swReg.waiting)$('#verTxt').textContent='Downloading the new version…';else{$('#verTxt').textContent='You have the latest version.';setTimeout(showVer,1500)}},1500)}catch(e){$('#verTxt').textContent='Couldn’t check. Are you online?'}
+});
+
 /* ---------- boot ---------- */
 function start(){
   $('#wDate').value=today();$('#wDate').max=today();
   route();fillGoals();connect();checkSes();
-  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker'in navigator&&location.protocol==='https:'){
+    const hadCtl=!!navigator.serviceWorker.controller;let reloading=false;
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{swReg=r;r.update().catch(()=>{});showVer()}).catch(()=>{});
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloading)return;reloading=true;updBanner()});
+    navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.version){$('#verTxt').textContent='App version: '+e.data.version.replace('fuel-','')}});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&swReg)swReg.update().catch(()=>{})});
+  }
   let lastDay=today();setInterval(()=>{const t=today();if(t!==lastDay){if(view.date===lastDay)view.date=t;lastDay=t;$('#wDate').max=t;render()}},60000);
 }
 start();
