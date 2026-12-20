@@ -37,6 +37,10 @@
 @font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"IBM Plex Mono";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"IBM Plex Mono";font-weight:700;font-display:swap;src:url(fonts/ibm-plex-mono-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Quicksand;font-weight:500;font-display:swap;src:url(fonts/quicksand-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Quicksand;font-weight:500;font-display:swap;src:url(fonts/quicksand-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Quicksand;font-weight:700;font-display:swap;src:url(fonts/quicksand-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Quicksand;font-weight:700;font-display:swap;src:url(fonts/quicksand-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 </style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf6f0,#1a1317);--card:light-dark(#fff,#261b21);--ink:light-dark(#2a1c26,#f7ede6);--mute:light-dark(#76656d,#b9a7af);--line:light-dark(#eadfd6,#3a2b33);--tom:light-dark(#e2452b,#c93a22);--tomd:light-dark(#b8321c,#8f2614);--plum:light-dark(#3b2340,#e9d6ec);--sun:#ffb020;--sea:light-dark(#2f7fd0,#5aa8f0)}
@@ -70,6 +74,21 @@ button{cursor:pointer;border:0;border-radius:var(--rs);min-height:44px;padding:0
 :root[data-look=trans] .ostats,:root[data-look=trans] .obtns,:root[data-look=trans] .splits{background:#fff}
 :root[data-look=trans] header::after{background:rgba(255,255,255,.45)}
 :root[data-look=trans] .wk .tr i{background:#9fdcf7}:root[data-look=trans] .wk .tr i.over{background:#f5a9b8}
+:root[data-look=sakura]{color-scheme:light;--bg:#fff6f9;--card:rgba(255,255,255,.9);--ink:#4a2a3a;--mute:#86677a;--line:#f6d2df;--tom:#f28fb0;--tomd:#e07399;--onP:#3a1426;--plum:#a9dcf6;--onPlum:#173247;--sun:#f9b8cf;--sea:#7cc6ef;--hdr:linear-gradient(135deg,#fde2ec 0%,#f9cfe0 40%,#e6dcf8 75%,#cfe9fb 100%);--hdrInk:#4a2a3a;--chip:#ffe3ee;--soft:#fff0f6;--fh:Quicksand,system-ui,sans-serif;--fb:Quicksand,system-ui,sans-serif;--r:28px;--rs:18px;--bw:1.5px;--shadow:0 10px 28px rgba(242,143,176,.16);--deco:0}
+:root[data-look=sakura] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg transform='translate(40 50) scale(1.3) rotate(10)' opacity='0.55'%3E%3Cg fill='%23f9c4d6'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3Cg transform='translate(190 30) scale(0.9) rotate(40)' opacity='0.5'%3E%3Cg fill='%23cfe8f8'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%239fd3f2'/%3E%3C/g%3E%3Cg transform='translate(140 150) scale(1.6) rotate(-15)' opacity='0.45'%3E%3Cg fill='%23f9c4d6'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3Cg transform='translate(30 210) scale(1) rotate(60)' opacity='0.5'%3E%3Cg fill='%23cfe8f8'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%239fd3f2'/%3E%3C/g%3E%3Cg transform='translate(230 200) scale(1.1) rotate(25)' opacity='0.5'%3E%3Cg fill='%23f9c4d6'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3Cpath transform='translate(100 60) scale(1.2) rotate(30)' fill='%23fbd3e1' d='M0 0 C-3 -2 -3 -7 0 -9 C1 -8 1.6 -8 2.4 -8.8 C4 -6.6 3 -2 0 0Z'/%3E%3Cpath transform='translate(210 110) scale(1) rotate(-40)' fill='%23d6ecfa' d='M0 0 C-3 -2 -3 -7 0 -9 C1 -8 1.6 -8 2.4 -8.8 C4 -6.6 3 -2 0 0Z'/%3E%3Cpath transform='translate(70 140) scale(0.9) rotate(80)' fill='%23fbd3e1' d='M0 0 C-3 -2 -3 -7 0 -9 C1 -8 1.6 -8 2.4 -8.8 C4 -6.6 3 -2 0 0Z'/%3E%3Cpath transform='translate(170 240) scale(1.1) rotate(-10)' fill='%23fbd3e1' d='M0 0 C-3 -2 -3 -7 0 -9 C1 -8 1.6 -8 2.4 -8.8 C4 -6.6 3 -2 0 0Z'/%3E%3Cpath transform='translate(120 20) scale(0.8) rotate(120)' fill='%23d6ecfa' d='M0 0 C-3 -2 -3 -7 0 -9 C1 -8 1.6 -8 2.4 -8.8 C4 -6.6 3 -2 0 0Z'/%3E%3C/svg%3E") 0 0/260px 260px,linear-gradient(180deg,#fff0f6 0%,#fff9fb 45%,#eef7fd 100%) fixed;font-weight:500}
+:root[data-look=sakura] body::before{content:'';position:fixed;inset:-600px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='600'%3E%3Cpath transform='translate(40 80) scale(1.6) rotate(20)' fill='%23fbd3e1' d='M0 0 C-3 -2 -3 -7 0 -9 C1 -8 1.6 -8 2.4 -8.8 C4 -6.6 3 -2 0 0Z'/%3E%3Cpath transform='translate(220 160) scale(1.3) rotate(-35)' fill='%23f9c4d6' d='M0 0 C-3 -2 -3 -7 0 -9 C1 -8 1.6 -8 2.4 -8.8 C4 -6.6 3 -2 0 0Z'/%3E%3Cpath transform='translate(120 330) scale(1.8) rotate(70)' fill='%23fbd3e1' d='M0 0 C-3 -2 -3 -7 0 -9 C1 -8 1.6 -8 2.4 -8.8 C4 -6.6 3 -2 0 0Z'/%3E%3Cpath transform='translate(260 420) scale(1.2) rotate(140)' fill='%23d6ecfa' d='M0 0 C-3 -2 -3 -7 0 -9 C1 -8 1.6 -8 2.4 -8.8 C4 -6.6 3 -2 0 0Z'/%3E%3Cpath transform='translate(60 520) scale(1.4) rotate(-80)' fill='%23f9c4d6' d='M0 0 C-3 -2 -3 -7 0 -9 C1 -8 1.6 -8 2.4 -8.8 C4 -6.6 3 -2 0 0Z'/%3E%3C/svg%3E") 0 0/300px 600px;opacity:.55;pointer-events:none;z-index:0;animation:sakfall 38s linear infinite}
+@keyframes sakfall{to{transform:translateY(600px)}}
+:root[data-look=sakura] main,:root[data-look=sakura] #pvBanner{position:relative;z-index:1}
+:root[data-look=sakura] header::before{content:'';position:absolute;right:-34px;top:-22px;width:170px;height:126px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'%3E%3Cpath d='M300 8 C240 22 200 40 168 74 C150 92 128 104 96 110 M214 46 C224 70 222 92 210 112 M168 74 C176 96 170 120 156 136 M128 100 C116 120 98 130 74 134' fill='none' stroke='%237a4a5c' stroke-width='5' stroke-linecap='round' opacity='.55'/%3E%3Cg transform='translate(96 110) scale(2.2) rotate(10)' opacity='1'%3E%3Cg fill='%23fde3ec'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3Cg transform='translate(210 112) scale(2) rotate(40)' opacity='1'%3E%3Cg fill='%23fde3ec'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3Cg transform='translate(156 136) scale(1.8) rotate(-20)' opacity='1'%3E%3Cg fill='%23fff'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3Cg transform='translate(74 134) scale(1.6) rotate(30)' opacity='1'%3E%3Cg fill='%23fde3ec'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3Cg transform='translate(240 40) scale(1.7) rotate(5)' opacity='1'%3E%3Cg fill='%23fff'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3Cg transform='translate(186 60) scale(1.4) rotate(60)' opacity='1'%3E%3Cg fill='%23fde3ec'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3Cg transform='translate(130 92) scale(1.3) rotate(15)' opacity='1'%3E%3Cg fill='%23fff'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3C/svg%3E") right top/contain no-repeat;pointer-events:none;opacity:.9}
+:root[data-look=sakura] .ct::before,:root[data-look=sakura] details.card>summary::before{content:'';width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cg transform='translate(0 0) scale(1.05) rotate(0)' opacity='1'%3E%3Cg fill='%23f9c4d6'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;margin-right:-2px}
+:root[data-look=sakura] .ct{justify-content:flex-start}:root[data-look=sakura] .ct small{margin-left:auto}
+:root[data-look=sakura] .card{backdrop-filter:blur(2px)}
+:root[data-look=sakura] #toast button,:root[data-look=trans] #toast button{color:var(--onPlum);text-decoration:underline}
+:root[data-look=sakura] .card:nth-of-type(even){background:rgba(239,248,254,.92);border-color:#d3ecfa}
+:root[data-look=sakura] nav{background:rgba(255,255,255,.95);border-top:2px solid #f9cfe0}:root[data-look=sakura] nav a[aria-current=page]{color:#e0709a}
+:root[data-look=sakura] .primary,:root[data-look=sakura] .subnav button[aria-pressed=true]{background:linear-gradient(135deg,#f6a5c1,#ee86ab)}
+:root[data-look=sakura] .over{background:linear-gradient(180deg,#fff0f6,#fff 50%,#eef7fd)}:root[data-look=sakura] .ostats,:root[data-look=sakura] .obtns,:root[data-look=sakura] .tsheet{background:#fff}
+:root[data-look=sakura] .wk .tr i{background:#a9dcf6}:root[data-look=sakura] .wk .tr i.over{background:#f28fb0}
 :root[data-look=mono]{--bg:light-dark(#f2efe6,#121212);--card:light-dark(#fff,#1c1c1c);--ink:light-dark(#111,#f2efe6);--mute:light-dark(#5d5a52,#a5a197);--line:light-dark(#111,#f2efe6);--tom:light-dark(#111,#f2efe6);--tomd:#555;--onP:light-dark(#fff,#111);--plum:#ffd400;--onPlum:#111;--sun:#ffd400;--sea:#2563eb;--hdr:#ffd400;--hdrInk:#111;--chip:light-dark(#fff3b0,#3a3412);--soft:light-dark(#f2efe6,#121212);--fh:"IBM Plex Mono",ui-monospace,monospace;--fb:"IBM Plex Mono",ui-monospace,monospace;--r:4px;--rs:2px;--bw:2px;--shadow:4px 4px 0 light-dark(#111,#f2efe6);--deco:0}
 header{position:relative;overflow:hidden}
 header::after{content:"";position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;background:color-mix(in srgb,var(--hdrInk) 8%,transparent);opacity:var(--deco);pointer-events:none}
@@ -321,10 +340,12 @@ details.card[open]>summary{margin-bottom:12px}
           <b id="fsName" style="display:block;font-size:16px"></b>
           <div class="muted" id="fsPer" style="font-size:13px;margin:4px 0 10px"></div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <label style="display:flex;align-items:center;gap:6px;font-weight:700"><input id="fsG" type="number" inputmode="decimal" min="0" max="5000" step="1" value="100" style="width:100px;font-size:20px;font-weight:700;text-align:center">g</label>
-            <button type="button" class="ghostbtn" data-fsg="-10" aria-label="10 g less" style="min-width:44px">−10</button><button type="button" class="ghostbtn" data-fsg="+10" aria-label="10 g more" style="min-width:44px">+10</button>
+            <button type="button" class="ghostbtn" id="fsMinus" aria-label="Less" style="min-width:44px;font-size:20px">−</button>
+            <input id="fsG" type="number" inputmode="decimal" min="0" max="5000" step="any" value="100" aria-label="Amount" style="width:92px;font-size:20px;font-weight:700;text-align:center">
+            <button type="button" class="ghostbtn" id="fsPlus" aria-label="More" style="min-width:44px;font-size:20px">+</button>
+            <select id="fsU" aria-label="Unit" style="flex:1;min-width:140px;width:auto"></select>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="chip" data-fsg="50">50 g</button><button type="button" class="chip" data-fsg="100">100 g</button><button type="button" class="chip" data-fsg="150">150 g</button><button type="button" class="chip" data-fsg="200">200 g</button><button type="button" class="chip" data-fsg="250">250 g</button></div>
+          <div id="fsChips" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div>
           <div id="fsOut" style="font-size:17px;margin:12px 0"></div>
           <div style="display:flex;gap:8px"><button type="button" class="primary" id="fsAdd" style="flex:1">Add to today</button><button type="button" class="ghostbtn" id="fsRate">Rate</button><button type="button" class="ghost" id="fsCancel">Cancel</button></div>
         </div>
@@ -596,7 +617,7 @@ details.card[open]>summary{margin-bottom:12px}
   </div>
 
   <div class="subp" data-sub="settings" hidden>
-    <div class="card"><h3 class="ct">Look</h3><div class="looks" id="looks"><button type="button" class="look" data-look="ember" aria-pressed="false"><i style="background:linear-gradient(150deg,#ee5a3b,#c9361e)"></i><span><b style="font-family:Sora,sans-serif">Ember</b>Warm tomato, rounded</span></button><button type="button" class="look" data-look="midnight" aria-pressed="false"><i style="background:radial-gradient(120% 140% at 100% 0%,#4a35b8,#1d1745 45%,#0b0c10)"></i><span><b style="font-family:'Space Grotesk',sans-serif">Midnight</b>Dark, violet and lime</span></button><button type="button" class="look" data-look="ocean" aria-pressed="false"><i style="background:linear-gradient(160deg,#12939d,#08374a)"></i><span><b style="font-family:Fraunces,Georgia,serif">Ocean</b>Teal, soft, serif headings</span></button><button type="button" class="look" data-look="mono" aria-pressed="false"><i style="background:#ffd400"></i><span><b style="font-family:'IBM Plex Mono',monospace">Mono</b>Bold black and yellow</span></button><button type="button" class="look" data-look="trans" aria-pressed="false"><i style="background:linear-gradient(135deg,#a9e3fb,#fff 50%,#f9c6d1)"></i><span><b style="font-family:Sora,sans-serif">Trans pastel</b>Soft blue, pink and white</span></button></div></div>
+    <div class="card"><h3 class="ct">Look</h3><div class="looks" id="looks"><button type="button" class="look" data-look="ember" aria-pressed="false"><i style="background:linear-gradient(150deg,#ee5a3b,#c9361e)"></i><span><b style="font-family:Sora,sans-serif">Ember</b>Warm tomato, rounded</span></button><button type="button" class="look" data-look="midnight" aria-pressed="false"><i style="background:radial-gradient(120% 140% at 100% 0%,#4a35b8,#1d1745 45%,#0b0c10)"></i><span><b style="font-family:'Space Grotesk',sans-serif">Midnight</b>Dark, violet and lime</span></button><button type="button" class="look" data-look="ocean" aria-pressed="false"><i style="background:linear-gradient(160deg,#12939d,#08374a)"></i><span><b style="font-family:Fraunces,Georgia,serif">Ocean</b>Teal, soft, serif headings</span></button><button type="button" class="look" data-look="mono" aria-pressed="false"><i style="background:#ffd400"></i><span><b style="font-family:'IBM Plex Mono',monospace">Mono</b>Bold black and yellow</span></button><button type="button" class="look" data-look="trans" aria-pressed="false"><i style="background:linear-gradient(135deg,#a9e3fb,#fff 50%,#f9c6d1)"></i><span><b style="font-family:Sora,sans-serif">Trans pastel</b>Soft blue, pink and white</span></button><button type="button" class="look" data-look="sakura" aria-pressed="false"><i style="background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cg transform='translate(0 0) scale(1.05) rotate(0)' opacity='1'%3E%3Cg fill='%23f9c4d6'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3C/svg%3E&quot;) 78% 50%/40px no-repeat,linear-gradient(135deg,#fde2ec,#e6dcf8 60%,#cfe9fb)"></i><span><b style="font-family:Quicksand,sans-serif">Sakura</b>Cute pastel with cherry blossoms</span></button></div></div>
     <div class="card"><h3 class="ct">App updates</h3><p id="verTxt" style="margin:0 0 10px;font-size:14px">App version: checking…</p><button type="button" class="ghostbtn" id="updCheck" style="width:100%">Check for updates</button><p class="note">The app checks for a new version each time you open it and shows an Update button when one is ready.</p></div>
     <div class="card">
       <h3 class="ct">Backup</h3>
@@ -645,18 +666,38 @@ nav a[aria-current=page]{color:var(--tom)}
 .splits td,.splits th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start}
 .leaflet-container{font:inherit}
 </style>
+<style>
+#trackOv{grid-template-rows:auto minmax(0,1fr) auto}
+.tmapw{position:relative;min-height:0}
+.tmapw .map{position:absolute;inset:0}
+.recenter{position:absolute;right:12px;top:12px;z-index:500;background:var(--card);color:var(--ink);border:var(--bw) solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);min-height:40px;font-size:14px}
+.tstate{position:absolute;left:12px;top:12px;z-index:500;background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;gap:6px;align-items:center}
+.tstate i{width:10px;height:10px;border-radius:50%;background:#aaa;display:block}
+.tstate i.good{background:#2fb344}.tstate i.ok{background:#f2b705}.tstate i.bad{background:#e63e11}
+.tsheet{background:var(--card);border-radius:var(--r) var(--r) 0 0;margin-top:-18px;position:relative;z-index:600;box-shadow:0 -8px 24px rgba(0,0,0,.12);padding:14px 16px 0}
+.tsheet .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 10px}
+.tbig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;text-align:center}
+.tbig b{display:block;font:700 clamp(40px,12vw,56px)/1 var(--fh);font-variant-numeric:tabular-nums}
+.tbig span,.tgrid span{font-size:12px;color:var(--mute)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0;text-align:center}
+.tgrid div{background:var(--soft);border-radius:var(--rs);padding:8px 4px}
+.tgrid b{display:block;font:700 22px/1.15 var(--fh);font-variant-numeric:tabular-nums}
+#trackOv .obtns{padding-left:0;padding-right:0;background:transparent}
+.tpaused .tbig b{opacity:.45}
+</style>
 <div class="over" id="trackOv" hidden>
-  <div class="ohead"><b id="tTitle">Running</b><span id="tGps" style="font-size:13px">Finding GPS…</span></div>
-  <div class="map" id="tMap"></div>
-  <div>
-    <div class="ostats">
-      <div><b id="tTime">0:00</b><span>moving time</span></div>
-      <div><b id="tDist">0.00</b><span>km</span></div>
-      <div><b id="tPace">–</b><span id="tPaceL">pace /km</span></div>
-      <div><b id="tSpeed">–</b><span>km/h now</span></div>
-      <div><b id="tKcal">0</b><span>kcal</span></div>
+  <div class="ohead"><b id="tTitle">Running</b><span id="tWhen" style="font-size:13px"></span></div>
+  <div class="tmapw"><div class="map" id="tMap"></div><div class="tstate"><i id="tDot"></i><span id="tGps">Finding GPS…</span></div><button type="button" class="recenter" id="tRecenter" hidden>Recenter</button></div>
+  <div class="tsheet" id="tSheet">
+    <div class="grab"></div>
+    <div class="tbig"><div><b id="tDist">0.00</b><span>km</span></div><div><b id="tTime">0:00</b><span>moving time</span></div></div>
+    <div class="tgrid">
+      <div><b id="tA">–</b><span id="tAL">tempo now /km</span></div>
+      <div><b id="tB">–</b><span id="tBL">avg tempo /km</span></div>
+      <div><b id="tC">–</b><span id="tCL">speed km/h</span></div>
+      <div><b id="tKcal">0</b><span>kcal burned</span></div>
       <div><b id="tElev">0</b><span>m climbed</span></div>
-      <div class="gpsmsg">Keep the screen on and the app open while tracking. The map needs internet, but places you've already viewed stay cached for offline use. Your route always records.</div>
+      <div><b id="tLap">–</b><span id="tLapL">last km</span></div>
     </div>
     <div class="obtns"><button type="button" id="tPause" style="background:var(--plum);color:var(--onPlum)">Pause</button><button type="button" id="tFinish" class="primary">Stop</button><button type="button" id="tDiscard" class="ghost" style="flex:0 0 auto">Discard</button></div>
   </div>
@@ -1009,7 +1050,7 @@ const SKI=[[4,6.8],[6.5,9],[9,12.5],[12,15]];
 const ACTS={
   run:{n:'Running',m:'dist',tbl:RUN,def:9.8,gps:1},walk:{n:'Walking',m:'dist',tbl:WALK,def:3.5,gps:1},hike:{n:'Hiking',m:'dist',tbl:HIKE,def:6,gps:1},cycle:{n:'Cycling',m:'dist',tbl:CYCLE,def:6.8,gps:1},kayak:{n:'Kayaking',m:'dist',tbl:KAYAK,def:5,gps:1},ski:{n:'Cross-country skiing',m:'dist',tbl:SKI,def:9,gps:1},swim:{n:'Swimming',m:'dist',sw:1},
   pullup:{n:'Pull-ups',m:'reps',met:[3.8,5,8]},pushup:{n:'Push-ups',m:'reps',met:[3.8,5,8]},squat:{n:'Squats',m:'reps',met:[3.5,5,8]},situp:{n:'Sit-ups / crunches',m:'reps',met:[2.8,3.8,8]},dip:{n:'Dips',m:'reps',met:[3.8,5,8]},
-  strength:{n:'Gym (weights)',m:'gym',met:[3.5,5,6]},hiit:{n:'HIIT / circuit',m:'time',met:[4.3,8,11]},row:{n:'Rowing machine',m:'time',met:[4.8,7,12]},yoga:{n:'Yoga / stretching',m:'time',met:[2.3,3,4]},football:{n:'Football / team sport',m:'time',met:[5,7,10]},other:{n:'Other',m:'time',met:[3,5,8]}
+  strength:{n:'Gym (weights)',m:'gym',met:[3.5,5,6]},hiit:{n:'HIIT / circuit',m:'time',met:[4.3,8,11]},row:{n:'Rowing machine',m:'time',met:[4.8,7,12]},yoga:{n:'Yoga / stretching',m:'time',met:[2.3,3,4]},football:{n:'Football / team sport',m:'time',met:[5,7,10]},fencing:{n:'Fencing',m:'time',met:[4.5,6,8]},other:{n:'Other',m:'time',met:[3,5,8]}
 };
 const interp=(t,x)=>{if(x<=t[0][0])return t[0][1]*Math.max(x/t[0][0],.5);for(let i=1;i<t.length;i++)if(x<=t[i][0]){const[a,b]=[t[i-1],t[i]];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return t[t.length-1][1]};
 const intLabel=m=>m<3?'Light':m<6?'Moderate':m<9?'Vigorous':'Very vigorous';
@@ -1211,29 +1252,47 @@ function metFor(kind,sp){const A=ACTS[kind];return sp?interp(A.tbl,sp):A.def}
 function saveLive(){try{localStorage.setItem(LIVE,JSON.stringify(T))}catch(e){}}
 async function lockScreen(){try{if('wakeLock'in navigator)wake=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(T&&document.visibilityState==='visible')lockScreen()});
+let tFollow=true,tFirst=true;
+const footKind=k=>k==='run'||k==='walk'||k==='hike';
 function startGps(kind,kg){
   if(!('geolocation'in navigator)){toast('This browser has no GPS access');return}
-  T={kind,kg,segs:[[]],moving:0,dist:0,elev:0,eRef:null,paused:false,start:Date.now()};
+  T={kind,kg,segs:[[]],moving:0,dist:0,elev:0,eRef:null,paused:false,start:Date.now(),max:0,nextKm:1000,lapAt:0,lastLap:null};
   saveLive();openTrack();
 }
 function openTrack(){
   $('#trackOv').hidden=false;$('#tTitle').textContent=ACTS[T.kind].n;
+  $('#tWhen').textContent='Started '+new Date(T.start).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   $('#tPause').textContent=T.paused?'Resume':'Pause';
-  $('#tPaceL').textContent=T.kind==='run'||T.kind==='walk'||T.kind==='hike'?'avg pace /km':'avg km/h';
-  if(!tMap){tMap=L.map('tMap',{zoomControl:false}).setView([54.69,25.28],15);osm().addTo(tMap);tLine=L.layerGroup().addTo(tMap);tDot=L.circleMarker([0,0],{radius:8,color:'#fff',weight:3,fillColor:'#e2452b',fillOpacity:1})}
-  setTimeout(()=>tMap.invalidateSize(),50);
+  const f=footKind(T.kind);
+  $('#tAL').textContent=f?'tempo now /km':'speed now km/h';$('#tBL').textContent=f?'avg tempo /km':'avg speed km/h';$('#tCL').textContent=f?'speed km/h':'max km/h';
+  tFollow=true;tFirst=!T.segs.some(x=>x.length);$('#tRecenter').hidden=true;
+  if(!tMap){
+    tMap=L.map('tMap',{zoomControl:false,attributionControl:true}).setView([54.69,25.28],15);osm().addTo(tMap);tLine=L.layerGroup().addTo(tMap);
+    tDot=L.circleMarker([0,0],{radius:9,color:'#fff',weight:3,fillColor:'#2f7fd0',fillOpacity:1});
+    tMap.on('dragstart',()=>{tFollow=false;$('#tRecenter').hidden=false});
+  }
+  setTimeout(()=>tMap.invalidateSize(),60);
   drawTrack(true);
-  watchId=navigator.geolocation.watchPosition(onPos,err=>{$('#tGps').textContent=err.code===1?'Location blocked: allow it in settings':'GPS signal lost…'},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+  watchId=navigator.geolocation.watchPosition(onPos,err=>{$('#tGps').textContent=err.code===1?'Location blocked: allow it in settings':'GPS signal lost…';$('#tDot').className='bad'},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
   let last=Date.now();clearInterval(tick);
   tick=setInterval(()=>{const n=Date.now();if(!T.paused)T.moving+=n-last;last=n;trackStats()},1000);
-  lockScreen();
+  trackStats();lockScreen();
+}
+$('#tRecenter').addEventListener('click',()=>{tFollow=true;$('#tRecenter').hidden=true;if(tDot&&tMap.hasLayer(tDot))tMap.setView(tDot.getLatLng(),Math.max(tMap.getZoom(),16))});
+function lineColor(){try{return getComputedStyle(document.documentElement).getPropertyValue('--tom').trim()||'#e2452b'}catch(e){return'#e2452b'}}
+function nowPace(){
+  const seg=T.segs[T.segs.length-1];if(!seg||seg.length<2)return null;
+  const last=seg[seg.length-1];let d=0,i=seg.length-1;
+  while(i>0&&last[2]-seg[i-1][2]<=30){d+=hav(seg[i-1],seg[i]);i--}
+  const dt=last[2]-seg[i][2];if(dt<5||d<10)return curSpeed||null;
+  return d/dt*3.6;
 }
 function onPos(p){
-  if(!T)return;const c=p.coords;
-  $('#tGps').textContent=`GPS ±${Math.round(c.accuracy)} m`;
+  if(!T)return;const c=p.coords,acc=Math.round(c.accuracy);
+  $('#tGps').textContent=T.paused?'Paused':`GPS ±${acc} m`;$('#tDot').className=acc<=15?'good':acc<=35?'ok':'bad';
   const pt=[+c.latitude.toFixed(6),+c.longitude.toFixed(6),Math.round((Date.now()-T.start)/1000),c.altitude!=null?Math.round(c.altitude):null];
   tDot.setLatLng([pt[0],pt[1]]);if(!tMap.hasLayer(tDot))tDot.addTo(tMap);
-  tMap.panTo([pt[0],pt[1]],{animate:false});
+  if(tFirst){tFirst=false;tMap.setView([pt[0],pt[1]],16,{animate:false})}else if(tFollow)tMap.panTo([pt[0],pt[1]],{animate:true,duration:.5});
   if(T.paused||c.accuracy>35)return;
   const seg=T.segs[T.segs.length-1],last=seg[seg.length-1];
   if(last){
@@ -1241,6 +1300,9 @@ function onPos(p){
     if(d<4)return;
     if(dt>0&&d/dt*3.6>MAXSPD[T.kind])return;
     T.dist+=d;curSpeed=dt>0?d/dt*3.6:curSpeed;
+    const ns=nowPace();if(ns&&ns>T.max)T.max=ns;
+    if(T.dist>=T.nextKm){const lap=T.moving-T.lapAt;T.lapAt=T.moving;T.lastLap=lap;const k=Math.round(T.nextKm/1000);T.nextKm+=1000;
+      try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}toast(`Km ${k}: ${hms(lap)}${footKind(T.kind)?'':` · ${w1(3600000/lap)} km/h`}`)}
   }
   if(pt[3]!=null){if(T.eRef==null)T.eRef=pt[3];else if(pt[3]>T.eRef+3){T.elev+=pt[3]-T.eRef;T.eRef=pt[3]}else if(pt[3]<T.eRef-3)T.eRef=pt[3]}
   seg.push(pt);saveLive();drawTrack(false);trackStats();
@@ -1248,16 +1310,25 @@ function onPos(p){
 function drawTrack(fit){
   tLine.clearLayers();
   const ll=T.segs.filter(s=>s.length).map(s=>s.map(p=>[p[0],p[1]]));
-  if(ll.length){L.polyline(ll,{color:'#e2452b',weight:5}).addTo(tLine);if(fit){const b=L.latLngBounds(ll.flat());tMap.fitBounds(b,{maxZoom:16,padding:[30,30]})}}
+  if(ll.length){
+    const col=lineColor();
+    L.polyline(ll,{color:'#fff',weight:9,opacity:.85}).addTo(tLine);
+    L.polyline(ll,{color:col,weight:5}).addTo(tLine);
+    L.circleMarker(ll[0][0],{radius:6,color:'#fff',weight:2,fillColor:'#2fb344',fillOpacity:1}).addTo(tLine);
+    if(fit){const b=L.latLngBounds(ll.flat());tMap.fitBounds(b,{maxZoom:16,padding:[30,30]})}
+  }
 }
 function trackStats(){
-  const km=T.dist/1000,h=T.moving/3600000,avg=h>0?km/h:0;
+  if(!T)return;
+  const km=T.dist/1000,h=T.moving/3600000,avg=h>0?km/h:0,f=footKind(T.kind),ns=T.paused?null:nowPace();
+  $('#tSheet').classList.toggle('tpaused',T.paused);
   $('#tTime').textContent=hms(T.moving);$('#tDist').textContent=km.toFixed(2);
-  const paceKind=T.kind==='run'||T.kind==='walk'||T.kind==='hike';
-  $('#tPace').textContent=paceKind?(km>0.05?mmss(60/avg):'–'):(avg?w1(avg):'–');
-  $('#tSpeed').textContent=T.paused?'paused':w1(curSpeed);
+  if(f){$('#tA').textContent=ns&&ns>1?mmss(60/ns):'–';$('#tB').textContent=km>0.05?mmss(60/avg):'–';$('#tC').textContent=ns?w1(ns):'–'}
+  else{$('#tA').textContent=ns?w1(ns):'–';$('#tB').textContent=avg?w1(avg):'–';$('#tC').textContent=T.max?w1(T.max):'–'}
   $('#tKcal').textContent=fmt(metFor(T.kind,avg>0.5?avg:null)*T.kg*h);
   $('#tElev').textContent=fmt(T.elev);
+  $('#tLap').textContent=T.lastLap?hms(T.lastLap):'–';
+  if(T.paused)$('#tGps').textContent='Paused';
 }
 function stopTrack(){
   if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(tick);
@@ -1422,7 +1493,7 @@ const SESK='fuel.session';
 let SS=null,sTick=0,sWake=null,sKind='run',sumArm=0;
 const repsOf=d=>d.repsTotal??(d.sets||0)*(d.reps||0);
 function tiles(){
-  const GR=[['Outdoor (GPS)',['run','walk','hike','cycle','kayak','ski']],['Water',['swim']],['Bodyweight',['pullup','pushup','squat','dip','situp']],['Gym & classes',['strength','hiit','row','yoga','football','other']]];
+  const GR=[['Outdoor (GPS)',['run','walk','hike','cycle','kayak','ski']],['Water',['swim']],['Bodyweight',['pullup','pushup','squat','dip','situp']],['Gym, classes & sports',['strength','fencing','hiit','row','yoga','football','other']]];
   $('#sKindSel').innerHTML=GR.map(([g,ks])=>`<optgroup label="${esc(g)}">${ks.filter(k=>ACTS[k]).map(k=>`<option value="${k}"${k===sKind?' selected':''}>${esc(ACTS[k].n)}</option>`).join('')}</optgroup>`).join('');
   sOpts();
 }
@@ -1432,6 +1503,7 @@ function sOpts(){
   $('#sRestL').hidden=!(A.m==='reps'||A.m==='gym');
   $('#sNoWt').hidden=!!latestKg();$('#sGo').disabled=!latestKg();
   $('#sNote').textContent=A.m==='dist'?(HAS_GPS&&A.gps?'Starts the timer and GPS. Your route, distance, pace and calories are tracked live.':'Starts the timer. Enter the distance when you stop, and speed, pace and calories are worked out for you.')
+    :sKind==='fencing'?'Starts the timer. Light = footwork and technique drills, Moderate = lessons and training, Vigorous = bouting and competition.'
     :A.m==='gym'?'Starts the timer. Log each set’s exercise, weight and reps, with a rest timer in between.'
     :A.m==='reps'?'Starts the timer. Count your reps and tap Finish set after each set.':'Starts the timer. Calories come from the time and intensity.';
 }
@@ -1575,7 +1647,7 @@ $('#gGoal').addEventListener('change',renderPlan);
 
 
 /* ---------- look / theme ---------- */
-const LOOKC={ember:'#e2452b',midnight:'#0b0c10',ocean:'#0f8a94',mono:'#ffd400',trans:'#cfe9fb'};
+const LOOKC={ember:'#e2452b',midnight:'#0b0c10',ocean:'#0f8a94',mono:'#ffd400',trans:'#cfe9fb',sakura:'#f9cfe0'};
 function applyLook(l){
   if(!LOOKC[l])l='ember';
   document.documentElement.dataset.look=l;
@@ -1620,7 +1692,7 @@ let FOODS=null,FCATS=[],fsPick=null,fsTimer=0;
 async function loadFoods(){if(FOODS)return FOODS;const r=await fetch('lib/foods.json');const j=await r.json();FCATS=j.cats;FOODS=j.foods.map(a=>({n:a[0],c:a[1],k:a[2],p:a[3],cb:a[4],f:a[5],fi:a[6],su:a[7],sf:a[8],sa:a[9],l:a[0].toLowerCase()}));return FOODS}
 const FS_BRAND=/^(kfc|popeyes|mcdonald|burger king|wendy|taco bell|subway|domino|pizza hut|papa john|little caesars|fast foods?|restaurant|school lunch|babyfood|carl's|jack in the box|dairy queen|denny|applebee|olive garden|chick-fil-a|sonic|arby)/;
 function searchFoods(q){
-  const ws=q.toLowerCase().split(/[\s,]+/).filter(Boolean).map(w=>w.length>3?w.replace(/(oes|es|s)$/,m=>m==='oes'?'o':''):w);
+  const ws=q.toLowerCase().split(/[\s,]+/).filter(Boolean).map(w=>w.length<=3?w:/ies$/.test(w)?w.slice(0,-3):/oes$/.test(w)?w.slice(0,-2):/[^s]s$/.test(w)?w.slice(0,-1):w);
   if(!ws.length)return[];
   const cook=/cook|roast|fri|fry|boil|grill|bak|stew|steam|brais|smok/.test(q);
   const res=[];
@@ -1628,14 +1700,14 @@ function searchFoods(q){
     let s=0,ok=true;
     for(const w of ws){
       let i=-1,best=9;
-      for(let j=f.l.indexOf(w);j>=0;j=f.l.indexOf(w,j+1)){const st=j===0||/[\s,(\-]/.test(f.l[j-1]),en=!/[a-z]/.test(f.l[j+w.length]||'');const sc=(st?0:3)+(en?0:1.5);if(sc<best){best=sc;i=j}}
+      for(let j=f.l.indexOf(w);j>=0;j=f.l.indexOf(w,j+1)){const st=j===0||/[\s,(]/.test(f.l[j-1]),rest=f.l.slice(j+w.length),en=!/^[a-z]/.test(rest)||/^e?s(?![a-z])/.test(rest);const sc=(st?0:f.l[j-1]==='-'?1.2:3)+(en?0:1.5);if(sc<best){best=sc;i=j}}
       if(i<0){ok=false;break}s+=best+(i===0?0:.5);
     }
     if(!ok)continue;
     const extra=(f.l.match(/[a-z]{3,}/g)||[]).filter(x=>!ws.some(w=>x.startsWith(w))&&!/^(raw|fresh|whole|plain|regular)$/.test(x)).length;
     s+=extra*.6+f.l.length/60;
     if(FS_BRAND.test(f.l))s+=8;
-    if(!cook&&/\braw\b/.test(f.l))s-=1.5;
+    if(!cook&&/\braw\b/.test(f.l))s-=.5;
     res.push([s,f]);
   }
   return res.sort((a,b)=>a[0]-b[0]).slice(0,30).map(x=>x[1]);
@@ -1651,23 +1723,69 @@ function fsRender(){
 $('#fsQ').addEventListener('input',()=>{clearTimeout(fsTimer);fsTimer=setTimeout(fsRender,150)});
 $('#fsQ').addEventListener('focus',()=>{loadFoods().catch(()=>{})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fi]');if(!b||!FOODS)return;fsOpen(FOODS[+b.dataset.fi])});
+/* household units: [label, grams per unit]. Volumes use the food's typical density. */
+function unitsFor(f){
+  const n=f.l,cat=FCATS[f.c]||'',U=[['g',1],['oz (28 g)',28.35]];
+  const add=(l,g)=>{g=Math.round(g*10)/10;if(g>0&&!U.some(u=>u[0].split(' (')[0]===l))U.push([`${l} (${Math.round(g)} g)`,g])};
+  const raw=/\b(raw|uncooked|dry|dried)\b/.test(n);
+  const liquid=/Drinks|Soups/.test(cat)||/\b(milk|juice|water|drink|beverage|kefir|buttermilk|soda|cola|tea|coffee|beer|wine|soup|broth|smoothie|oil|vinegar|syrup|cream|nectar|lemonade|kvass|cocoa)\b/.test(n)&&!/\b(powder|dry|dried|bar|cheese|ice cream)\b/.test(n);
+  if(liquid){const d=/\boil\b/.test(n)?0.92:/syrup|honey/.test(n)?1.36:1;return[['ml',d],['g',1],['glass (200 ml)',200*d],['cup (240 ml)',240*d],['can (330 ml)',330*d],['tbsp (15 ml)',15*d],['tsp (5 ml)',5*d],['fl oz (30 ml)',29.57*d]]}
+  const R=[
+    [/\b(bread|toast|rye|loaf|baguette|ciabatta)\b/,[['slice',30]]],[/bagel/,[['bagel',95]]],[/\b(bun|roll|croissant|muffin)\b/,[['piece',60]]],[/tortilla|wrap\b|pita|lavash/,[['piece',50]]],
+    [/pancake|crepe|blini|waffle/,[['piece',40]]],[/pizza/,[['slice',107]]],[/\b(cake|pie|tart|cheesecake)\b/,[['slice',100]]],[/cookie|biscuit|cracker/,[['piece',12]]],[/chocolate/,[['square',6],['bar',100]]],
+    [/\begg\b|\beggs\b|egg,/,[['egg (large)',50]]],[/cheese/,/cottage|curd|cream cheese|ricotta|quark/.test(n)?[['cup',225],['tbsp',15]]:[['slice',20],['cube (1 in)',17]]],
+    [/\b(ham|salami|sausage|bacon|bologna|deli|prosciutto)\b/,[['slice',15]]],[/yogh?urt|skyr|kefir/,[['cup',245],['tbsp',15]]],
+    [/banana/,[['medium banana',118]]],[/\bapples?\b/,[['medium apple',182]]],[/orange/,[['medium orange',131]]],[/\bpears?\b/,[['medium pear',178]]],[/peach|nectarine/,[['medium',150]]],[/kiwi/,[['kiwi',75]]],[/\bplums?\b/,[['plum',66]]],[/mandarin|tangerine|clementine/,[['piece',74]]],
+    [/strawberr|blueberr|raspberr|blackberr|cranberr|cherr|grape|berr/,[['cup',145],['handful',40]]],
+    [/tomato(?!.*(sauce|paste|juice|soup))/,[['medium tomato',123]]],[/potato(?!.*(chip|crisp|fries))/,[['medium potato',173]]],[/carrot/,[['medium carrot',61]]],[/cucumber/,[['cucumber',300]]],[/\bonions?\b/,[['medium onion',110]]],[/avocado/,[['avocado',150]]],[/pepper(?!corn)/,[['medium pepper',119]]],
+    [/broccoli|cauliflower|cabbage|spinach|lettuce|kale|salad|beans, snap|green beans|peas|corn|mushroom|zucchini/,[['cup',90]]],
+    [/\b(oat|oats|oatmeal|porridge|muesli|granola)\b/,raw||/rolled|flakes|muesli|granola/.test(n)?[['cup',80],['tbsp',5]]:[['cup',234]]],
+    [/\b(rice|quinoa|couscous|buckwheat|bulgur|barley|millet|pasta|spaghetti|macaroni|noodle)\b/,raw?[['cup',185]]:[['cup',160]]],
+    [/flour/,[['cup',125],['tbsp',8]]],[/cereal|flakes|cornflakes/,[['cup',30]]],
+    [/\b(almond|walnut|cashew|hazelnut|peanut|pistachio|pecan|nut|seed)s?\b/,/butter|paste/.test(n)?[['tbsp',16]]:[['handful',30],['tbsp',9]]],
+    [/butter|margarine|ghee|lard/,[['tbsp',14],['tsp',5]]],[/\bsugar\b|honey|jam|jelly|syrup/,[['tsp',/honey|jam/.test(n)?7:4],['tbsp',/honey|jam/.test(n)?21:12.5]]],
+    [/mayonnaise|ketchup|mustard|sauce|dressing|pesto|hummus/,[['tbsp',15]]],
+    [/(chicken|turkey).*breast|breast.*(chicken|turkey)/,[['breast',raw?240:170]]],[/drumstick/,[['drumstick',raw?110:75]]],[/thigh/,[['thigh',raw?110:80]]],
+    [/Meat|Fish/i.test(cat)?/./:/^$/,[['portion',120]]]
+  ];
+  for(const[re,us]of R)if(re.test(n))for(const[l,g]of us)add(l,g);
+  return U;
+}
+let fsUnits=[];
 function fsOpen(f){
   fsPick=f;$('#fsRes').hidden=true;$('#fsPick').hidden=false;
   $('#fsName').textContent=f.n;
   const bits=[`${fmt(f.k)} kcal`,`${w1(f.p)} g protein`];if(f.cb!=null)bits.push(`${w1(f.cb)} g carbs`);if(f.f!=null)bits.push(`${w1(f.f)} g fat`);
   $('#fsPer').textContent='Per 100 g: '+bits.join(' · ');
-  $('#fsG').value=100;fsCalc();
+  fsUnits=unitsFor(f);
+  $('#fsU').innerHTML=fsUnits.map(([l],i)=>`<option value="${i}">${esc(l)}</option>`).join('');
+  const pref=fsUnits.findIndex(u=>/slice|egg|medium|piece|bagel|kiwi|plum|breast|drumstick|thigh|avocado|cucumber/.test(u[0]));
+  $('#fsU').value=pref>0?pref:0;fsUnitChange();
 }
-function fsCalc(){if(!fsPick)return;const g=Math.max(0,+$('#fsG').value||0);$('#fsOut').innerHTML=`<b>${fmt(fsPick.k*g/100)}</b> kcal · <b>${w1(fsPick.p*g/100)}</b> g protein`}
+const fsGram=()=>{const u=fsUnits[+$('#fsU').value]||['g',1];return Math.max(0,(+$('#fsG').value||0)*u[1])};
+function fsUnitChange(){
+  const u=fsUnits[+$('#fsU').value]||['g',1],isG=u[1]===1&&u[0]==='g',isMl=u[0]==='ml';
+  $('#fsG').value=isG||isMl?100:1;$('#fsG').step=isG||isMl?'1':'0.5';
+  const ch=isG?[50,100,150,200,250]:isMl?[100,200,250,330,500]:[0.5,1,1.5,2,3];
+  $('#fsChips').innerHTML=ch.map(v=>`<button type="button" class="chip" data-fsv="${v}">${v===0.5?'½':v===1.5?'1½':v}${isG?' g':isMl?' ml':''}</button>`).join('');
+  fsCalc();
+}
+function fsCalc(){if(!fsPick)return;const g=fsGram();$('#fsOut').innerHTML=`<b>${fmt(fsPick.k*g/100)}</b> kcal · <b>${w1(fsPick.p*g/100)}</b> g protein <span class="muted" style="font-size:13px">(${fmt(g)} g)</span>`}
 $('#fsG').addEventListener('input',fsCalc);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fsg]');if(!b)return;const v=b.dataset.fsg;$('#fsG').value=/^[+-]/.test(v)?Math.max(0,(+$('#fsG').value||0)+ +v):v;fsCalc()});
+$('#fsU').addEventListener('change',fsUnitChange);
+const fsStep=()=>{const u=fsUnits[+$('#fsU').value]||['g',1];return u[0]==='g'||u[0]==='ml'?10:0.5};
+$('#fsMinus').addEventListener('click',()=>{$('#fsG').value=Math.max(0,Math.round(((+$('#fsG').value||0)-fsStep())*10)/10);fsCalc()});
+$('#fsPlus').addEventListener('click',()=>{$('#fsG').value=Math.round(((+$('#fsG').value||0)+fsStep())*10)/10;fsCalc()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fsv]');if(!b)return;$('#fsG').value=b.dataset.fsv;fsCalc()});
 function fsClose(){fsPick=null;$('#fsPick').hidden=true}
 $('#fsCancel').addEventListener('click',fsClose);
 $('#fsAdd').addEventListener('click',()=>{
-  if(!fsPick||!store)return;const g=Math.round(+$('#fsG').value||0);if(!g){toast('Enter how many grams');return}
-  const nm=(fsPick.n.length>70?fsPick.n.slice(0,68)+'…':fsPick.n)+` (${g} g)`,id=uid('f_');
+  if(!fsPick||!store)return;const g=Math.round(fsGram());if(!g){toast('Enter an amount');return}
+  const u=fsUnits[+$('#fsU').value]||['g',1],q=+$('#fsG').value,ul=u[0].replace(/\s*\(.*\)$/,'');
+  const pl=q>1&&!/(s|oz|tbsp|tsp|\))$/.test(ul)?ul+'s':ul,amt=u[0]==='g'?`${g} g`:u[0]==='ml'?`${q} ml`:`${q} ${pl}, ${g} g`;
+  const nm=(fsPick.n.length>64?fsPick.n.slice(0,62)+'…':fsPick.n)+` (${amt})`,id=uid('f_');
   store.set(id,{type:'food',date:view.date,name:nm,kcal:Math.round(fsPick.k*g/100),protein:Math.round(fsPick.p*g/10)/10,t:Date.now()});
-  toast(`Added ${g} g`,()=>store.del(id));fsClose();$('#fsQ').value='';fsRender();
+  toast(`Added ${amt}`,()=>store.del(id));fsClose();$('#fsQ').value='';fsRender();
 });
 $('#fsRate').addEventListener('click',()=>{
   if(!fsPick)return;const f=fsPick,cat=FCATS[f.c]||'';

@@ -4,7 +4,7 @@ FUEL: calorie, activity and body tracker (offline Android web app)
 WHAT'S INSIDE (4 tabs, each with sub-tabs)
 - TODAY
   Log food: search a library of ~7,600 foods (raw ingredients included) and
-  enter grams, scan a barcode (Open Food Facts), or read a nutrition label on
+  enter grams or household units (slice, cup, ml, tbsp, piece...), scan a barcode (Open Food Facts), or read a nutrition label on
   the phone. Quick re-add of recent foods, water.
   Rate a food: Nutri-Score A-E for a barcode or label, without logging it.
   Week: 7-day summary, calories per day, measured maintenance calories.
