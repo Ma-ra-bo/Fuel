@@ -23,15 +23,19 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   Start: pick a workout from the dropdown and tap Start. GPS route map for
   outdoor sports, rep counter, gym sets (exercise, weight, reps) with a rest timer,
   templates, and optional Bluetooth heart-rate monitor for better calorie numbers.
-  Home: bodyweight and resistance-band routines with how-to for every exercise.
+  Home: bodyweight and resistance-band routines. Tap any exercise to watch an
+  animation of how it's done. "Your training focus" counts your sets per muscle
+  group over the last 7 days, flags what you've been skipping for your profile
+  and goal (e.g. glutes and hips for trans women, shoulders and back for trans
+  men), suggests exercises with sets and reps, and builds a focus workout.
   History, Records (personal bests, gym 1-rep max).
 - BODY
   Weight trend, Progress charts with a goal-date estimate, Body fat with calipers (with diagram), tape Measurements
   (with diagram), Progress photos with before/after.
 - PLAN
   Goals: weekly weigh-in, profile (incl. trans profiles and hormone start date),
-  body goal, measured maintenance. Training plans. Meds (schedule, dose log,
-  calendar reminders). Settings (themes, evening summary and weigh-in
+  body goal, measured maintenance. Training plans. Meds (several times a day, every
+  other day, every N days, chosen weekdays; dose log, calendar reminders). Settings (themes, evening summary and weigh-in
   reminders, updates, backup).
 - All data is saved on the phone only. Use Plan > Settings > Backup now and then.
 

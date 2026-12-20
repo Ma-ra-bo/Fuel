@@ -9,14 +9,23 @@
   const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
   const RDEF={water:{on:false,every:90,from:'08:00',to:'21:00',stop:true},meds:true,appt:'1h'};
   function settings(docs){const r=docs.get('remind')||{};return{...RDEF,...r,water:{...RDEF.water,...(r.water||{})}}}
-  function occ(m,k){const[h,mi]=(m.time||'09:00').split(':').map(Number),d=parse(m.start);d.setDate(d.getDate()+k*intv(m));d.setHours(h,mi,0,0);return d.getTime()}
+  const DAY=864e5;
+  // All the times of day a medication is due ("morning and evening" = two times).
+  function medTimes(m){const t=(m.times&&m.times.length?m.times:[m.time||'09:00']).filter(Boolean);return[...new Set(t)].sort()}
+  function dayOk(m,d){const k=Math.round((d-parse(m.start))/DAY);if(k<0)return false;
+    if(m.sched==='once')return k===0;if(m.sched==='days')return(m.days||[]).includes(d.getDay());return k%intv(m)===0}
+  const at=(d,t)=>{const x=new Date(d),[h,mi]=t.split(':').map(Number);x.setHours(h,mi,0,0);return x.getTime()};
+  function occAfter(m,x){const T=medTimes(m),st=parse(m.start);let d=new Date(Math.max(x,st.getTime()-1));d.setHours(0,0,0,0);if(d<st)d=new Date(st);
+    for(let i=0;i<800;i++){if(dayOk(m,d))for(const t of T){const o=at(d,t);if(o>x)return o}if(m.sched==='once'&&d>=st)return null;d.setDate(d.getDate()+1)}return null}
+  function occBefore(m,x){const T=medTimes(m).slice().reverse(),st=parse(m.start);let d=new Date(x);d.setHours(0,0,0,0);
+    for(let i=0;i<800&&d>=st;i++){if(dayOk(m,d))for(const t of T){const o=at(d,t);if(o<=x)return o}d.setDate(d.getDate()-1)}return null}
   function nextDue(id,m,docs,now){
     let last=null;for(const[,d]of docs)if(d&&d.type==='dose'&&d.med===id&&(!last||d.at>last))last=d.at;
-    const s0=occ(m,0);
-    if(m.sched==='once')return last?null:s0;
-    const I=intv(m)*864e5;
-    if(!last)return s0+Math.max(0,Math.floor((now-s0)/I))*I;
-    const ld=new Date(last),[h,mi]=(m.time||'09:00').split(':').map(Number);ld.setHours(h,mi,0,0);ld.setDate(ld.getDate()+intv(m));return ld.getTime();
+    if(m.sched==='once')return last?null:occAfter(m,-Infinity);
+    if(!last){const b=occBefore(m,now);return b!=null?b:occAfter(m,now)}
+    // the dose counts for the scheduled time it was closest to; the next one after that is due
+    const a=occBefore(m,last),b=occAfter(m,last);let cov=a;if(b!=null&&(a==null||b-last<last-a))cov=b;
+    return occAfter(m,cov==null?last:cov);
   }
   // Water reminder times for a day, in minutes after midnight.
   function waterSlots(w){const a=mins(w.from),b=mins(w.to),e=Math.max(30,+w.every||90),out=[];for(let t=a;t<=b;t+=e)out.push(t);return out}
@@ -49,5 +58,5 @@
     for(const k in fired)if(now-fired[k]>3*864e5)delete fired[k];
     return out;
   }
-  G.FuelRemind={due,settings,waterSlots,RDEF,ymd};
+  G.FuelRemind={due,settings,waterSlots,RDEF,ymd,nextDue,medTimes,occAfter,intv};
 })(typeof self!=='undefined'?self:this);

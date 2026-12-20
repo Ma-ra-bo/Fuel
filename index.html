@@ -47,6 +47,18 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.exbox{background:var(--soft);border-radius:var(--r);padding:8px;aspect-ratio:240/184}
+.exanim{width:100%;height:100%;display:block}.exanim polyline,.exanim line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.xfig{stroke:var(--ink);stroke-width:7}.xfar{opacity:.38}.xtor{stroke-width:9}.xhead{fill:var(--ink);stroke:none}
+.xband{stroke:var(--tom);stroke-width:3;fill:none}.xring{fill:none}.xfloor{stroke:var(--line);stroke-width:2}
+.xp{fill:var(--line)}.xpl{stroke:var(--line);stroke-width:4}.xb{fill:var(--tom)}
+.exrow{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;cursor:pointer}.exrow:focus-visible{outline:3px solid var(--sun)}
+.exth{width:58px;height:44px;flex:none;background:var(--soft);border-radius:10px;overflow:hidden}.exth .exanim{width:100%;height:100%}.exth .xfig{stroke-width:9}.exth .xtor{stroke-width:11}
+.fgrow{padding:8px 0;border-top:1px solid var(--line)}.fgrow:first-of-type{border-top:0}
+.fgtop{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:15px}
+.fgst{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--soft)}.fgst.low{background:var(--tom);color:#fff}.fgst.mid{background:var(--sun);color:#222}.fgst.ok{background:#2fb344;color:#fff}
+.fgbar{height:8px;background:var(--soft);border-radius:999px;margin:6px 0 4px;overflow:hidden}.fgbar i{display:block;height:100%;background:var(--tom);border-radius:999px}
+.fgsub{font-size:13px;color:var(--mute)}.fgsub .linkbtn{color:var(--tom)}
 .tog{display:flex!important;gap:10px;align-items:center;font-size:15px;color:var(--ink)}.tog input{width:22px!important;height:22px!important;min-height:22px!important;flex:none;accent-color:var(--tom);margin:0}.linkbtn{all:unset;cursor:pointer;color:var(--mute);font-weight:600}.linkbtn:focus-visible{outline:2px solid var(--sun)}
 
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -523,7 +535,8 @@ details.card[open]>summary{margin-bottom:12px}
   </div>
 
   <div class="subp" data-sub="home" hidden>
-    <div class="card"><h3 class="ct">Train at home</h3><p style="margin:0;font-size:14px">Bodyweight and resistance-band routines that need no gym. A set of loop bands and a mini band (light, medium, heavy) covers everything here. Tap a routine to see how to do each exercise, then start it: the exercises appear as a plan in your workout screen.</p></div>
+    <div class="card"><h3 class="ct">Train at home</h3><p style="margin:0;font-size:14px">Bodyweight and resistance-band routines that need no gym. A set of loop bands and a mini band (light, medium, heavy) covers everything here. Tap a routine, then tap any exercise to watch how it’s done. Start it, and the exercises appear as a plan in your workout screen.</p></div>
+    <div id="homeFocus"></div>
     <h2 id="homeRecH" style="margin:20px 0 0">Recommended for your goal</h2>
     <div id="homeRec"></div>
     <h2 style="margin:20px 0 0">All home routines</h2>
@@ -736,10 +749,13 @@ details.card[open]>summary{margin-bottom:12px}
       <form id="medForm" class="form2" autocomplete="off">
         <label class="full">Name<input id="mdName" required maxlength="60" placeholder="e.g. Estradiol gel, Testosterone injection, Blood test"></label>
         <label>Type<select id="mdKind"><option value="med">Medication</option><option value="inj">Injection</option><option value="appt">Appointment</option><option value="blood">Blood test</option><option value="other">Other</option></select></label>
-        <label>Repeats<select id="mdSched"><option value="daily">Every day</option><option value="every">Every few days</option><option value="weekly">Every week</option><option value="once">Once</option></select></label>
-        <label id="mdEveryL" hidden>Every how many days<input id="mdEvery" type="number" inputmode="numeric" min="2" max="365" value="14"></label>
+        <label>Repeats<select id="mdSched"><option value="daily">Every day</option><option value="every2">Every other day</option><option value="every">Every few days…</option><option value="days">Certain weekdays</option><option value="weekly">Every week</option><option value="once">Once</option></select></label>
+        <label id="mdEveryL" hidden>Every how many days<input id="mdEvery" type="number" inputmode="numeric" min="2" max="365" value="10"></label>
+        <div class="full" id="mdDaysL" hidden><span style="font-size:13px;color:var(--mute)">Which days</span><div id="mdDays" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div></div>
         <label>Starting / date<input id="mdStart" type="date" required></label>
-        <label>Time<input id="mdTime" type="time" value="09:00" required></label>
+        <div class="full"><span style="font-size:13px;color:var(--mute)">Times of day</span>
+          <div id="mdTimes" style="display:grid;gap:8px;margin-top:6px"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="chip" data-tpre="08:00">Morning</button><button type="button" class="chip" data-tpre="20:00">Evening</button><button type="button" class="chip" data-tpre="08:00,20:00">Morning &amp; evening</button><button type="button" class="chip" data-tpre="08:00,14:00,20:00">3 times a day</button><button type="button" class="chip" id="mdAddTime">+ Add a time</button></div></div>
         <label class="full">Notes<input id="mdNotes" maxlength="120" placeholder="optional, e.g. left thigh, fasting"></label>
         <label class="full" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px"><input id="mdHrt" type="checkbox" style="width:22px;min-height:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--tom)"><span>This is my hormone therapy<br><span class="muted" style="font-size:13px">Sets your hormone start date in your profile, so the calorie and body-fat formulas adjust automatically.</span></span></label>
         <input type="hidden" id="mdId">
@@ -866,7 +882,7 @@ nav a[aria-current=page]{color:var(--tom)}
     </div>
     <div id="sGymBox" hidden>
       <div id="gPlan" class="gplan"></div>
-      <label style="font-size:13px;color:var(--mute);display:grid;gap:4px">Exercise<input id="gEx" list="gExList" placeholder="e.g. Bench press" maxlength="40"></label><datalist id="gExList"></datalist><div id="gLast" style="font-size:13px;color:var(--tom);margin-top:4px"></div><div id="gHow" class="muted" style="font-size:13px;margin-top:4px"></div>
+      <label style="font-size:13px;color:var(--mute);display:grid;gap:4px">Exercise<input id="gEx" list="gExList" placeholder="e.g. Bench press" maxlength="40"></label><datalist id="gExList"></datalist><div id="gLast" style="font-size:13px;color:var(--tom);margin-top:4px"></div><div id="gHow" class="muted" style="font-size:13px;margin-top:4px"></div><button type="button" class="linkbtn" id="gShow" hidden style="font-size:14px;color:var(--tom);margin-top:4px">▶ Show me how</button>
       <div class="gymrow">
         <div><div class="muted lbl" id="gKgL">Weight (kg)</div><div class="reprow"><button type="button" data-gw="-2.5" aria-label="Less weight">−</button><input id="gKg" type="number" inputmode="decimal" step="0.5" min="0" value="20"><button type="button" data-gw="2.5" aria-label="More weight">+</button></div></div>
         <div><div class="muted lbl">Reps</div><div class="reprow"><button type="button" data-gr="-1" aria-label="One less">−</button><input id="gReps" type="number" inputmode="numeric" min="0" value="8"><button type="button" data-gr="1" aria-label="One more">+</button></div></div>
@@ -925,6 +941,15 @@ nav a[aria-current=page]{color:var(--tom)}
 </div>
 <div id="nudge" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:39;background:var(--card);color:var(--ink);border:var(--bw) solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 12px 34px rgba(0,0,0,.22)"><b id="nudgeT" style="display:block;font:700 17px var(--fh)"></b><div id="nudgeB" style="font-size:14px;margin:6px 0 10px"></div><div style="display:flex;gap:8px"><button type="button" class="primary" id="nudgeGo" style="flex:1">Open</button><button type="button" class="ghost" id="nudgeX">Dismiss</button></div></div>
 <div id="updBar" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:40;background:var(--plum);color:var(--onPlum);border-radius:var(--r);padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)"><span style="flex:1;font-size:15px"><b>New version ready.</b> Your data is kept.</span><button type="button" id="updNow" style="background:var(--onPlum);color:var(--plum)">Update</button></div>
+<div class="over" id="exOv" hidden>
+  <div class="ohead"><b id="exTitle">Exercise</b><button type="button" id="exClose">Close</button></div>
+  <div style="overflow:auto;padding:16px"><div style="max-width:520px;margin:0 auto">
+    <div id="exAnim" class="exbox"></div>
+    <p id="exRx" style="font:700 17px/1.3 var(--fh);margin:14px 0 6px"></p>
+    <p id="exHow" style="margin:0 0 8px;font-size:15px"></p>
+    <p class="note" id="exMus" style="margin:0"></p><p class="note" id="exEq" style="margin:4px 0 0"></p>
+  </div></div>
+</div>
 <div class="over" id="rcpOv" hidden>
   <div class="ohead"><b id="rcpTitle">Recipe</b><button type="button" id="rcpClose">Close</button></div>
   <div class="rcpscroll" style="overflow:auto;padding:16px"><div style="max-width:640px;margin:0 auto" id="rcpBody"></div></div>
@@ -939,6 +964,7 @@ nav a[aria-current=page]{color:var(--tom)}
 
 <script src="lib/leaflet/leaflet.js"></script>
 <script src="lib/tesseract/tesseract.min.js"></script>
+<script src="exanim.js"></script>
 <script src="remind.js"></script>
 <script>
 {
@@ -2113,7 +2139,7 @@ function gymPlan(){
 function gymHint(){const ls=lastSet($('#gEx').value.trim());$('#gLast').textContent=ls?`Last time: ${w1(ls.kg).replace(/\.0$/,'')} kg × ${ls.reps}. Try to beat it!`:''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b||!SS)return;const it=SS.tpl[+b.dataset.plan],ls=lastSet(it.ex);
   $('#gEx').value=it.ex;$('#gReps').value=parseInt(it.reps)||8;$('#gKg').value=ls?ls.kg:(it.kg||0);gymHint();
-  $('#gHow').textContent=it.how||'';});
+  $('#gHow').textContent=it.how||'';const xid=EXBYNAME[String(it.ex).toLowerCase()];$('#gShow').hidden=!xid;if(xid){$('#gShow').dataset.exa=xid;$('#gShow').dataset.rx=it.sets+' × '+it.reps}});
 $('#gEx').addEventListener('input',gymHint);
 function saveTpl(){
   const g=gymGroups(SS.gsets||[]);if(!g.size){toast('Log some sets first');return}
@@ -2167,15 +2193,17 @@ const ROUTINES=[
 ];
 function renderHome(){
   const g=curGoal(),sx=P().sex;
+  renderFocus();
   const rec=ROUTINES.filter(r=>r.goals.includes(g)&&r.sex.includes(sx||'m'));
-  const rest=ROUTINES.filter(r=>!rec.includes(r));
+  const rest=ROUTINES.filter(r=>!rec.includes(r)&&r.id!=='focus');
   const card=r=>`<details class="card"><summary>${esc(r.n)} <small style="font:500 12px var(--fb);color:var(--mute);margin-left:auto">${r.ex.length} exercises</small></summary>
     <p style="margin:0 0 10px;font-size:14px">${esc(r.note)}</p>
-    <ul class="list">${r.ex.map(([id,sets,reps])=>{const e=HOME_EX[id];return`<li style="align-items:flex-start"><span class="nm"><b>${esc(e.n)}</b> <small class="muted">· ${e.eq}</small><small style="display:block;font-size:13px;color:var(--mute);margin-top:2px">${esc(e.how)}</small></span><span class="kc" style="font-weight:500">${sets} × ${esc(reps)}</span></li>`}).join('')}</ul>
+    <ul class="list">${r.ex.map(([id,sets,reps])=>{const e=HOME_EX[id];return`<li style="align-items:flex-start"><button type="button" class="exrow" data-exa="${id}" data-rx="${sets} × ${esc(reps)}"><span class="exth" data-still="${id}"></span><span class="nm"><b>${esc(e.n)}</b> <small class="muted">· ${e.eq}</small><small style="display:block;font-size:13px;color:var(--mute);margin-top:2px">Tap to see how ▶</small></span><span class="kc" style="font-weight:500">${sets} × ${esc(reps)}</span></button></li>`}).join('')}</ul>
     <button type="button" class="primary" data-homego="${r.id}" style="width:100%;margin-top:12px">Start this workout</button></details>`;
   $('#homeRec').innerHTML=rec.length?rec.map(card).join(''):'';
   $('#homeAll').innerHTML=rest.map(card).join('');
   $('#homeRecH').hidden=!rec.length;
+  document.querySelectorAll('#homeRec details,#homeAll details').forEach(d=>{if(!d._t){d._t=1;d.addEventListener('toggle',()=>{if(d.open)d.querySelectorAll('[data-still]').forEach(x=>{if(!x.firstChild)ExAnim.still(x,x.dataset.still,ExAnim.E[x.dataset.still]?((ExAnim.E[x.dataset.still].ms||[850])[0]+300):0)})})}});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-homego]');if(!b)return;
   sKind='home';$('#sKindSel').value='home';sOpts();tplOptions();$('#sTpl').value='r:'+b.dataset.homego;
@@ -2184,6 +2212,72 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-homego]');
 
 $('#sumTpl').addEventListener('click',()=>{saveTpl();$('#sumTpl').hidden=true});
 $('#sTpl').addEventListener('change',()=>{});
+
+/* ---------- exercise animations + training focus ---------- */
+const MG={
+  glutes:{n:'Glutes',ex:['bbridge','slhip','bridge','bkick'],al:['hip thrust','glute','kickback','bridge'],mus:'glutes (bum), with some hamstrings'},
+  hips:{n:'Outer hips',ex:['bwalk'],al:['abduct','lateral walk','band walk','clam','monster walk','fire hydrant'],mus:'the side of the hips (gluteus medius), which gives width and a rounder shape to the hips'},
+  hinge:{n:'Hamstrings & lower back',ex:['brdl','superman'],al:['deadlift','rdl','hamstring','good morning','back extension','leg curl'],mus:'hamstrings, glutes and lower back'},
+  shoulders:{n:'Shoulders',ex:['blat','bpress','pike'],al:['lateral raise','overhead','shoulder press','military','pike','arnold'],mus:'shoulders (deltoids), which give upper-body width'},
+  pull:{n:'Back',ex:['brow','bpulldown','invrow','bface','bpull'],al:['row','pulldown','pull-up','pullup','pull up','chin-up','chin up','face pull','pull-apart'],mus:'upper back and lats, and helps posture'},
+  push:{n:'Chest & triceps',ex:['pushup','bchest','dips','btri'],al:['bench','push-up','pushup','push up','chest','dip','tricep','fly'],mus:'chest, front of shoulders and triceps'},
+  arms:{n:'Biceps',ex:['bcurl'],al:['curl'],mus:'biceps'},
+  legs:{n:'Squats & lunges',ex:['squat','split','bsquat','rlunge'],al:['squat','lunge','leg press','step-up','step up','wall sit'],mus:'thighs (quads) and glutes'},
+  core:{n:'Core',ex:['plank','deadbug','sideplank','climbers'],al:['plank','crunch','dead bug','sit-up','sit up','leg raise','hollow'],mus:'deep belly muscles and the sides of the waist'}
+};
+const EXG={};for(const[g,v]of Object.entries(MG))v.ex.forEach(id=>EXG[id]=g);Object.assign(EXG,{wallsit:'legs',jsquat:'legs'});
+const EXBYNAME={};for(const[id,e]of Object.entries(HOME_EX))EXBYNAME[e.n.toLowerCase()]=id;
+const HOLD=new Set(['plank','sideplank','wallsit','climbers']);
+function exGroup(name){const n=String(name||'').toLowerCase().trim(),id=EXBYNAME[n];if(id&&EXG[id])return EXG[id];
+  for(const[g,v]of Object.entries(MG))if(v.al.some(a=>n.includes(a)))return g;return null}
+function setsByGroup(days){const from=addDays(today(),-(days-1)),c={},byEx={};
+  for(const[,d]of all('act'))if(d.date>=from&&d.gymSets)for(const st of d.gymSets){const g=exGroup(st.ex);if(g){c[g]=(c[g]||0)+1;const id=EXBYNAME[String(st.ex).toLowerCase()];if(id)byEx[id]=(byEx[id]||0)+1}}
+  return{c,byEx}}
+function focusTargets(){const sx=P().sex||'m',g=curGoal();
+  let T=sx==='tw'?{glutes:12,legs:9,hips:6,hinge:4,core:6,pull:3}
+    :sx==='f'?{glutes:9,legs:9,hips:4,hinge:6,pull:6,core:6,push:4,shoulders:3}
+    :sx==='tm'?{push:10,pull:10,shoulders:9,legs:6,arms:4,hinge:4,core:4}
+    :{push:9,pull:9,legs:9,shoulders:6,hinge:6,core:4,glutes:3,arms:3};
+  if(g==='maintain')for(const k in T)T[k]=Math.max(2,Math.round(T[k]*.7));
+  return T}
+function rxFor(grp,id){const g=curGoal(),sx=P().sex;
+  if(HOLD.has(id))return id==='climbers'?'3 × 30 s':'3 × 30–45 s';
+  if(id==='bwalk')return'3 × 12 steps each way';
+  if((sx==='tw'||sx==='f')&&(grp==='glutes'||grp==='hips'))return g==='build'||g==='recomp'?'4 × 10–15, squeeze 2 s at the top':'4 × 12–20, squeeze 2 s at the top';
+  return g==='build'||g==='recomp'?'4 × 8–12':g==='reduce'?'3 × 15–20, light':g==='cut'?'3 × 10–15':'3 × 10–15'}
+const FOCUS_WHY={
+  tw:'For a rounder, fuller lower body, most of your training goes to glutes, hips and legs. Upper-body work stays light, for posture. On estrogen, muscle builds more slowly, so steady glute work 2–3 times a week matters most.',
+  tm:'For broader shoulders and a bigger chest and back, upper-body pressing and pulling come first, with legs kept strong. Testosterone helps you build muscle faster when you train these regularly.',
+  f:'A balanced plan with extra glute and leg work, plus enough back work for good posture.',
+  m:'A balanced plan for the whole body: push, pull and legs.'};
+function renderFocus(){
+  const el=$('#homeFocus');if(!el)return;
+  const T=focusTargets(),{c}=setsByGroup(7),{byEx}=setsByGroup(28),sx=P().sex||'m';
+  const rows=Object.entries(T).map(([g,t])=>{const d=c[g]||0,r=d/t;return{g,t,d,r}}).sort((a,b)=>a.r-b.r||b.t-a.t);
+  const pick=g=>MG[g].ex.slice().sort((a,b)=>(byEx[a]||0)-(byEx[b]||0))[0];
+  const low=rows.filter(x=>x.r<.75).slice(0,4);
+  const ROUT={id:'focus',n:'Your focus workout',goals:[],sex:[],ex:(low.length?low:rows.slice(0,4)).map(x=>{const id=pick(x.g),rx=rxFor(x.g,id),m=rx.match(/^(\d+) × (.+)$/);return[id,m?+m[1]:3,m?m[2]:rx]}),note:''};
+  const ix=ROUTINES.findIndex(r=>r.id==='focus');if(ix>=0)ROUTINES[ix]=ROUT;else ROUTINES.push(ROUT);
+  const st=r=>r>=1?['Done this week','ok']:r>=.75?['Nearly there','ok']:r>=.34?['A bit low','mid']:['Needs work','low'];
+  el.innerHTML=`<div class="card"><h3 class="ct">Your training focus <small>last 7 days</small></h3>
+    <p style="margin:0 0 12px;font-size:14px">${esc(FOCUS_WHY[sx]||FOCUS_WHY.m)}</p>
+    ${rows.map(x=>{const[l,c2]=st(x.r),id=pick(x.g);return`<div class="fgrow"><div class="fgtop"><b>${esc(MG[x.g].n)}</b><span class="fgst ${c2}">${l}</span></div>
+      <div class="fgbar"><i style="width:${Math.min(100,x.r*100).toFixed(0)}%"></i></div>
+      <div class="fgsub">${x.d} of ${x.t} sets${x.r<.75?` · try <button type="button" class="linkbtn" data-exa="${id}" data-rx="${esc(rxFor(x.g,id))}">${esc(HOME_EX[id].n)} ▶</button> ${esc(rxFor(x.g,id))}`:''}</div></div>`}).join('')}
+    <button type="button" class="primary" data-homego="focus" style="width:100%;margin-top:14px">Start a focus workout</button>
+    <p class="note">Counts the sets you log in workouts, at home or the gym. Sets are matched to muscle groups by exercise name. Weekly targets are typical ranges for your profile and goal.</p></div>`;
+}
+let exStop=null;
+function openEx(id,rx){
+  const e=HOME_EX[id];if(!e)return;const g=EXG[id];
+  $('#exTitle').textContent=e.n;$('#exRx').textContent=rx?'Suggested: '+rx:'';$('#exRx').hidden=!rx;
+  $('#exHow').textContent=e.how;$('#exMus').textContent=g?'Works: '+MG[g].mus+'.':'';
+  $('#exEq').textContent=e.eq==='Band'?'You need a resistance band.':'No equipment needed.';
+  if(exStop)exStop();exStop=ExAnim.play($('#exAnim'),id);$('#exOv').hidden=false;
+}
+function closeEx(){if(exStop)exStop();exStop=null;$('#exOv').hidden=true}
+$('#exClose').addEventListener('click',closeEx);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exa]');if(!b)return;e.preventDefault();openEx(b.dataset.exa,b.dataset.rx||'')});
 
 /* ---------- progress charts + goal estimate ---------- */
 function miniChart(svg,pts,unit,goal){
@@ -2575,14 +2669,7 @@ $('#phDel').addEventListener('click',()=>{
 const MK={med:'Medication',inj:'Injection',appt:'Appointment',blood:'Blood test',other:'Other'};
 const intv=m=>m.sched==='daily'?1:m.sched==='weekly'?7:m.sched==='every'?Math.max(2,+m.every||2):0;
 const doseList=id=>all('dose').filter(([,d])=>d.med===id).map(([k,d])=>({id:k,...d})).sort((a,b)=>b.at-a.at);
-function occ(m,k){const[h,mi]=(m.time||'09:00').split(':').map(Number),d=parse(m.start);d.setDate(d.getDate()+k*intv(m));d.setHours(h,mi,0,0);return d.getTime()}
-function nextDue(m){
-  const ds=doseList(m.id),s0=occ(m,0);
-  if(m.sched==='once')return ds.length?null:s0;
-  const I=intv(m)*864e5;
-  if(!ds.length)return s0+Math.max(0,Math.floor((Date.now()-s0)/I))*I;
-  const ld=new Date(ds[0].at),[h,mi]=(m.time||'09:00').split(':').map(Number);ld.setHours(h,mi,0,0);ld.setDate(ld.getDate()+intv(m));return ld.getTime();
-}
+function nextDue(m){return FuelRemind.nextDue(m.id,m,docs,Date.now())}
 const hm=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 function dueTxt(t){
   if(t==null)return['Done',''];
@@ -2593,12 +2680,25 @@ function dueTxt(t){
   const days=Math.round((parse(d)-parse(today()))/864e5);
   return[days<7?`${new Date(t).toLocaleDateString('en-GB',{weekday:'short'})} ${hm(t)}`:`In ${days} days`,''];
 }
-const schedTxt=m=>m.sched==='daily'?'every day':m.sched==='weekly'?'every week':m.sched==='every'?`every ${intv(m)} days`:'once';
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const schedTxt=m=>{const T=FuelRemind.medTimes(m),n=intv(m);const w=m.sched==='daily'?'every day':m.sched==='weekly'?'every week':m.sched==='every'?(n===2?'every other day':`every ${n} days`):m.sched==='days'?(m.days&&m.days.length?[1,2,3,4,5,6,0].filter(d=>m.days.includes(d)).map(d=>DOW[d]).join(', '):'no days picked'):'once';return`${w} at ${T.join(' & ')}`};
+function mdTimesSet(L){L=(L&&L.length?L:['09:00']).slice(0,6);$('#mdTimes').innerHTML=L.map((t,i)=>`<div style="display:flex;gap:8px;align-items:center"><input type="time" class="mdT" value="${esc(t)}" required aria-label="Time ${i+1}" style="flex:1">${L.length>1?`<button type="button" class="ghostbtn" data-tdel="${i}" aria-label="Remove this time" style="min-width:44px">×</button>`:''}</div>`).join('')}
+const mdTimesGet=()=>[...new Set([...document.querySelectorAll('#mdTimes .mdT')].map(x=>x.value).filter(Boolean))].sort();
+let mdDaysSel=[1,3,5];
+function mdDaysDraw(){$('#mdDays').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button type="button" class="chip" data-mday="${d}" aria-pressed="${mdDaysSel.includes(d)}">${DOW[d]}</button>`).join('')}
+function mdSchedUI(){const v=$('#mdSched').value;$('#mdEveryL').hidden=v!=='every';$('#mdDaysL').hidden=v!=='days';if(v==='days')mdDaysDraw()}
+mdTimesSet(['09:00']);
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-tpre]');if(p){mdTimesSet(p.dataset.tpre.split(','));return}
+  const d=e.target.closest('[data-tdel]');if(d){const L=[...document.querySelectorAll('#mdTimes .mdT')].map(x=>x.value);L.splice(+d.dataset.tdel,1);mdTimesSet(L);return}
+  const w=e.target.closest('[data-mday]');if(w){const k=+w.dataset.mday;mdDaysSel=mdDaysSel.includes(k)?mdDaysSel.filter(x=>x!==k):[...mdDaysSel,k];mdDaysDraw();return}
+  if(e.target.closest('#mdAddTime')){const L=[...document.querySelectorAll('#mdTimes .mdT')].map(x=>x.value);if(L.length>=6){toast('Up to 6 times a day');return}const last=L[L.length-1]||'08:00',h=Math.min(23,+last.split(':')[0]+4);L.push(pad(h)+':'+last.split(':')[1]);mdTimesSet(L)}
+});
 function renderMeds(){
   if(!$('#mdStart').value)$('#mdStart').value=today();
   const L=all('med').map(([id,d])=>({id,...d})).map(m=>({...m,due:nextDue(m)})).sort((a,b)=>(a.due??9e15)-(b.due??9e15));
   $('#medList').innerHTML=L.length?L.map(m=>{const[t,c]=dueTxt(m.due),last=doseList(m.id)[0],act=m.kind==='appt'||m.kind==='blood'||m.sched==='once'?'Done':'Taken';
-    return`<div class="med"><div class="top"><div><b>${esc(m.name)}</b><div class="muted" style="font-size:13px">${esc(MK[m.kind]||'')} · ${esc(schedTxt(m))} at ${esc(m.time)}${m.hrt?' · hormone therapy':''}${m.notes?' · '+esc(m.notes):''}</div>${last?`<div class="muted" style="font-size:13px">Last: ${esc(dayName(ymd(new Date(last.at))))} ${esc(hm(last.at))}</div>`:''}</div><span class="due ${c}">${esc(t)}</span></div>
+    return`<div class="med"><div class="top"><div><b>${esc(m.name)}</b><div class="muted" style="font-size:13px">${esc(MK[m.kind]||'')} · ${esc(schedTxt(m))}${m.hrt?' · hormone therapy':''}${m.notes?' · '+esc(m.notes):''}</div>${last?`<div class="muted" style="font-size:13px">Last: ${esc(dayName(ymd(new Date(last.at))))} ${esc(hm(last.at))}</div>`:''}</div><span class="due ${c}">${esc(t)}</span></div>
       <div class="acts2">${m.due!=null?`<button type="button" class="primary" data-take="${esc(m.id)}">${act}</button>`:''}<button type="button" class="ghostbtn" data-ics="${esc(m.id)}">Add to calendar</button><button type="button" class="ghostbtn" data-medit="${esc(m.id)}">Edit</button><button type="button" class="ghostbtn" data-del="${esc(m.id)}">Delete</button></div></div>`}).join('')
     :'<p class="empty" style="margin:0">Nothing scheduled yet. Add your medication, injections, appointments or blood tests below.</p>';
   const D=all('dose').map(([id,d])=>({id,...d})).sort((a,b)=>b.at-a.at).slice(0,40);
@@ -2606,33 +2706,35 @@ function renderMeds(){
   const perm='Notification'in window?Notification.permission:'unsupported';
   renderRem();
 }
-$('#mdSched').addEventListener('change',()=>{$('#mdEveryL').hidden=$('#mdSched').value!=='every'});
+$('#mdSched').addEventListener('change',mdSchedUI);
 $('#medForm').addEventListener('submit',e=>{
   e.preventDefault();if(!store)return;
   const id=$('#mdId').value||uid('med_'),hrt=$('#mdHrt').checked;
-  const m={type:'med',name:$('#mdName').value.trim(),kind:$('#mdKind').value,sched:$('#mdSched').value,every:+$('#mdEvery').value||14,start:$('#mdStart').value||today(),time:$('#mdTime').value||'09:00',notes:$('#mdNotes').value.trim(),hrt,t:Date.now()};
+  const sv=$('#mdSched').value,times=mdTimesGet();
+  if(sv==='days'&&!mdDaysSel.length){toast('Pick at least one day');return}
+  if(!times.length){toast('Add a time');return}
+  const m={type:'med',name:$('#mdName').value.trim(),kind:$('#mdKind').value,sched:sv==='every2'?'every':sv,every:sv==='every2'?2:Math.max(2,+$('#mdEvery').value||10),days:sv==='days'?mdDaysSel.slice().sort():undefined,start:$('#mdStart').value||today(),time:times[0],times,notes:$('#mdNotes').value.trim(),hrt,t:Date.now()};
   if(!m.name)return;
   store.set(id,m);
   if(hrt){const raw=Object.assign({type:'profile'},docs.get('profile')||{});if(!raw.hstart||m.start<raw.hstart){raw.hstart=m.start;store.set('profile',raw);toast('Saved. Your hormone start date is now '+dayName(m.start)+'.')}else toast('Saved')}else toast('Saved');
-  $('#medForm').reset();$('#mdId').value='';$('#mdStart').value=today();$('#mdEveryL').hidden=true;$('#mdSave').textContent='Save';$('#medAddSum').textContent='Add medication or appointment';$('#medAddCard').open=false;
+  $('#medForm').reset();$('#mdId').value='';$('#mdStart').value=today();mdTimesSet(['09:00']);mdDaysSel=[1,3,5];mdSchedUI();$('#mdSave').textContent='Save';$('#medAddSum').textContent='Add medication or appointment';$('#medAddCard').open=false;
 });
 document.addEventListener('click',e=>{
   const tk=e.target.closest('[data-take]');
   if(tk&&store){const id=uid('dose_'),m=docs.get(tk.dataset.take);store.set(id,{type:'dose',med:tk.dataset.take,at:Date.now(),date:today()});toast(`${m?m.name:'Dose'} logged`,()=>store.del(id));return}
   const ed=e.target.closest('[data-medit]');
-  if(ed){const m=docs.get(ed.dataset.medit);if(!m)return;$('#mdId').value=ed.dataset.medit;$('#mdName').value=m.name;$('#mdKind').value=m.kind;$('#mdSched').value=m.sched;$('#mdEvery').value=m.every||14;$('#mdEveryL').hidden=m.sched!=='every';$('#mdStart').value=m.start;$('#mdTime').value=m.time;$('#mdNotes').value=m.notes||'';$('#mdHrt').checked=!!m.hrt;$('#mdSave').textContent='Save changes';$('#medAddSum').textContent='Edit '+m.name;$('#medAddCard').open=true;$('#medAddCard').scrollIntoView({behavior:'smooth'});return}
+  if(ed){const m=docs.get(ed.dataset.medit);if(!m)return;$('#mdId').value=ed.dataset.medit;$('#mdName').value=m.name;$('#mdKind').value=m.kind;$('#mdSched').value=m.sched==='every'&&+m.every===2?'every2':m.sched;$('#mdEvery').value=m.every||10;mdDaysSel=(m.days||[1,3,5]).slice();mdSchedUI();$('#mdStart').value=m.start;mdTimesSet(FuelRemind.medTimes(m));$('#mdNotes').value=m.notes||'';$('#mdHrt').checked=!!m.hrt;$('#mdSave').textContent='Save changes';$('#medAddSum').textContent='Edit '+m.name;$('#medAddCard').open=true;$('#medAddCard').scrollIntoView({behavior:'smooth'});return}
   const ic=e.target.closest('[data-ics]');
   if(ic){const m=docs.get(ic.dataset.ics);if(m)icsDownload(ic.dataset.ics,m)}
 });
 function icsDownload(id,m){
-  const d=parse(m.start),[h,mi]=m.time.split(':'),st=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(+h)}${pad(+mi)}00`;
-  const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
-  const rr=m.sched==='daily'?'RRULE:FREQ=DAILY':m.sched==='weekly'?'RRULE:FREQ=WEEKLY':m.sched==='every'?`RRULE:FREQ=DAILY;INTERVAL=${intv(m)}`:'';
+  const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),BY=['SU','MO','TU','WE','TH','FR','SA'];
+  const rr=m.sched==='daily'?'RRULE:FREQ=DAILY':m.sched==='weekly'?'RRULE:FREQ=WEEKLY':m.sched==='every'?`RRULE:FREQ=DAILY;INTERVAL=${intv(m)}`:m.sched==='days'?`RRULE:FREQ=WEEKLY;BYDAY=${(m.days||[]).map(d=>BY[d]).join(',')}`:'';
   const clean=s=>String(s).replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,' ');
   const alarms=(m.kind==='appt'||m.kind==='blood'?['-P1D','-PT1H']:['PT0M']).map(t=>`BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${clean(m.name)}\r\nTRIGGER:${t}\r\nEND:VALARM`).join('\r\n');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fuel//EN','BEGIN:VEVENT',`UID:${id}@fuel`,`DTSTAMP:${now}`,`DTSTART:${st}`,'DURATION:PT15M',rr,`SUMMARY:${clean(m.name)}`,m.notes?`DESCRIPTION:${clean(m.notes)}`:'',alarms,'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=`${m.name.replace(/[^\w\- ]+/g,'').trim()||'reminder'}.ics`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
-  toast('Open the downloaded file to add it to your calendar');
+  const ev=FuelRemind.medTimes(m).map(t=>{const o=FuelRemind.occAfter({...m,times:[t]},parse(m.start).getTime()-1);if(o==null)return'';const d=new Date(o),st=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    return['BEGIN:VEVENT',`UID:${id}-${t.replace(':','')}@fuel`,`DTSTAMP:${now}`,`DTSTART:${st}`,'DURATION:PT15M',rr,`SUMMARY:${clean(m.name)}`,m.notes?`DESCRIPTION:${clean(m.notes)}`:'',alarms,'END:VEVENT'].filter(Boolean).join('\r\n')}).filter(Boolean);
+  saveIcs(`${m.name.replace(/[^\w\- ]+/g,'').trim()||'reminder'}.ics`,['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fuel//EN',...ev,'END:VCALENDAR'].join('\r\n'));
 }
 $('#notifBtn').addEventListener('click',async()=>{try{await Notification.requestPermission()}catch(e){}renderMeds();if(Notification.permission==='granted'){bgSync();remCheck();toast('Notifications are on')}});
 /* ---------- water & medication reminders (notifications sent by the service worker) ---------- */
