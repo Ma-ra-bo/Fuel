@@ -11,6 +11,14 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   Rate a food: Nutri-Score A-E for a barcode or label, without logging it.
   Protein, carbs, fat and fibre tracked against targets.
   Week: 7-day summary, calories per day, measured maintenance calories.
+- RECIPES
+  45 diet-friendly recipes and filling snacks. Filter by meal (breakfast,
+  lunch & dinner, snacks & sweets), diet (high-protein, vegetarian, vegan,
+  low-carb, gluten-free, dairy-free, Mediterranean), prep time, difficulty,
+  meal prep / freezer-friendly / no-cook. Sort by best for your goal, most
+  filling, most protein, fewest calories or quickest. Each recipe shows
+  ingredients, method and per-serving nutrition (calculated from USDA data),
+  and can be logged to a meal, saved with a star or added to My meals.
 - ACTIVITY
   Start: pick a workout from the dropdown and tap Start. GPS route map for
   outdoor sports, rep counter, gym sets (exercise, weight, reps) with a rest timer,

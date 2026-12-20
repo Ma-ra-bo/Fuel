@@ -461,6 +461,33 @@ details.card[open]>summary{margin-bottom:12px}
   </div>
 </section>
 
+<section id="recipes" hidden>
+  <style>
+  .rfil{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px;margin:0 -2px}
+  .rfil::-webkit-scrollbar{display:none}.rfil .chip{flex:none;min-height:36px;font-size:13px}
+  .rcard{all:unset;box-sizing:border-box;display:grid;gap:6px;width:100%;padding:14px 16px;margin-top:10px;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);cursor:pointer;position:relative;overflow:hidden}
+  .rcard:focus-visible{outline:3px solid var(--sun)}
+  .rcard .rt{display:flex;justify-content:space-between;gap:8px}.rcard .rt b{font:700 17px/1.25 var(--fh)}.rstar{color:var(--tom)}
+  .rcard .rd{font-size:14px;color:var(--mute)}.rcard .rdiet{font-size:12px;color:var(--mute)}
+  .rm{display:flex;flex-wrap:wrap;gap:5px}.rm i{font-style:normal;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:600}
+  .rm i.vf{background:#2fb344;color:#fff}.rm i.fi{background:#85bb2f;color:#fff}
+  .rsteps{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15px}
+  :root[data-look=sakura] .rcard::after{content:'';position:absolute;right:-14px;bottom:-14px;width:64px;height:64px;background:inherit;opacity:0}
+  </style>
+  <div class="card" style="margin-top:18px">
+    <h3 class="ct">Recipes <small id="rCount"></small></h3>
+    <input id="rQ" type="search" placeholder="Search recipes or ingredients" autocomplete="off" aria-label="Search recipes">
+    <div class="rfil" id="rfMeal" style="margin-top:10px"></div>
+    <div class="rfil" id="rfDiet"></div>
+    <div class="rfil" id="rfTime"></div>
+    <div class="rfil" id="rfDiff"></div>
+    <div class="rfil" id="rfMore"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:4px"><label style="flex:1;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)">Sort<select id="rSort" style="flex:1"><option value="rec">Best for your goal</option><option value="fill">Most filling</option><option value="prot">Most protein</option><option value="kcal">Fewest calories</option><option value="time">Quickest</option></select></label><button type="button" class="ghost" id="rReset">Reset</button></div>
+    <p class="note">“Filling” is based on protein and fibre per calorie, the two things that keep you full longest.</p>
+  </div>
+  <div id="rList"></div>
+</section>
+
 <section id="activity" hidden>
   <div class="subnav" data-for="activity"><button data-sub="start">Start</button><button data-sub="home">Home</button><button data-sub="history">History</button><button data-sub="records">Records</button></div>
 
@@ -731,7 +758,7 @@ details.card[open]>summary{margin-bottom:12px}
 </main>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav a{display:grid;place-items:center;gap:2px;padding:8px 0 10px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:500;min-height:60px}
 nav a svg{width:24px;height:24px}
 nav a[aria-current=page]{color:var(--tom)}
@@ -740,6 +767,7 @@ nav a[aria-current=page]{color:var(--tom)}
 </style>
 <nav>
   <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a3 3 0 0 0 3 3v7M10 3v6M4 3v6a3 3 0 0 0 3 3M17 3c-2 2-3 5-3 8h4v10"/></svg>Today</a>
+  <a href="#recipes" data-tab="recipes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h5M9 12h5"/></svg>Recipes</a>
   <a href="#activity" data-tab="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4" r="2"/><path d="M7 21l3-6 3 2v5M10 15l1-5 4 2 3-1M11 10l-3-1-3 3"/></svg>Activity</a>
   <a href="#weight" data-tab="weight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M12 9l2-2M8 9a4 4 0 0 1 8 0"/></svg>Body</a>
   <a href="#goals" data-tab="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Plan</a>
@@ -879,6 +907,15 @@ nav a[aria-current=page]{color:var(--tom)}
 </div>
 <div id="nudge" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:39;background:var(--card);color:var(--ink);border:var(--bw) solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 12px 34px rgba(0,0,0,.22)"><b id="nudgeT" style="display:block;font:700 17px var(--fh)"></b><div id="nudgeB" style="font-size:14px;margin:6px 0 10px"></div><div style="display:flex;gap:8px"><button type="button" class="primary" id="nudgeGo" style="flex:1">Open</button><button type="button" class="ghost" id="nudgeX">Dismiss</button></div></div>
 <div id="updBar" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:40;background:var(--plum);color:var(--onPlum);border-radius:var(--r);padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)"><span style="flex:1;font-size:15px"><b>New version ready.</b> Your data is kept.</span><button type="button" id="updNow" style="background:var(--onPlum);color:var(--plum)">Update</button></div>
+<div class="over" id="rcpOv" hidden>
+  <div class="ohead"><b id="rcpTitle">Recipe</b><button type="button" id="rcpClose">Close</button></div>
+  <div class="rcpscroll" style="overflow:auto;padding:16px"><div style="max-width:640px;margin:0 auto" id="rcpBody"></div></div>
+  <div style="background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(12px + env(safe-area-inset-bottom))">
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;overflow-x:auto;scrollbar-width:none"><span class="muted" style="font-size:13px;flex:none">Log to</span><div id="rcpMeal" style="display:flex;gap:6px;flex:none"></div></div>
+    <div style="display:flex;gap:8px;align-items:center"><input id="rcpQty" type="number" inputmode="decimal" min="0.25" step="0.25" value="1" aria-label="Servings eaten" style="width:70px;text-align:center"><span class="muted" style="font-size:13px">serving(s)</span><button type="button" class="primary" id="rcpLog" style="flex:1">Log it</button></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="ghostbtn" id="rcpStar" style="flex:1">☆ Save</button><button type="button" class="ghostbtn" id="rcpSave" style="flex:1">Add to My meals</button></div>
+  </div>
+</div>
 <div class="rest" id="sRest" hidden role="timer"><span style="font-size:14px">Rest</span><b id="sRestT">1:30</b><button type="button" id="sRestAdd">+15 s</button><button type="button" id="sRestSkip">Skip</button></div>
 <div id="toast" hidden role="status"><span id="toastTxt"></span><button id="undo" type="button">Undo</button></div>
 
@@ -900,7 +937,7 @@ let docs=new Map();
 let view={tab:'today',date:today(),range:30};
 let store=null,col='',dbRef=null;
 const DEF={goal:2000,protein:120,water:8,target:null,unit:'kg',eatBack:false};
-const TABS=['today','activity','weight','goals'];
+const TABS=['today','recipes','activity','weight','goals'];
 const S=()=>Object.assign({},DEF,docs.get('settings')||{});
 const conv=kg=>S().unit==='lb'?kg*2.20462:kg;
 const toKg=v=>S().unit==='lb'?v/2.20462:v;
@@ -990,11 +1027,12 @@ function render(){
     if(view.tab===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   }
   $('#heroArea').hidden=!(view.tab==='today'||view.tab==='goals');
+  if(view.tab==='recipes')setTimeout(()=>{try{renderRecipes2()}catch(e){}},0);
   $('#heroAct').hidden=view.tab!=='activity';
   $('#heroWeight').hidden=view.tab!=='weight';
   $('#dayNav').hidden=!(view.tab==='today'||view.tab==='activity');
   renderToday(st);renderWeight(st);renderActivity();renderBody();
-  renderWeek();renderMeas();renderPhotos();renderMeds();renderGymPR();renderGw();renderHome();renderNudgeForm();sOpts();showSubs();renderProgress();
+  renderWeek();renderMeas();renderPhotos();renderMeds();renderGymPR();renderGw();renderHome();renderNudgeForm();sOpts();showSubs();renderProgress();if(!$('#recipes').hidden)renderRecipes2();
 }
 
 function renderToday(st){
@@ -2202,6 +2240,76 @@ $('#ngCal').addEventListener('click',()=>{const n=NG();icsDownload('daily-checki
 $('#ngCalW').addEventListener('click',()=>{const n=NG();if(n.weigh<0){toast('Pick a weigh-in day first');return}let d=today();while(parse(d).getDay()!==n.weigh)d=addDays(d,1);icsDownload('weekly-weighin',{name:'Fuel: weekly weigh-in',sched:'weekly',start:d,time:'07:30',notes:'Weigh yourself before eating, then log it in Fuel.',kind:'other'})});
 
 /* ---------- food rating (Nutri-Score 2023, general foods) ---------- */
+/* ---------- Recipes tab ---------- */
+var RECS=null;const rf={q:'',meal:'all',diet:'any',time:0,diff:'any',filling:false,saved:false,tag:'',sort:'rec'};
+const DIETS=[['any','Any diet'],['hp','High-protein'],['veg','Vegetarian'],['vegan','Vegan'],['lc','Low-carb'],['gf','Gluten-free'],['df','Dairy-free'],['med','Mediterranean']];
+const DIETN=Object.fromEntries(DIETS);
+const RMEALS=[['all','All'],['breakfast','Breakfast'],['main','Lunch & dinner'],['snack','Snacks & sweets']];
+const TAGN={'make-ahead':'Meal prep','freezer':'Freezer-friendly','no-cook':'No cooking','on-the-go':'On the go'};
+const fillLbl=s=>s>=12?['Very filling','vf']:s>=9?['Filling','fi']:['Satisfying','sa'];
+const rFavs=()=>((docs.get('rfavs')||{}).ids)||[];
+async function loadRecs(){if(RECS)return RECS;const r=await fetch('lib/recipes.json');RECS=await r.json();return RECS}
+function recScore(r){const g=(S().bodyGoal||'cut'),p=r.per;if(g==='build'||g==='recomp')return p.p/Math.max(p.kcal,1)*100*1.4+r.sat*.4;if(g==='cut'||g==='reduce')return r.sat+(p.kcal<450?1:0);return r.sat*.6+p.p/Math.max(p.kcal,1)*40}
+function chipRow(id,opts,cur,key){$(id).innerHTML=opts.map(([v,l])=>`<button type="button" class="chip" data-rf="${key}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}
+function renderRecipes2(){
+  if($('#recipes').hidden)return;
+  if(!RECS){$('#rList').innerHTML='<p class="empty">Loading recipes…</p>';loadRecs().then(renderRecipes2).catch(()=>{$('#rList').innerHTML='<p class="empty">Couldn’t load the recipes.</p>'});return}
+  chipRow('#rfMeal',RMEALS,rf.meal,'meal');chipRow('#rfDiet',DIETS,rf.diet,'diet');
+  chipRow('#rfTime',[[0,'Any time'],[10,'≤ 10 min'],[20,'≤ 20 min'],[40,'≤ 40 min']],rf.time,'time');
+  chipRow('#rfDiff',[['any','Any level'],['Easy','Easy'],['Medium','Medium']],rf.diff,'diff');
+  $('#rfMore').innerHTML=[['filling','Very filling'],['saved','★ Saved']].map(([k,l])=>`<button type="button" class="chip" data-rft="${k}" aria-pressed="${rf[k]}">${l}</button>`).join('')+Object.entries(TAGN).map(([k,l])=>`<button type="button" class="chip" data-rftag="${k}" aria-pressed="${rf.tag===k}">${l}</button>`).join('');
+  const q=rf.q.toLowerCase().trim(),fav=new Set(rFavs());
+  let L=RECS.filter(r=>(rf.meal==='all'||r.m===rf.meal)&&(rf.diet==='any'||r.diet.includes(rf.diet))&&(!rf.time||r.t<=rf.time)&&(rf.diff==='any'||r.d===rf.diff)&&(!rf.filling||r.sat>=12)&&(!rf.saved||fav.has(r.id))&&(!rf.tag||r.tags.includes(rf.tag))
+    &&(!q||(r.n+' '+r.desc+' '+r.ing.map(i=>i[0]).join(' ')).toLowerCase().includes(q)));
+  const S2={rec:(a,b)=>recScore(b)-recScore(a),fill:(a,b)=>b.sat-a.sat,prot:(a,b)=>b.per.p-a.per.p,kcal:(a,b)=>a.per.kcal-b.per.kcal,time:(a,b)=>a.t-b.t}[rf.sort];
+  L.sort(S2);
+  $('#rCount').textContent=`${L.length} recipe${L.length===1?'':'s'}`;
+  $('#rList').innerHTML=L.length?L.map(r=>{const[fl,fc]=fillLbl(r.sat);return`<button type="button" class="rcard" data-rid="${r.id}">
+    <span class="rt"><b>${esc(r.n)}</b>${fav.has(r.id)?'<span class="rstar">★</span>':''}</span>
+    <span class="rd">${esc(r.desc)}</span>
+    <span class="rm"><i>${r.t} min</i><i>${r.d}</i><i>${fmt(r.per.kcal)} kcal</i><i>${Math.round(r.per.p)} g protein</i><i class="fl ${fc}">${fl}</i></span>
+    <span class="rdiet">${r.diet.filter(d=>DIETN[d]).map(d=>DIETN[d]).join(' · ')}</span></button>`}).join(''):'<p class="empty">No recipes match. Try removing a filter.</p>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-rf]');if(b){const k=b.dataset.rf;rf[k]=k==='time'?+b.dataset.v:b.dataset.v;renderRecipes2();return}
+  const t=e.target.closest('[data-rft]');if(t){rf[t.dataset.rft]=!rf[t.dataset.rft];renderRecipes2();return}
+  const g=e.target.closest('[data-rftag]');if(g){rf.tag=rf.tag===g.dataset.rftag?'':g.dataset.rftag;renderRecipes2();return}
+  const c=e.target.closest('[data-rid]');if(c)openRecipe(c.dataset.rid);
+});
+let rfT=0;$('#rQ').addEventListener('input',()=>{clearTimeout(rfT);rfT=setTimeout(()=>{rf.q=$('#rQ').value;renderRecipes2()},150)});
+$('#rSort').addEventListener('change',()=>{rf.sort=$('#rSort').value;renderRecipes2()});
+$('#rReset').addEventListener('click',()=>{Object.assign(rf,{q:'',meal:'all',diet:'any',time:0,diff:'any',filling:false,saved:false,tag:'',sort:'rec'});$('#rQ').value='';$('#rSort').value='rec';renderRecipes2()});
+let rOpen=null;
+function openRecipe(id){
+  const r=RECS&&RECS.find(x=>x.id===id);if(!r)return;rOpen=r;
+  const[fl,fc]=fillLbl(r.sat),fav=rFavs().includes(id),p=r.per;
+  let ns=null;try{const n=r.n100;if(n&&n.su!=null&&n.sf!=null&&n.sa!=null)ns=nutriScore({kj:n.kcal*4.184,sugars:n.su,sat:n.sf,salt:n.sa,protein:n.p,fibre:n.fi,fvl:0})}catch(_){}
+  $('#rcpTitle').textContent=r.n;
+  $('#rcpBody').innerHTML=`<p style="margin:0 0 10px;font-size:15px">${esc(r.desc)}</p>
+    <div class="rm" style="margin-bottom:12px"><i>${r.t} min</i><i>${r.d}</i><i>Makes ${r.sv}</i><i class="fl ${fc}">${fl}</i>${ns?`<i style="background:${NSC[ns.grade]};color:${ns.grade==='C'?'#222':'#fff'}">Nutri-Score ${ns.grade}</i>`:''}${r.tags.map(t=>`<i>${TAGN[t]||t}</i>`).join('')}</div>
+    <div class="stats"><div><b>${fmt(p.kcal)}</b><span>kcal per serving</span></div><div><b>${w1(p.p)} g</b><span>protein</span></div><div><b>${w1(p.c)} g</b><span>carbs</span></div><div><b>${w1(p.f)} g</b><span>fat</span></div><div><b>${w1(p.fi)} g</b><span>fibre</span></div><div><b>${r.g} g</b><span>serving weight</span></div></div>
+    <p class="note">${esc(r.diet.filter(d=>DIETN[d]).map(d=>DIETN[d]).join(' · '))}</p>
+    <h3 class="ct" style="margin-top:16px">Ingredients <small>for ${r.sv} serving${r.sv===1?'':'s'}</small></h3>
+    <ul class="list">${r.ing.map(i=>`<li><span class="nm">${esc(i[0])}</span></li>`).join('')}</ul>
+    <h3 class="ct" style="margin-top:16px">Method</h3>
+    <ol class="rsteps">${r.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <p class="note">Nutrition is calculated per serving from USDA data for the listed ingredients. Salt, spices and water aren’t counted. Values are approximate.</p>`;
+  $('#rcpStar').textContent=fav?'★ Saved':'☆ Save';
+  $('#rcpQty').value=1;rcpMealChips();
+  $('#rcpOv').hidden=false;$('#rcpOv').querySelector('.rcpscroll').scrollTop=0;
+}
+function rcpMealChips(){$('#rcpMeal').innerHTML=MEALS.map(([k,n])=>`<button type="button" class="chip" data-meal="${k}" aria-pressed="${k===curMeal}">${n}</button>`).join('')}
+document.addEventListener('click',e=>{if(e.target.closest('#rcpMeal [data-meal]'))setTimeout(rcpMealChips,0)});
+$('#rcpClose').addEventListener('click',()=>{$('#rcpOv').hidden=true});
+$('#rcpLog').addEventListener('click',()=>{
+  const r=rOpen;if(!r||!store)return;const q=Math.max(.25,+$('#rcpQty').value||1),p=r.per;
+  logFood({name:`${r.n} (${q} serving${q===1?'':'s'})`,kcal:p.kcal*q,protein:p.p*q,carbs:p.c*q,fat:p.f*q,fibre:p.fi*q},`Logged to ${MEALS.find(m=>m[0]===curMeal)[1].toLowerCase()}`);
+  $('#rcpOv').hidden=true;
+});
+$('#rcpSave').addEventListener('click',()=>{const r=rOpen;if(!r||!store)return;const p=r.per,sv=r.sv;
+  store.set(uid('rcp_'),{type:'recipe',name:r.n,servings:sv,items:[{name:r.n+' (whole recipe)',kcal:Math.round(p.kcal*sv),protein:p.p*sv,carbs:p.c*sv,fat:p.f*sv,fibre:p.fi*sv}],t:Date.now()});toast('Added to My meals on the Today tab')});
+$('#rcpStar').addEventListener('click',()=>{const r=rOpen;if(!r||!store)return;let L=rFavs().slice();const on=!L.includes(r.id);L=on?[r.id,...L]:L.filter(x=>x!==r.id);store.set('rfavs',{type:'rfavs',ids:L});$('#rcpStar').textContent=on?'★ Saved':'☆ Save';toast(on?'Saved to your recipes':'Removed from saved')});
+
 let scanMode='add';
 const smsg=t=>{$(scanMode==='rate'?'#rateMsg':'#scanMsg').textContent=t};
 const NSC={A:'#038141',B:'#85bb2f',C:'#fecb02',D:'#ee8100',E:'#e63e11'};
