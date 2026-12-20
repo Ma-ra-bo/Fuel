@@ -1,6 +1,6 @@
 // Fuel service worker: keeps the whole app on the phone for offline use,
 // always tries to load the newest app first, and caches map tiles you've viewed.
-const V='fuel-v16';
+const V='fuel-v17';
 const PRE=[
 "./",
 "./fonts/dm-sans-latin-400-normal.woff2",
