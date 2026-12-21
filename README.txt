@@ -19,7 +19,8 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   14 vitamins, water and caffeine, with % of daily value. Data: USDA SR Legacy
   (public domain), matched to the food library (7,369 of 7,650 foods). Foods
   matched to a similar USDA food say which one. Foods logged before this update
-  have no link to the library, so only new entries are counted.
+  are matched by their name (e.g. "Spinach, raw (60 g)"); hand-typed or scanned
+  items have no detailed data.
 - DISHES & PORTIONS
   On Today, "Make one dish" on a meal combines its separate ingredients into one
   entry (you can untick any that aren't part of it). Tap any food or dish to

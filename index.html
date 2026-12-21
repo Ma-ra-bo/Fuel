@@ -2014,7 +2014,7 @@ $('#fsAdd').addEventListener('click',()=>{
   const u=fsUnits[+$('#fsU').value]||['g',1],q=+$('#fsG').value,ul=u[0].replace(/\s*\(.*\)$/,'');
   const pl=q>1&&!/(s|oz|tbsp|tsp|\))$/.test(ul)?ul+'s':ul,amt=u[0]==='g'?`${g} g`:u[0]==='ml'?`${q} ml`:`${q} ${pl}, ${g} g`;
   const nm=(fsPick.n.length>64?fsPick.n.slice(0,62)+'…':fsPick.n)+` (${amt})`,id=uid('f_');
-  const x=g/100,fp=fsPick;logFood({name:nm,kcal:fp.k*x,protein:fp.p*x,carbs:fp.cb!=null?fp.cb*x:null,fat:fp.f!=null?fp.f*x:null,fibre:fp.fi!=null?fp.fi*x:null,lib:[[fp.n,g]]},`Added ${amt}`);
+  const x=g/100,fp=fsPick;logFood({name:nm,kcal:fp.k*x,protein:fp.p*x,carbs:fp.cb!=null?fp.cb*x:null,fat:fp.f!=null?fp.f*x:null,fibre:fp.fi!=null?fp.fi*x:null,lib:[[fp.n,g,fp.k]]},`Added ${amt}`);
   if(isFav(fp.n)){const L=favList().map(f=>f.n===fp.n?{...f,g,u:u[0]==='g'?'g':`${q} ${pl}`}:f);store.set('favs',{type:'favs',list:L})}fsClose();$('#fsQ').value='';fsRender();
 });
 $('#fsRate').addEventListener('click',()=>{
@@ -2137,7 +2137,10 @@ $('#dzGo').addEventListener('click',()=>{
 
 /* ---------- full nutrition (USDA SR Legacy micronutrients), shown only when expanded ---------- */
 let MIC=null,MICI=null;
-async function loadMicros(){if(MIC)return MIC;await loadFoods();const j=await (await fetch('lib/micros.json')).json();MIC=j;MICI=new Map();FOODS.forEach((f,i)=>MICI.set(f.n,i));return MIC}
+async function loadMicros(){if(MIC)return MIC;await loadFoods();const j=await (await fetch('lib/micros.json')).json();MIC=j;MICI=new Map();MICN=new Map();FOODS.forEach((f,i)=>{if(!MICI.has(f.n))MICI.set(f.n,i);const L=MICN.get(f.n);L?L.push(i):MICN.set(f.n,[i])});return MIC}
+let MICN=null;
+// same name can appear more than once (raw/cooked): pick the one whose kcal per 100 g is closest
+function libIdx(name,k100){const L=MICN.get(name);if(!L)return null;if(L.length===1||!(k100>0))return L[0];return L.slice().sort((a,b)=>Math.abs(FOODS[a].k-k100)-Math.abs(FOODS[b].k-k100))[0]}
 const MDEF={'255':['Water','g'],'209':['Starch','g'],'269':['Sugars','g'],'210':['Sucrose','g'],'211':['Glucose','g'],'212':['Fructose','g'],'213':['Lactose','g'],'214':['Maltose','g'],'287':['Galactose','g'],'291':['Fibre','g',28],
  '606':['Saturated','g',20],'645':['Monounsaturated','g'],'646':['Polyunsaturated','g'],'605':['Trans','g'],'851':['Omega-3 ALA','g',1.6],'629':['Omega-3 EPA','g'],'621':['Omega-3 DHA','g'],'675':['Omega-6 linoleic','g',17],'601':['Cholesterol','mg',300],
  '301':['Calcium','mg',1300],'303':['Iron','mg',18],'304':['Magnesium','mg',420],'305':['Phosphorus','mg',1250],'306':['Potassium','mg',4700],'307':['Sodium','mg',2300],'309':['Zinc','mg',11],'312':['Copper','mg',.9],'315':['Manganese','mg',2.3],'317':['Selenium','µg',55],'313':['Fluoride','µg'],
@@ -2147,13 +2150,22 @@ const MGRP=[['Carbohydrates',['209','269','210','211','212','213','214','287','2
 const SUBROW=new Set(['210','211','212','213','214','287','851','629','621','675']);
 // Sum micronutrients for a list of [libraryName, grams]. Returns {v:{key:value},n:{key:count},hit,miss,src:[]}
 function microSum(lib,mult=1,acc){acc=acc||{v:{},n:{},hit:0,miss:0,src:new Set()};
-  for(const[name,g]of lib||[]){const i=MICI.get(name),row=i!=null?MIC.m[i]:null;if(!row){acc.miss++;continue}acc.hit++;if(row[0])acc.src.add(MIC.src[row[0]-1]+' (for '+name+')');
+  for(const[name,g,k100]of lib||[]){const i=libIdx(name,k100),row=i!=null?MIC.m[i]:null;if(!row){acc.miss++;continue}acc.hit++;if(row[0])acc.src.add(MIC.src[row[0]-1]+' (for '+name+')');
     MIC.keys.forEach((k,j)=>{const x=row[j+1];if(x==null)return;acc.v[k]=(acc.v[k]||0)+x*g/100*mult;acc.n[k]=(acc.n[k]||0)+1})}
   return acc}
+// Older entries have no library link: read it back from the name, e.g. "Spinach, raw (1 cup, 30 g)" or "Oats (50 g) (half)".
+const FRSUF=/ \((all|half|¾|⅔|⅓|¼|\d+%)( of it)?\)$/;
+function inferLib(d){let nm=String(d.name||'').replace(FRSUF,'');const m=nm.match(/^(.*) \(([^()]*)\)$/);if(!m)return null;
+  const a=m[2].match(/([\d.]+)\s*(g|ml)$/);if(!a)return null;const g=+a[1];if(!(g>0))return null;
+  const k100=((d.full&&d.full.kcal)||(+d.kcal||0)/(d.frac||1))/g*100;let base=m[1].trim(),i=MICN.has(base)?libIdx(base,k100):null;
+  if(i==null&&base.endsWith('…')){const p=base.slice(0,-1);const k=FOODS.findIndex(f=>f.n.startsWith(p));if(k>=0)i=k}
+  if(i==null){const lo=base.toLowerCase(),k=FOODS.findIndex(f=>f.l===lo);if(k>=0)i=k}
+  return i==null?null:[[FOODS[i].n,g,FOODS[i].k===k100?k100:(MICN.get(FOODS[i].n).length>1?k100:undefined)]]}
 function docLib(d,mult=1,acc){const f=(d.frac||1)*mult;
   if(d.dish){for(const it of d.dish.items)acc=docLib(it,f,acc);return acc}
   if(d.lib&&d.lib.length)return microSum(d.lib,f,acc);
-  acc=acc||{v:{},n:{},hit:0,miss:0,src:new Set()};acc.miss++;return acc}
+  const inf=inferLib(d);if(inf)return microSum(inf,f,acc);
+  acc=acc||{v:{},n:{},hit:0,miss:0,src:new Set()};acc.miss++;(acc.mn=acc.mn||[]).push(String(d.name||'').replace(FRSUF,''));return acc}
 const mfmt=(x,u)=>x==null?'–':x>=100?fmt(Math.round(x)):x>=10?(Math.round(x*10)/10).toString():x>=1?(Math.round(x*10)/10).toString():x>0?(Math.round(x*100)/100).toString():'0';
 function microHtml(acc,mac){
   if(!acc.hit)return'<p class="note" style="margin:6px 0 0">No detailed data for this food. Vitamins and minerals are available for foods picked from the library and for recipes.</p>';
@@ -2162,7 +2174,7 @@ function microHtml(acc,mac){
   let h='';
   if(mac){const c=mac.carbs,fi=mac.fibre!=null?mac.fibre:v['291'];h+=`<div class="ngrp"><b>Macros</b>${mac.protein!=null?`<div class="nrow"><span>Protein</span><span class="nv">${mfmt(mac.protein)} g</span><span></span><span></span></div>`:''}${c!=null?`<div class="nrow"><span>Carbohydrates</span><span class="nv">${mfmt(c)} g</span><span></span><span></span></div>`:''}${c!=null&&fi!=null?`<div class="nrow nsub"><span>Net carbs</span><span class="nv">${mfmt(Math.max(0,c-fi))} g</span><span></span><span></span></div>`:''}${mac.fat!=null?`<div class="nrow"><span>Fat</span><span class="nv">${mfmt(mac.fat)} g</span><span></span><span></span></div>`:''}</div>`}
   for(const[g,ks]of MGRP){const r=ks.map(row).join('');if(r)h+=`<div class="ngrp"><b>${g}</b>${r}</div>`}
-  const notes=[];if(acc.miss)notes.push(`${acc.miss} item${acc.miss===1?' has':'s have'} no detailed data and ${acc.miss===1?'isn’t':'aren’t'} counted here.`);
+  const notes=[];if(acc.miss)notes.push(`Not counted (no detailed data${acc.mn?', typed in by hand or scanned':''}): ${acc.mn?acc.mn.slice(0,5).map(esc).join('; ')+(acc.mn.length>5?'…':''):acc.miss+' item'+(acc.miss===1?'':'s')}.`);
   if(acc.src.size)notes.push('Some foods use a close USDA match: '+[...acc.src].slice(0,4).join('; ')+(acc.src.size>4?'…':'')+'.');
   return h+`<p class="note">% = share of the daily value for adults. “–” or a missing row means USDA has no figure. Source: USDA SR Legacy.${notes.length?' '+notes.join(' '):''}</p>`;
 }
@@ -2192,7 +2204,7 @@ function renderFavs(){
   $('#favChips').innerHTML=L.length?`<span class="muted" style="font-size:13px;width:100%">Favourites: tap to add your usual portion</span>`+L.map((f,i)=>`<button type="button" class="chip fav" data-favadd="${i}">★ ${esc(f.n.length>28?f.n.slice(0,26)+'…':f.n)} · ${esc(f.u==='g'?f.g+' g':f.u)}</button>`).join(''):'';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-favadd]');if(!b)return;const f=favList()[+b.dataset.favadd];if(!f)return;const g=f.g||100,x=g/100;
-  logFood({name:`${f.n} (${f.u==='g'?g+' g':f.u+', '+g+' g'})`,kcal:f.k*x,protein:f.p*x,carbs:f.cb!=null?f.cb*x:null,fat:f.f!=null?f.f*x:null,fibre:f.fi!=null?f.fi*x:null,lib:[[f.n,g]]},`Added ${f.n.slice(0,24)}`)});
+  logFood({name:`${f.n} (${f.u==='g'?g+' g':f.u+', '+g+' g'})`,kcal:f.k*x,protein:f.p*x,carbs:f.cb!=null?f.cb*x:null,fat:f.f!=null?f.f*x:null,fibre:f.fi!=null?f.fi*x:null,lib:[[f.n,g,f.k]]},`Added ${f.n.slice(0,24)}`)});
 /* recipes */
 let rcItems=[],rcPick=null;
 function renderRecipes(){
@@ -2203,7 +2215,7 @@ function renderRecipes(){
 const rTot=r=>r.items.reduce((s,i)=>({kcal:s.kcal+(+i.kcal||0),protein:s.protein+(+i.protein||0),carbs:s.carbs+(+i.carbs||0),fat:s.fat+(+i.fat||0),fibre:s.fibre+(+i.fibre||0)}),{kcal:0,protein:0,carbs:0,fat:0,fibre:0});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rclog]');if(!b)return;const r=docs.get(b.dataset.rclog);if(!r)return;
   const q=+(document.querySelector(`[data-rcq="${b.dataset.rclog}"]`)||{}).value||1,t=rTot(r),x=q/(r.servings||1);
-  const lb=[];r.items.forEach(it=>{const fr=(it.frac||1)*x;(it.lib||[]).forEach(([n,g])=>lb.push([n,Math.round(g*fr*10)/10]));if(it.dish)it.dish.items.forEach(d2=>(d2.lib||[]).forEach(([n,g])=>lb.push([n,Math.round(g*fr*(d2.frac||1)*10)/10])))});
+  const lb=[];r.items.forEach(it=>{const fr=(it.frac||1)*x;(it.lib||[]).forEach(([n,g,k])=>lb.push([n,Math.round(g*fr*10)/10,k]));if(it.dish)it.dish.items.forEach(d2=>(d2.lib||[]).forEach(([n,g,k])=>lb.push([n,Math.round(g*fr*(d2.frac||1)*10)/10,k])))});
   logFood({name:`${r.name} (${q} serving${q===1?'':'s'})`,kcal:t.kcal*x,protein:t.protein*x,carbs:t.carbs*x,fat:t.fat*x,fibre:t.fibre*x,lib:lb},`Logged ${r.name}`)});
 function rcRender(){
   const t=rTot({items:rcItems}),sv=Math.max(1,+$('#rcServ').value||1);
@@ -2221,7 +2233,7 @@ document.addEventListener('click',e=>{
   const d=e.target.closest('[data-rcdel]');if(d){rcItems.splice(+d.dataset.rcdel,1);rcRender()}
 });
 $('#rcAddIng').addEventListener('click',()=>{if(!rcPick)return;const g=+$('#rcG').value||0;if(!g)return;const x=g/100,f=rcPick;
-  rcItems.push({name:`${f.n} (${g} g)`,kcal:f.k*x,protein:f.p*x,carbs:f.cb!=null?f.cb*x:null,fat:f.f!=null?f.f*x:null,fibre:f.fi!=null?f.fi*x:null,lib:[[f.n,g]]});
+  rcItems.push({name:`${f.n} (${g} g)`,kcal:f.k*x,protein:f.p*x,carbs:f.cb!=null?f.cb*x:null,fat:f.f!=null?f.f*x:null,fibre:f.fi!=null?f.fi*x:null,lib:[[f.n,g,f.k]]});
   rcPick=null;$('#rcPickRow').hidden=true;$('#rcQ').value='';rcRender()});
 $('#rcServ').addEventListener('input',rcRender);
 $('#rcSave').addEventListener('click',()=>{
