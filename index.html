@@ -67,7 +67,7 @@
 .fgst{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--soft)}.fgst.low{background:var(--tom);color:#fff}.fgst.mid{background:var(--sun);color:#222}.fgst.ok{background:#2fb344;color:#fff}
 .fgbar{height:8px;background:var(--soft);border-radius:999px;margin:6px 0 4px;overflow:hidden}.fgbar i{display:block;height:100%;background:var(--tom);border-radius:999px}
 .fgsub{font-size:13px;color:var(--mute)}.fgsub .linkbtn{color:var(--tom)}
-.tog{display:flex!important;gap:10px;align-items:center;font-size:15px;color:var(--ink)}.tog input{width:22px!important;height:22px!important;min-height:22px!important;flex:none;accent-color:var(--tom);margin:0}.linkbtn{all:unset;cursor:pointer;color:var(--mute);font-weight:600}.linkbtn:focus-visible{outline:2px solid var(--sun)}
+.tog[hidden]{display:none!important}.tog{display:flex!important;gap:10px;align-items:center;font-size:15px;color:var(--ink)}.tog input{width:22px!important;height:22px!important;min-height:22px!important;flex:none;accent-color:var(--tom);margin:0}.linkbtn{all:unset;cursor:pointer;color:var(--mute);font-weight:600}.linkbtn:focus-visible{outline:2px solid var(--sun)}
 
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 h1,h2{font-family:var(--fh);line-height:1.1;margin:0}
@@ -969,6 +969,14 @@ nav a[aria-current=page]{color:var(--tom)}
     <label class="tog" id="dzRestL"><input type="checkbox" id="dzRest"> <span id="dzRestTxt">Save the rest as leftovers</span></label>
     <label class="tog" id="dzSaveL"><input type="checkbox" id="dzSave"> Also save this dish to My meals, to log it again another day</label>
     <button type="button" class="primary" id="dzGo">Combine into one dish</button>
+    <div id="dzMore" hidden style="border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px">
+      <b style="font-size:15px">Have more of this</b>
+      <p class="note" style="margin:0">Log another portion, for example the leftovers as a snack. Calories and nutrients are worked out from the whole dish.</p>
+      <div><span style="font-size:13px;color:var(--mute)">Add to</span><div id="dzMMeal" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div></div>
+      <div><span style="font-size:13px;color:var(--mute)">How much</span><div id="dzMFr" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div></div>
+      <button type="button" class="primary" id="dzMGo">Add</button>
+      <div style="border-top:1px solid var(--line);padding-top:10px"><span style="font-size:13px;color:var(--mute)">Or move this entry to</span><div id="dzMove" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div></div>
+    </div>
     <button type="button" class="ghostbtn" id="dzSplit" hidden>Split back into separate ingredients</button>
   </div></div>
 </div>
@@ -2086,10 +2094,27 @@ function dishOpen(z){DZ=z;DZ.frac=1;
   $('#dzName').placeholder=z.mode==='combine'?`e.g. Chicken pasta (${MEALS.find(m=>m[0]===z.meal)[1].toLowerCase()})`:'';
   $('#dzG1').value='';$('#dzG2').value='';$('#dzPct').value='';$('#dzRest').checked=false;$('#dzSave').checked=false;
   $('#dzSaveL').hidden=z.mode!=='combine';$('#dzSplit').hidden=!(d&&d.dish);
+  $('#dzMore').hidden=z.mode!=='portion';if(z.mode==='portion'){const fr=d.frac||1;DZ.mMeal='snack';if(mealOf(d)==='snack')DZ.mMeal=curMeal==='snack'?'dinner':curMeal;DZ.mFr=fr<.995?Math.round((1-fr)*1000)/1000:.5;dzMoreDraw()}
   $('#dzGo').textContent=z.mode==='combine'?'Combine into one dish':'Save';
   $('#dzMicro').innerHTML=microDetails('dish','Full nutrition of what you ate: vitamins, minerals, sugars, fats');
   dishDraw();$('#dishOv').hidden=false;
 }
+function dzMoreDraw(){const d=docs.get(DZ.id);if(!d)return;const fr=d.frac||1,b=baseOf(d),cur=mealOf(d);
+  $('#dzMMeal').innerHTML=MEALS.map(([k,n])=>`<button type="button" class="chip" data-dzm="${k}" aria-pressed="${k===DZ.mMeal}">${n}</button>`).join('');
+  const opts=[...(fr<.995?[[Math.round((1-fr)*1000)/1000,`The rest (${fracTxt(1-fr)})`]]:[]),[.5,'Half'],[1/3,'⅓'],[.25,'¼'],[1,'All of it']].filter((o,i,a)=>a.findIndex(x=>Math.abs(x[0]-o[0])<.005)===i);
+  $('#dzMFr').innerHTML=opts.map(([v,l])=>`<button type="button" class="chip" data-dzmf="${v}" aria-pressed="${Math.abs(v-DZ.mFr)<.005}">${l}</button>`).join('');
+  $('#dzMGo').textContent=`Add ${fracTxt(DZ.mFr)} to ${MEALS.find(m=>m[0]===DZ.mMeal)[1].toLowerCase()} · ${fmt(Math.round((b.kcal||0)*DZ.mFr))} kcal`;
+  $('#dzMove').innerHTML=MEALS.filter(([k])=>k!==cur).map(([k,n])=>`<button type="button" class="chip" data-dzmv="${k}">${n}</button>`).join('');
+}
+document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-dzm]');if(m){DZ.mMeal=m.dataset.dzm;dzMoreDraw();return}
+  const f=e.target.closest('[data-dzmf]');if(f){DZ.mFr=+f.dataset.dzmf;dzMoreDraw();return}
+  const v=e.target.closest('[data-dzmv]');if(v&&store){const d=docs.get(DZ.id);if(!d)return;const old={...d},k=v.dataset.dzmv;store.set(DZ.id,{...d,meal:k});$('#dishOv').hidden=true;toast(`Moved to ${MEALS.find(x=>x[0]===k)[1].toLowerCase()}`,()=>store.set(DZ.id,old));return}
+});
+$('#dzMGo').addEventListener('click',()=>{if(!store)return;const d=docs.get(DZ.id);if(!d)return;const b=baseOf(d),f=DZ.mFr,nm=String(d.name).replace(FRSUF,''),id=uid('f_');
+  const doc={type:'food',date:view.date,meal:DZ.mMeal,name:f<.995?`${nm} (${fracTxt(f)})`:nm,...scaleNut(b,f),full:b,frac:f,t:Date.now()};
+  if(d.dish)doc.dish=d.dish;if(d.lib)doc.lib=d.lib;if(f>=.995){delete doc.frac;delete doc.full}
+  store.set(id,doc);$('#dishOv').hidden=true;toast(`Added ${fracTxt(f)} of ${nm} to ${MEALS.find(x=>x[0]===DZ.mMeal)[1].toLowerCase()}`,()=>store.del(id))});
 function dishItems(){if(DZ.mode==='combine')return DZ.ids.map(id=>[id,docs.get(id)]).filter(x=>x[1]);const d=docs.get(DZ.id);return d&&d.dish?d.dish.items.map((it,i)=>['i'+i,it]):[]}
 function dishBase(){if(DZ.mode==='combine')return sumNut(dishItems().filter(([id])=>!DZ.off||!DZ.off.has(id)).map(x=>x[1]));return baseOf(docs.get(DZ.id))}
 function dishDraw(){

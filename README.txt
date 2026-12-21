@@ -26,7 +26,9 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   entry (you can untick any that aren't part of it). Tap any food or dish to
   say how much you ate: all, 3/4, 2/3, half, 1/3, 1/4, a percentage, or by
   weight (whole dish g / eaten g). The rest can be saved as leftovers in My
-  meals. A dish can be split back into ingredients.
+  meals. A dish can be split back into ingredients. "Have more of this" logs
+  another portion (e.g. the rest as a snack); "Move this entry to" changes
+  its meal.
 - RECIPES
   45 diet-friendly recipes and filling snacks. Filter by meal (breakfast,
   lunch & dinner, snacks & sweets), diet (high-protein, vegetarian, vegan,
