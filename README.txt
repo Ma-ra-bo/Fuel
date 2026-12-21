@@ -11,6 +11,15 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   Rate a food: Nutri-Score A-E for a barcode or label, without logging it.
   Protein, carbs, fat and fibre tracked against targets.
   Week: 7-day summary, calories per day, measured maintenance calories.
+- FULL NUTRITION
+  "Full nutrition" (on a food in the library, any logged food or dish, each
+  recipe, and "Vitamins, minerals & more today") expands to show starch,
+  sugars (sucrose, glucose, fructose, lactose...), fibre, net carbs, fat types
+  (saturated, mono, poly, omega-3, omega-6, trans), cholesterol, 11 minerals,
+  14 vitamins, water and caffeine, with % of daily value. Data: USDA SR Legacy
+  (public domain), matched to the food library (7,369 of 7,650 foods). Foods
+  matched to a similar USDA food say which one. Foods logged before this update
+  have no link to the library, so only new entries are counted.
 - DISHES & PORTIONS
   On Today, "Make one dish" on a meal combines its separate ingredients into one
   entry (you can untick any that aren't part of it). Tap any food or dish to
