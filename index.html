@@ -2085,7 +2085,7 @@ const baseOf=d=>d.full||(d.dish?sumNut(d.dish.items):Object.fromEntries(NUTK.fil
 const FR=[[1,'All of it'],[.75,'¾'],[2/3,'⅔'],[.5,'Half'],[1/3,'⅓'],[.25,'¼']];
 const fracTxt=f=>{const m=FR.find(([v])=>Math.abs(v-f)<.005);return m?(m[0]===1?'all':m[1]==='Half'?'half':m[1]):Math.round(f*100)+'%'};
 let DZ=null; // {mode:'combine',meal,ids} or {mode:'portion',id}
-function dishOpen(z){DZ=z;DZ.frac=1;
+function dishOpen(z){DZ=z;DZ.frac=1;DZ.it=null;
   if(z.mode==='portion'){const d=docs.get(z.id);if(!d)return;DZ.frac=d.frac||1}
   $('#dzTitle').textContent=z.mode==='combine'?'Make one dish':'How much did you eat?';
   const d=z.mode==='portion'?docs.get(z.id):null;
@@ -2099,6 +2099,12 @@ function dishOpen(z){DZ=z;DZ.frac=1;
   $('#dzMicro').innerHTML=microDetails('dish','Full nutrition of what you ate: vitamins, minerals, sugars, fats');
   dishDraw();$('#dishOv').hidden=false;
 }
+function dzItPanel(it){const b=baseOf(it),f=DZ.itF;
+  return`<li style="display:block;background:var(--soft);border-radius:12px;padding:12px;margin:4px 0 8px">
+    <div style="font-size:13px;color:var(--mute)">Add to</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px">${MEALS.map(([k,n])=>`<button type="button" class="chip" data-dzitm="${k}" aria-pressed="${k===DZ.itM}">${n}</button>`).join('')}</div>
+    <div style="font-size:13px;color:var(--mute)">How much of it</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px">${[[1,'All of it'],[.5,'Half'],[1/3,'⅓'],[.25,'¼']].map(([v,l])=>`<button type="button" class="chip" data-dzitf="${v}" aria-pressed="${Math.abs(v-f)<.005}">${l}</button>`).join('')}</div>
+    <label class="tog" style="font-size:14px;margin-bottom:10px"><input type="checkbox" id="dzItOut" ${DZ.itOut?'checked':''}> Take it out of this dish</label>
+    <button type="button" class="primary" data-dzitgo style="width:100%">Add ${fracTxt(f)} to ${MEALS.find(m=>m[0]===DZ.itM)[1].toLowerCase()} · ${fmt(Math.round((b.kcal||0)*f))} kcal</button></li>`}
 function dzMoreDraw(){const d=docs.get(DZ.id);if(!d)return;const fr=d.frac||1,b=baseOf(d),cur=mealOf(d);
   $('#dzMMeal').innerHTML=MEALS.map(([k,n])=>`<button type="button" class="chip" data-dzm="${k}" aria-pressed="${k===DZ.mMeal}">${n}</button>`).join('');
   const opts=[...(fr<.995?[[Math.round((1-fr)*1000)/1000,`The rest (${fracTxt(1-fr)})`]]:[]),[.5,'Half'],[1/3,'⅓'],[.25,'¼'],[1,'All of it']].filter((o,i,a)=>a.findIndex(x=>Math.abs(x[0]-o[0])<.005)===i);
@@ -2107,6 +2113,16 @@ function dzMoreDraw(){const d=docs.get(DZ.id);if(!d)return;const fr=d.frac||1,b=
   $('#dzMove').innerHTML=MEALS.filter(([k])=>k!==cur).map(([k,n])=>`<button type="button" class="chip" data-dzmv="${k}">${n}</button>`).join('');
 }
 document.addEventListener('click',e=>{
+  const it=e.target.closest('[data-dzit]');if(it&&DZ&&DZ.mode==='portion'){DZ.it=DZ.it===it.dataset.dzit?null:it.dataset.dzit;DZ.itF=1;DZ.itM=DZ.mMeal||'snack';DZ.itOut=false;dishDraw();return}
+  const im=e.target.closest('[data-dzitm]');if(im){DZ.itM=im.dataset.dzitm;dishDraw();return}
+  const iff=e.target.closest('[data-dzitf]');if(iff){DZ.itF=+iff.dataset.dzitf;dishDraw();return}
+  if(e.target.closest('[data-dzitgo]')&&store){const d=docs.get(DZ.id);if(!d||!d.dish)return;const k=+String(DZ.it).slice(1),item=d.dish.items[k];if(!item)return;
+    const b=baseOf(item),f=DZ.itF,nm=String(item.name).replace(FRSUF,''),nid=uid('f_'),old={...d};
+    const doc={type:'food',date:view.date,meal:DZ.itM,name:f<.995?`${nm} (${fracTxt(f)})`:nm,...scaleNut(b,f),t:Date.now()};
+    if(f<.995){doc.full=b;doc.frac=f}if(item.lib)doc.lib=item.lib;if(item.dish)doc.dish=item.dish;
+    store.set(nid,doc);
+    if(DZ.itOut){const items=d.dish.items.filter((_,i)=>i!==k);if(items.length){const nb=sumNut(items);store.set(DZ.id,{...d,...scaleNut(nb,d.frac||1),full:nb,dish:{...d.dish,items}})}else store.del(DZ.id)}
+    $('#dishOv').hidden=true;toast(`Added ${fracTxt(f)} of ${nm} to ${MEALS.find(x=>x[0]===DZ.itM)[1].toLowerCase()}`+(DZ.itOut?', taken out of the dish':''),()=>{store.del(nid);store.set(DZ.id,old)});return}
   const m=e.target.closest('[data-dzm]');if(m){DZ.mMeal=m.dataset.dzm;dzMoreDraw();return}
   const f=e.target.closest('[data-dzmf]');if(f){DZ.mFr=+f.dataset.dzmf;dzMoreDraw();return}
   const v=e.target.closest('[data-dzmv]');if(v&&store){const d=docs.get(DZ.id);if(!d)return;const old={...d},k=v.dataset.dzmv;store.set(DZ.id,{...d,meal:k});$('#dishOv').hidden=true;toast(`Moved to ${MEALS.find(x=>x[0]===k)[1].toLowerCase()}`,()=>store.set(DZ.id,old));return}
@@ -2119,7 +2135,7 @@ function dishItems(){if(DZ.mode==='combine')return DZ.ids.map(id=>[id,docs.get(i
 function dishBase(){if(DZ.mode==='combine')return sumNut(dishItems().filter(([id])=>!DZ.off||!DZ.off.has(id)).map(x=>x[1]));return baseOf(docs.get(DZ.id))}
 function dishDraw(){
   const it=dishItems();DZ.off=DZ.off||new Set();
-  $('#dzList').innerHTML=it.length?`<p class="muted" style="font-size:13px;margin:0 0 6px">${DZ.mode==='combine'?'Ingredients in this dish (untick any that aren’t part of it)':'Ingredients'}</p><ul class="list">${it.map(([id,d])=>`<li>${DZ.mode==='combine'?`<label class="tog" style="flex:1;font-size:14px"><input type="checkbox" data-dzi="${esc(id)}" ${DZ.off.has(id)?'':'checked'}> ${esc(d.name)}</label>`:`<span class="nm">${esc(d.name)}</span>`}<span class="kc">${fmt(+d.kcal||0)}</span></li>`).join('')}</ul>`:'';
+  $('#dzList').innerHTML=it.length?`<p class="muted" style="font-size:13px;margin:0 0 6px">${DZ.mode==='combine'?'Ingredients in this dish (untick any that aren’t part of it)':'Ingredients'}</p><ul class="list">${it.map(([id,d])=>`<li>${DZ.mode==='combine'?`<label class="tog" style="flex:1;font-size:14px"><input type="checkbox" data-dzi="${esc(id)}" ${DZ.off.has(id)?'':'checked'}> ${esc(d.name)}</label>`:`<button type="button" class="nm fbtn" data-dzit="${esc(id)}" aria-expanded="${DZ.it===id}">${esc(d.name)}<small class="muted" style="display:block;font-size:12px">${DZ.it===id?'Choose where to add it below':'Tap to add some to another meal'}</small></button>`}<span class="kc">${fmt(+d.kcal||0)}</span></li>${DZ.mode==='portion'&&DZ.it===id?dzItPanel(d):''}`).join('')}</ul>`:'';
   $('#dzFr').innerHTML=FR.map(([v,l])=>`<button type="button" class="chip" data-dzf="${v}" aria-pressed="${Math.abs(v-DZ.frac)<.005}">${l}</button>`).join('');
   const b=dishBase(),e=scaleNut(b,DZ.frac);
   $('#dzTot').innerHTML=`Whole dish <b>${fmt(Math.round(b.kcal||0))} kcal</b>${b.protein!=null?` · ${Math.round(b.protein)} g protein`:''}<br>You ate ${fracTxt(DZ.frac)}: <b style="color:var(--tom);font-size:18px">${fmt(e.kcal||0)} kcal</b>${e.protein!=null?` · ${Math.round(e.protein)} g protein`:''}`;
@@ -2132,7 +2148,7 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-dish]');if(c){const k=c.dataset.dish;dishOpen({mode:'combine',meal:k,ids:foodsOn(view.date).filter(([,d])=>mealOf(d)===k&&!d.dish).map(([id])=>id)});return}
   const p=e.target.closest('[data-fport]');if(p){dishOpen({mode:'portion',id:p.dataset.fport});return}
 });
-document.addEventListener('change',e=>{const c=e.target.closest('[data-dzi]');if(c){c.checked?DZ.off.delete(c.dataset.dzi):DZ.off.add(c.dataset.dzi);dishDraw()}});
+document.addEventListener('change',e=>{if(e.target.id==='dzItOut'&&DZ){DZ.itOut=e.target.checked;return}const c=e.target.closest('[data-dzi]');if(c){c.checked?DZ.off.delete(c.dataset.dzi):DZ.off.add(c.dataset.dzi);dishDraw()}});
 $('#dzPct').addEventListener('input',()=>{const v=+$('#dzPct').value;if(v>0&&v<=100){DZ.frac=v/100;dishDraw()}});
 const dzW=()=>{const a=+$('#dzG1').value,b=+$('#dzG2').value;if(a>0&&b>0){DZ.frac=Math.min(1,b/a);$('#dzPct').value=Math.round(DZ.frac*100);dishDraw()}};
 $('#dzG1').addEventListener('input',dzW);$('#dzG2').addEventListener('input',dzW);

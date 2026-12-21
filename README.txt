@@ -28,7 +28,8 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   weight (whole dish g / eaten g). The rest can be saved as leftovers in My
   meals. A dish can be split back into ingredients. "Have more of this" logs
   another portion (e.g. the rest as a snack); "Move this entry to" changes
-  its meal.
+  its meal. Tap an ingredient inside a dish to add some of it to another
+  meal, optionally taking it out of the dish.
 - RECIPES
   45 diet-friendly recipes and filling snacks. Filter by meal (breakfast,
   lunch & dinner, snacks & sweets), diet (high-protein, vegetarian, vegan,
