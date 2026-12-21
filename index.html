@@ -729,6 +729,8 @@ details.card[open]>summary{margin-bottom:12px}
     <div class="card" id="remCard"><h3 class="ct">Water &amp; medication reminders <small id="remState"></small></h3>
       <div id="remPerm" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="primary" id="notifBtn" style="flex:1">Allow notifications</button><button type="button" class="ghostbtn" id="remTest" style="flex:1">Send a test</button></div>
       <p class="note" id="remBlocked" hidden>Notifications are blocked for Fuel. Turn them on in your phone’s Settings › Apps › Fuel › Notifications, then come back.</p>
+      <label class="tog" style="margin-top:16px"><input type="checkbox" id="rsOn"> <b>Pin today’s summary in notifications</b></label>
+      <p class="note" style="margin:4px 0 0 32px">Calories left, water, protein and your next medication, kept up to date, with +1 glass and Taken buttons. It works like a widget in your notification shade.</p>
       <label class="tog" style="margin-top:16px"><input type="checkbox" id="rwOn"> <b>Water reminders</b></label>
       <div class="form2" id="rwOpts" style="margin-top:8px">
         <label>Every<select id="rwEvery"><option value="60">1 hour</option><option value="90">1½ hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></label>
@@ -1015,7 +1017,7 @@ async function connect(){
     $('#status').textContent='Not saving: storage blocked';
     toast('This browser is blocking storage, so entries will be lost when you close the app.');
   }
-  render();fillGoals();checkLive();
+  render();fillGoals();checkLive();setTimeout(quickAction,300);
 }
 
 /* ---------- backup ---------- */
@@ -1081,6 +1083,7 @@ function render(){
   $('#dayNav').hidden=!(view.tab==='today'||view.tab==='activity');
   renderToday(st);renderWeight(st);renderActivity();renderBody();
   renderWeek();renderMeas();renderPhotos();renderMeds();renderGymPR();renderGw();renderHome();renderNudgeForm();sOpts();showSubs();renderProgress();if(!$('#recipes').hidden)renderRecipes2();
+  if(typeof sumSoon==='function')sumSoon();
 }
 
 function renderToday(st){
@@ -2760,14 +2763,14 @@ $('#notifBtn').addEventListener('click',async()=>{try{await Notification.request
 /* ---------- water & medication reminders (notifications sent by the service worker) ---------- */
 const RD=()=>FuelRemind.settings(docs);
 function saveRem(){if(!store)return;
-  const r={type:'remind',water:{on:$('#rwOn').checked,every:+$('#rwEvery').value,from:$('#rwFrom').value||'08:00',to:$('#rwTo').value||'21:00',stop:$('#rwStop').checked},meds:$('#rmOn').checked,appt:$('#rmAppt').value};
-  store.set('remind',r);if(r.water.on||r.meds)askNotif();bgSync();remCheck();}
+  const r={type:'remind',sum:$('#rsOn').checked,water:{on:$('#rwOn').checked,every:+$('#rwEvery').value,from:$('#rwFrom').value||'08:00',to:$('#rwTo').value||'21:00',stop:$('#rwStop').checked},meds:$('#rmOn').checked,appt:$('#rmAppt').value};
+  store.set('remind',r);if(r.water.on||r.meds||r.sum)askNotif();bgSync();remCheck();lastSum='';setTimeout(sendSummary,300);}
 async function askNotif(){if('Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}renderRem();if(Notification.permission==='granted'){bgSync();remCheck()}}}
 function renderRem(){
   if(!$('#remCard'))return;
   const r=RD(),perm='Notification'in window?Notification.permission:'unsupported',a=document.activeElement;
   if(!(a&&$('#remCard').contains(a)&&a.tagName!=='BUTTON')){
-    $('#rwOn').checked=r.water.on;$('#rwEvery').value=String(r.water.every);$('#rwFrom').value=r.water.from;$('#rwTo').value=r.water.to;$('#rwStop').checked=r.water.stop;$('#rmOn').checked=r.meds!==false;$('#rmAppt').value=r.appt;}
+    $('#rsOn').checked=!!r.sum;$('#rwOn').checked=r.water.on;$('#rwEvery').value=String(r.water.every);$('#rwFrom').value=r.water.from;$('#rwTo').value=r.water.to;$('#rwStop').checked=r.water.stop;$('#rmOn').checked=r.meds!==false;$('#rmAppt').value=r.appt;}
   $('#rwOpts').hidden=!$('#rwOn').checked;
   const sl=FuelRemind.waterSlots(r.water).map(m=>pad(Math.floor(m/60))+':'+pad(m%60));
   $('#rwTimes').textContent=sl.length?`${sl.length} reminder${sl.length===1?'':'s'} a day: ${sl.join(', ')}`:'No reminder times between those hours.';
@@ -2777,7 +2780,7 @@ function renderRem(){
 }
 function swPost(m){if(!('serviceWorker'in navigator))return false;navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage(m)).catch(()=>{});return true}
 function remCheck(){if(!('Notification'in window)||Notification.permission!=='granted')return;swPost({type:'check'})}
-async function bgSync(){try{const r=await navigator.serviceWorker.ready;if(!('periodicSync'in r))return;const R=RD(),on=R.water.on||R.meds!==false;
+async function bgSync(){try{const r=await navigator.serviceWorker.ready;if(!('periodicSync'in r))return;const R=RD(),on=R.water.on||R.meds!==false||R.sum;
   if(!on){await r.periodicSync.unregister('fuel-remind');return}
   const st=await navigator.permissions.query({name:'periodic-background-sync'});if(st.state==='granted')await r.periodicSync.register('fuel-remind',{minInterval:15*60000})}catch(e){}}
 $('#remCard').addEventListener('change',e=>{if(e.target.closest('input,select')){saveRem();renderRem()}});
@@ -2792,9 +2795,23 @@ $('#rwIcs').addEventListener('click',()=>{
 });
 if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',async e=>{const m=e.data||{};
   if(m.type==='reload'&&store===phone){try{docs=await IDB.all();render()}catch(_){}}
-  if(m.type==='goto'){if(m.kind==='water')location.hash='#today';else{location.hash='#goals';goSub('goals','meds')}}});
+  if(m.type==='goto'){if(m.kind==='water'||m.kind==='summary')location.hash='#today';else if(m.kind==='food'){history.replaceState(null,'',location.pathname+'?do=food#today');quickAction()}else{location.hash='#goals';goSub('goals','meds')}}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')remCheck()});
 setInterval(remCheck,60000);setTimeout(()=>{remCheck();bgSync()},3000);
+// pinned summary: the service worker builds it; the page tells it today's calorie budget
+let lastSum='',sumT=0;
+function sendSummary(){if(!store||!('Notification'in window)||Notification.permission!=='granted')return;const R=RD();
+  if(!R.sum){if(lastSum!=='off'){lastSum='off';swPost({type:'summary'})}return}
+  const st=S(),t=today(),burn=burnOn(t),budget=st.goal+(st.eatBack?burn:0),key=[budget,docs.size,JSON.stringify(docs.get('h_'+t)||{})].join('|');
+  if(key===lastSum)return;lastSum=key;swPost({type:'summary',budget})}
+function sumSoon(){clearTimeout(sumT);sumT=setTimeout(sendSummary,800)}
+// home-screen shortcuts: ?do=water|food|workout|meds
+function quickAction(){const q=new URLSearchParams(location.search).get('do');if(!q||!store)return;
+  history.replaceState(null,'',location.pathname+location.hash);
+  if(q==='water'){const t=today(),h=docs.get('h_'+t)||{},n=(h.n||0)+1;store.set('h_'+t,{type:'water',date:t,n,last:Date.now()});location.hash='#today';toast(`+1 glass of water: ${n} of ${S().water||8} today`)}
+  else if(q==='food'){location.hash='#today';goSub('today','log');setTimeout(()=>{const f=$('#fsQ');let d=f.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}f.scrollIntoView({block:'center'});f.focus()},250)}
+  else if(q==='workout'){location.hash='#activity';goSub('activity','start')}
+  else if(q==='meds'){location.hash='#goals';goSub('goals','meds')}}
 
 
 /* ---------- measured maintenance (adaptive TDEE) ---------- */

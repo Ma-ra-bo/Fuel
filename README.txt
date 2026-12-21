@@ -19,6 +19,13 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   filling, most protein, fewest calories or quickest. Each recipe shows
   ingredients, method and per-serving nutrition (calculated from USDA data),
   and can be logged to a meal, saved with a star or added to My meals.
+- QUICK ACCESS (closest thing to a widget)
+  Pinned summary: Plan > Meds > "Pin today's summary in notifications" keeps a
+  quiet notification with calories left, water, protein and your next
+  medication, with +1 glass and Taken buttons.
+  Shortcuts: long-press the Fuel icon for +1 water, Log food, Workout and Meds.
+  Drag one onto your home screen to make it a one-tap button. (New shortcuts can
+  take up to a day to appear after an update; reinstalling shows them at once.)
 - BATTERY
   GPS is only on while an outdoor workout is recording. Pausing, or an
   unfinished workout restored after the app was closed, turns GPS off until

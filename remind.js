@@ -23,9 +23,9 @@
     let last=null;for(const[,d]of docs)if(d&&d.type==='dose'&&d.med===id&&(!last||d.at>last))last=d.at;
     if(m.sched==='once')return last?null:occAfter(m,-Infinity);
     if(!last){const b=occBefore(m,now);return b!=null?b:occAfter(m,now)}
-    // the dose counts for the scheduled time it was closest to; the next one after that is due
-    const a=occBefore(m,last),b=occAfter(m,last);let cov=a;if(b!=null&&(a==null||b-last<last-a))cov=b;
-    return occAfter(m,cov==null?last:cov);
+    // a dose counts for the latest scheduled time up to 90 min after it was taken (so taking it a little early is fine)
+    const cov=occBefore(m,last+90*6e4);
+    return occAfter(m,cov==null?last:Math.max(cov,0));
   }
   // Water reminder times for a day, in minutes after midnight.
   function waterSlots(w){const a=mins(w.from),b=mins(w.to),e=Math.max(30,+w.every||90),out=[];for(let t=a;t<=b;t+=e)out.push(t);return out}

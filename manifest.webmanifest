@@ -9,8 +9,75 @@
   "background_color": "#fbf6f0",
   "theme_color": "#e2452b",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "+1 glass of water",
+      "short_name": "+1 water",
+      "description": "Add a glass of water to today",
+      "url": "./index.html?do=water#today",
+      "icons": [
+        {
+          "src": "icons/sc-water.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Log food",
+      "short_name": "Log food",
+      "description": "Search the food library",
+      "url": "./index.html?do=food#today",
+      "icons": [
+        {
+          "src": "icons/sc-food.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Start a workout",
+      "short_name": "Workout",
+      "description": "Start an activity",
+      "url": "./index.html?do=workout#activity",
+      "icons": [
+        {
+          "src": "icons/sc-run.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Medication",
+      "short_name": "Meds",
+      "description": "Your medications and appointments",
+      "url": "./index.html?do=meds#goals/meds",
+      "icons": [
+        {
+          "src": "icons/sc-meds.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
