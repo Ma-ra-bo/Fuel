@@ -19,6 +19,12 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   filling, most protein, fewest calories or quickest. Each recipe shows
   ingredients, method and per-serving nutrition (calculated from USDA data),
   and can be logged to a meal, saved with a star or added to My meals.
+- BATTERY
+  GPS is only on while an outdoor workout is recording. Pausing, or an
+  unfinished workout restored after the app was closed, turns GPS off until
+  you tap Resume. The screen stays awake only while a workout is running.
+  Moving theme effects (Sakura petals, branches) pause after 10 seconds without
+  a tap. Change it in Plan > Settings > Look > Moving effects.
 - ACTIVITY
   Start: pick a workout from the dropdown and tap Start. GPS route map for
   outdoor sports, rep counter, gym sets (exercise, weight, reps) with a rest timer,

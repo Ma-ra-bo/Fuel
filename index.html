@@ -47,6 +47,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+:root.fxrest *,:root.fxrest *::before,:root.fxrest *::after{animation-play-state:paused!important}
 .exbox{background:var(--soft);border-radius:var(--r);padding:8px;aspect-ratio:240/184}
 .exanim{width:100%;height:100%;display:block}.exanim polyline,.exanim line{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .xfig{stroke:var(--ink);stroke-width:7}.xfar{opacity:.38}.xtor{stroke-width:9}.xhead{fill:var(--ink);stroke:none}
@@ -116,7 +117,7 @@ button{cursor:pointer;border:0;border-radius:var(--rs);min-height:44px;padding:0
 @keyframes bswayf{from{transform:scaleY(-1) rotate(1.6deg)}to{transform:scaleY(-1) rotate(-1.8deg)}}
 :root[data-look=sakura] #sakpet{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:15}
 #sakpet i{position:absolute;top:0;left:var(--x);animation:pfall var(--d) linear var(--dl) infinite;will-change:transform}
-#sakpet b{display:block;width:var(--sz);height:var(--sz);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -10 12 12'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.4' cy='.3'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23f7a9c4'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0 0 C-3.2 -2.3 -3.4 -7.4 0 -9.4 C.9 -8.4 1.6 -8.3 2.4 -9 C4.2 -6.7 3.1 -2.3 0 0Z' fill='url(%23g)'/%3E%3C/svg%3E") center/contain no-repeat;opacity:var(--o);animation:psway var(--s) ease-in-out infinite;filter:drop-shadow(0 2px 2px rgba(217,72,122,.18))}
+#sakpet b{display:block;width:var(--sz);height:var(--sz);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -10 12 12'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.4' cy='.3'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23f7a9c4'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0 0 C-3.2 -2.3 -3.4 -7.4 0 -9.4 C.9 -8.4 1.6 -8.3 2.4 -9 C4.2 -6.7 3.1 -2.3 0 0Z' fill='url(%23g)'/%3E%3C/svg%3E") center/contain no-repeat;opacity:var(--o);animation:psway var(--s) ease-in-out infinite}
 @keyframes pfall{from{transform:translate3d(0,-14vh,0)}to{transform:translate3d(0,114vh,0)}}
 @keyframes psway{0%{transform:translateX(-26px) rotate(0deg) rotateX(0deg)}50%{transform:translateX(26px) rotate(200deg) rotateX(65deg)}100%{transform:translateX(-26px) rotate(360deg) rotateX(0deg)}}
 :root[data-look=sakura] header::before{right:-40px!important;top:-30px!important;width:310px!important;height:222px!important;background:url(lib/sakura/top.svg) right top/contain no-repeat!important;opacity:1!important;z-index:0;transform-origin:right top;animation:bsway 7s ease-in-out infinite alternate}
@@ -767,7 +768,9 @@ details.card[open]>summary{margin-bottom:12px}
   </div>
 
   <div class="subp" data-sub="settings" hidden>
-    <div class="card"><h3 class="ct">Look</h3><div class="looks" id="looks"><button type="button" class="look" data-look="ember" aria-pressed="false"><i style="background:linear-gradient(150deg,#ee5a3b,#c9361e)"></i><span><b style="font-family:Sora,sans-serif">Ember</b>Warm tomato, rounded</span></button><button type="button" class="look" data-look="midnight" aria-pressed="false"><i style="background:radial-gradient(120% 140% at 100% 0%,#4a35b8,#1d1745 45%,#0b0c10)"></i><span><b style="font-family:'Space Grotesk',sans-serif">Midnight</b>Dark, violet and lime</span></button><button type="button" class="look" data-look="ocean" aria-pressed="false"><i style="background:linear-gradient(160deg,#12939d,#08374a)"></i><span><b style="font-family:Fraunces,Georgia,serif">Ocean</b>Teal, soft, serif headings</span></button><button type="button" class="look" data-look="mono" aria-pressed="false"><i style="background:#ffd400"></i><span><b style="font-family:'IBM Plex Mono',monospace">Mono</b>Bold black and yellow</span></button><button type="button" class="look" data-look="trans" aria-pressed="false"><i style="background:linear-gradient(135deg,#a9e3fb,#fff 50%,#f9c6d1)"></i><span><b style="font-family:Sora,sans-serif">Trans pastel</b>Soft blue, pink and white</span></button><button type="button" class="look" data-look="sakura" aria-pressed="false"><i style="background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cg transform='translate(0 0) scale(1.05) rotate(0)' opacity='1'%3E%3Cg fill='%23f9c4d6'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3C/svg%3E&quot;) 78% 50%/40px no-repeat,linear-gradient(135deg,#fde2ec,#e6dcf8 60%,#cfe9fb)"></i><span><b style="font-family:Quicksand,sans-serif">Sakura</b>Cute pastel with cherry blossoms</span></button></div></div>
+    <div class="card"><h3 class="ct">Look</h3><div class="looks" id="looks"><button type="button" class="look" data-look="ember" aria-pressed="false"><i style="background:linear-gradient(150deg,#ee5a3b,#c9361e)"></i><span><b style="font-family:Sora,sans-serif">Ember</b>Warm tomato, rounded</span></button><button type="button" class="look" data-look="midnight" aria-pressed="false"><i style="background:radial-gradient(120% 140% at 100% 0%,#4a35b8,#1d1745 45%,#0b0c10)"></i><span><b style="font-family:'Space Grotesk',sans-serif">Midnight</b>Dark, violet and lime</span></button><button type="button" class="look" data-look="ocean" aria-pressed="false"><i style="background:linear-gradient(160deg,#12939d,#08374a)"></i><span><b style="font-family:Fraunces,Georgia,serif">Ocean</b>Teal, soft, serif headings</span></button><button type="button" class="look" data-look="mono" aria-pressed="false"><i style="background:#ffd400"></i><span><b style="font-family:'IBM Plex Mono',monospace">Mono</b>Bold black and yellow</span></button><button type="button" class="look" data-look="trans" aria-pressed="false"><i style="background:linear-gradient(135deg,#a9e3fb,#fff 50%,#f9c6d1)"></i><span><b style="font-family:Sora,sans-serif">Trans pastel</b>Soft blue, pink and white</span></button><button type="button" class="look" data-look="sakura" aria-pressed="false"><i style="background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cg transform='translate(0 0) scale(1.05) rotate(0)' opacity='1'%3E%3Cg fill='%23f9c4d6'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3C/svg%3E&quot;) 78% 50%/40px no-repeat,linear-gradient(135deg,#fde2ec,#e6dcf8 60%,#cfe9fb)"></i><span><b style="font-family:Quicksand,sans-serif">Sakura</b>Cute pastel with cherry blossoms</span></button></div>
+      <label style="display:block;margin-top:14px">Moving effects (petals, branches, shimmer)<select id="fxMode"><option value="active">Only while I’m using the app (saves battery)</option><option value="always">Always moving</option><option value="off">Off, keep them still</option></select></label>
+      <p class="note">Moving effects make the screen redraw many times a second, which uses battery. By default they pause after 10 seconds without a tap or scroll, and start again when you touch the screen.</p></div>
     <div class="card"><h3 class="ct">Reminders</h3>
       <label style="display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" id="ngDaily" style="width:22px;height:22px;min-height:22px;accent-color:var(--tom)">Evening summary of my day</label>
       <div class="form2" style="margin-top:10px"><label>Summary time<input type="time" id="ngTime" value="20:00"></label>
@@ -1439,7 +1442,10 @@ const osm=()=>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZ
 function metFor(kind,sp){const A=ACTS[kind];return sp?interp(A.tbl,sp):A.def}
 function saveLive(){try{localStorage.setItem(LIVE,JSON.stringify(T))}catch(e){}}
 async function lockScreen(){try{if('wakeLock'in navigator)wake=await navigator.wakeLock.request('screen')}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(T&&document.visibilityState==='visible')lockScreen()});
+document.addEventListener('visibilitychange',()=>{if(T&&!T.paused&&document.visibilityState==='visible')lockScreen()});
+// GPS runs only while a workout is recording. Paused or restored workouts switch it off.
+function gpsOn(){gpsOff();watchId=navigator.geolocation.watchPosition(onPos,err=>{$('#tGps').textContent=err.code===1?'Location blocked: allow it in settings':'GPS signal lost…';$('#tDot').className='bad'},{enableHighAccuracy:true,maximumAge:0,timeout:30000});lockScreen()}
+function gpsOff(){if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=null;try{wake&&wake.release()}catch(e){}wake=null}
 let tFollow=true,tFirst=true;
 const footKind=k=>k==='run'||k==='walk'||k==='hike';
 function startGps(kind,kg){
@@ -1461,11 +1467,11 @@ function openTrack(){
   }
   setTimeout(()=>tMap.invalidateSize(),60);
   drawTrack(true);
-  watchId=navigator.geolocation.watchPosition(onPos,err=>{$('#tGps').textContent=err.code===1?'Location blocked: allow it in settings':'GPS signal lost…';$('#tDot').className='bad'},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+  if(T.paused)gpsOff();else gpsOn();
   let last=Date.now();clearInterval(tick);
   tick=setInterval(()=>{const n=Date.now();if(!T.paused)T.moving+=n-last;last=n;{const km=T.dist/1000,h=T.moving/3600000;hrTick(T,T.paused,metFor(T.kind,h>0&&km/h>0.5?km/h:null)*T.kg/3600)}trackStats()},1000);
   hrUi();
-  trackStats();lockScreen();
+  trackStats();
 }
 $('#tRecenter').addEventListener('click',()=>{tFollow=true;$('#tRecenter').hidden=true;if(tDot&&tMap.hasLayer(tDot))tMap.setView(tDot.getLatLng(),Math.max(tMap.getZoom(),16))});
 function lineColor(){try{return getComputedStyle(document.documentElement).getPropertyValue('--tom').trim()||'#e2452b'}catch(e){return'#e2452b'}}
@@ -1520,8 +1526,7 @@ function trackStats(){
   if(T.paused)$('#tGps').textContent='Paused';
 }
 function stopTrack(){
-  if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=null;clearInterval(tick);
-  try{wake&&wake.release()}catch(e){}wake=null;$('#trackOv').hidden=true;
+  gpsOff();clearInterval(tick);$('#trackOv').hidden=true;
   try{localStorage.removeItem(LIVE)}catch(e){}
 }
 function splitsOf(segs){
@@ -1533,7 +1538,7 @@ function splitsOf(segs){
   }
   return out;
 }
-$('#tPause').addEventListener('click',()=>{T.paused=!T.paused;if(!T.paused)T.segs.push([]);$('#tPause').textContent=T.paused?'Resume':'Pause';saveLive();trackStats()});
+$('#tPause').addEventListener('click',()=>{T.paused=!T.paused;if(!T.paused){T.segs.push([]);gpsOn();$('#tGps').textContent='Finding GPS…'}else gpsOff();$('#tPause').textContent=T.paused?'Resume':'Pause';saveLive();trackStats()});
 $('#tDiscard').addEventListener('click',()=>{
   if(Date.now()-discardArm>3000){discardArm=Date.now();toast('Tap Discard again to throw this workout away');return}
   stopTrack();T=null;toast('Workout discarded');
@@ -1554,7 +1559,7 @@ $('#tFinish').addEventListener('click',()=>{
 });
 function checkLive(){
   let o=null;try{o=JSON.parse(localStorage.getItem(LIVE)||'null')}catch(e){}
-  if(o&&o.segs&&ACTS[o.kind]){T=o;T.paused=true;location.hash='#activity';openTrack();toast('Unfinished workout restored. Tap Resume to continue.')}
+  if(o&&o.segs&&ACTS[o.kind]){T=o;T.paused=true;location.hash='#activity';openTrack();toast('Unfinished workout restored. GPS is off until you tap Resume.')}
 }
 let rMap=null,rLayer=null;
 function openRoute(id){
@@ -1701,7 +1706,7 @@ function sOpts(){
 function saveSes(){try{localStorage.setItem(SESK,JSON.stringify(SS))}catch(e){}}
 function clearSes(){try{localStorage.removeItem(SESK)}catch(e){}}
 async function sLock(){try{if('wakeLock'in navigator)sWake=await navigator.wakeLock.request('screen')}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(SS&&document.visibilityState==='visible')sLock()});
+document.addEventListener('visibilitychange',()=>{if(SS&&!SS.paused&&document.visibilityState==='visible')sLock()});
 function startSession(){
   const A=ACTS[sKind],kg=latestKg()||0;
   if(!kg){$('#sNoWt').hidden=false;return}
@@ -1727,7 +1732,7 @@ function openSes(){
   $('#sCur').value=SS.cur;
   let last=Date.now();clearInterval(sTick);
   sTick=setInterval(()=>{const n=Date.now();if(!SS.paused)SS.moving+=n-last;last=n;hrTick(SS,SS.paused,sesMet(0)*SS.kg/3600);sesView();if(n%10000<1000)saveSes()},1000);
-  sesView();sLock();
+  sesView();if(!SS.paused)sLock();
 }
 function sesView(){
   $('#sTime').textContent=fmtT(SS.moving);
@@ -1744,7 +1749,7 @@ $('#sMinus').addEventListener('click',()=>{SS.cur=Math.max(0,(+$('#sCur').value|
 $('#sPlus').addEventListener('click',()=>{SS.cur=(+$('#sCur').value||0)+1;$('#sCur').value=SS.cur});
 $('#sCur').addEventListener('input',()=>{SS.cur=Math.max(0,Math.round(+$('#sCur').value||0))});
 $('#sSetDone').addEventListener('click',()=>{const r=Math.round(+$('#sCur').value||0);if(!r)return;SS.sets.push(r);saveSes();sesView();startRest();toast(`Set ${SS.sets.length}: ${r} reps`)});
-$('#sPause').addEventListener('click',()=>{SS.paused=!SS.paused;saveSes();sesView()});
+$('#sPause').addEventListener('click',()=>{SS.paused=!SS.paused;if(SS.paused){try{sWake&&sWake.release()}catch(e){}sWake=null}else sLock();saveSes();sesView()});
 $('#sStop').addEventListener('click',()=>{
   const A=ACTS[SS.kind];
   if(A.m==='reps'&&!SS.sets.length&&SS.cur>0&&SS.moving>5000)SS.sets.push(SS.cur);
@@ -2278,6 +2283,21 @@ function openEx(id,rx){
 function closeEx(){if(exStop)exStop();exStop=null;$('#exOv').hidden=true}
 $('#exClose').addEventListener('click',closeEx);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-exa]');if(!b)return;e.preventDefault();openEx(b.dataset.exa,b.dataset.rx||'')});
+
+
+/* ---------- battery: decorative animations only while in use ---------- */
+{const R=document.documentElement;let fxT=0;
+ const fxMode=()=>{try{return localStorage.getItem('fuel.fx')||'active'}catch(e){return'active'}};
+ const busy=()=>!$('#trackOv').hidden||!$('#sesOv').hidden;
+ function fxWake(){clearTimeout(fxT);const m=fxMode();
+   if(m==='off'||busy()){R.classList.add('fxrest');return}
+   R.classList.remove('fxrest');if(m==='active')fxT=setTimeout(()=>R.classList.add('fxrest'),10000)}
+ ['pointerdown','keydown','wheel','touchmove'].forEach(ev=>addEventListener(ev,fxWake,{passive:true}));
+ addEventListener('scroll',fxWake,{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fxWake();else{clearTimeout(fxT);R.classList.add('fxrest')}});
+ $('#fxMode').value=fxMode();
+ $('#fxMode').addEventListener('change',()=>{try{localStorage.setItem('fuel.fx',$('#fxMode').value)}catch(e){}fxWake()});
+ fxWake();}
 
 /* ---------- progress charts + goal estimate ---------- */
 function miniChart(svg,pts,unit,goal){
