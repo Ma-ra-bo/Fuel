@@ -47,6 +47,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.fbtn{all:unset;cursor:pointer;flex:1;min-width:0}.fbtn:focus-visible{outline:3px solid var(--sun);border-radius:6px}
 :root.fxrest *,:root.fxrest *::before,:root.fxrest *::after{animation-play-state:paused!important}
 .exbox{background:var(--soft);border-radius:var(--r);padding:8px;aspect-ratio:240/184}
 .exanim{width:100%;height:100%;display:block}.exanim polyline,.exanim line{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -946,6 +947,22 @@ nav a[aria-current=page]{color:var(--tom)}
 </div>
 <div id="nudge" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:39;background:var(--card);color:var(--ink);border:var(--bw) solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 12px 34px rgba(0,0,0,.22)"><b id="nudgeT" style="display:block;font:700 17px var(--fh)"></b><div id="nudgeB" style="font-size:14px;margin:6px 0 10px"></div><div style="display:flex;gap:8px"><button type="button" class="primary" id="nudgeGo" style="flex:1">Open</button><button type="button" class="ghost" id="nudgeX">Dismiss</button></div></div>
 <div id="updBar" hidden style="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:40;background:var(--plum);color:var(--onPlum);border-radius:var(--r);padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)"><span style="flex:1;font-size:15px"><b>New version ready.</b> Your data is kept.</span><button type="button" id="updNow" style="background:var(--onPlum);color:var(--plum)">Update</button></div>
+<div class="over" id="dishOv" hidden>
+  <div class="ohead"><b id="dzTitle">Make one dish</b><button type="button" id="dzClose">Close</button></div>
+  <div style="overflow:auto;padding:16px"><div style="max-width:560px;margin:0 auto;display:grid;gap:14px">
+    <label id="dzNameL">Name<input id="dzName" maxlength="60" autocomplete="off"></label>
+    <div id="dzList"></div>
+    <div><span style="font-size:13px;color:var(--mute)">How much did you eat?</span><div id="dzFr" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div>
+      <div class="form2" style="margin-top:10px"><label>Or a percentage<input id="dzPct" type="number" inputmode="numeric" min="1" max="100" placeholder="e.g. 60"></label><span></span>
+      <label>Whole dish weighed (g)<input id="dzG1" type="number" inputmode="decimal" min="1" placeholder="e.g. 700"></label><label>I ate (g)<input id="dzG2" type="number" inputmode="decimal" min="1" placeholder="e.g. 350"></label></div>
+      <p class="note" style="margin:4px 0 0">Tip: weigh the empty pot or plate first, then the full one, to get the dish weight.</p></div>
+    <p id="dzTot" style="margin:0;font-size:15px;line-height:1.6;background:var(--soft);padding:12px;border-radius:12px"></p>
+    <label class="tog" id="dzRestL"><input type="checkbox" id="dzRest"> <span id="dzRestTxt">Save the rest as leftovers</span></label>
+    <label class="tog" id="dzSaveL"><input type="checkbox" id="dzSave"> Also save this dish to My meals, to log it again another day</label>
+    <button type="button" class="primary" id="dzGo">Combine into one dish</button>
+    <button type="button" class="ghostbtn" id="dzSplit" hidden>Split back into separate ingredients</button>
+  </div></div>
+</div>
 <div class="over" id="exOv" hidden>
   <div class="ohead"><b id="exTitle">Exercise</b><button type="button" id="exClose">Close</button></div>
   <div style="overflow:auto;padding:16px"><div style="max-width:520px;margin:0 auto">
@@ -2023,14 +2040,15 @@ function macrosHtml(foods,st){
 }
 function foodLi([id,d]){
   const mac=[d.protein?`${Math.round(d.protein)}P`:'',d.carbs!=null?`${Math.round(d.carbs)}C`:'',d.fat!=null?`${Math.round(d.fat)}F`:''].filter(Boolean).join(' · ');
-  return`<li><span class="nm">${esc(d.name)}${mac?`<small class="muted" style="display:block;font-size:12px">${esc(mac)} g</small>`:''}</span><span class="kc">${esc(fmt(+d.kcal||0))}</span><button class="del" data-del="${esc(id)}" aria-label="Remove ${esc(d.name)}">×</button></li>`;
+  const sub=[d.dish?`🍲 ${d.dish.items.length} ingredient${d.dish.items.length===1?'':'s'}`:'',mac?mac+' g':''].filter(Boolean).join(' · ');
+  return`<li><button type="button" class="nm fbtn" data-fport="${esc(id)}" aria-label="${esc(d.name)}: change how much you ate">${esc(d.name)}${sub?`<small class="muted" style="display:block;font-size:12px">${esc(sub)}</small>`:''}</button><span class="kc">${esc(fmt(+d.kcal||0))}</span><button class="del" data-del="${esc(id)}" aria-label="Remove ${esc(d.name)}">×</button></li>`;
 }
 function renderMeals(foods){
   const y=foodsOn(addDays(view.date,-1));
   $('#foodList').innerHTML=MEALS.map(([k,n])=>{
     const it=foods.filter(([,d])=>mealOf(d)===k),kc=it.reduce((s,[,d])=>s+(+d.kcal||0),0),yk=y.filter(([,d])=>mealOf(d)===k);
     return`<div class="meal"><div class="mh"><b>${n}</b><span class="muted">${it.length?fmt(kc)+' kcal':''}</span>
-      <span class="ma">${yk.length?`<button type="button" class="chip" data-copymeal="${k}" title="Copy yesterday's ${n.toLowerCase()}">Copy yesterday</button>`:''}${it.length>1?`<button type="button" class="chip" data-savemeal="${k}">Save as meal</button>`:''}</span></div>
+      <span class="ma">${yk.length?`<button type="button" class="chip" data-copymeal="${k}" title="Copy yesterday's ${n.toLowerCase()}">Copy yesterday</button>`:''}${it.filter(([,d])=>!d.dish).length>1?`<button type="button" class="chip" data-dish="${k}">Make one dish</button>`:''}${it.length>1?`<button type="button" class="chip" data-savemeal="${k}">Save as meal</button>`:''}</span></div>
       ${it.length?`<ul class="list">${it.map(foodLi).join('')}</ul>`:''}</div>`}).join('');
 }
 document.addEventListener('click',e=>{
@@ -2041,6 +2059,70 @@ document.addEventListener('click',e=>{
     const nm=`My ${MEALS.find(m=>m[0]===k)[1].toLowerCase()} (${parse(view.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})})`;
     store.set(uid('rcp_'),{type:'recipe',name:nm,servings:1,items:it.map(([,d])=>({name:d.name,kcal:d.kcal,protein:d.protein,carbs:d.carbs,fat:d.fat,fibre:d.fibre})),t:Date.now()});toast(`Saved “${nm}” to My meals`)}
 });
+/* ---------- dishes: combine ingredients into one meal, and log only part of it ---------- */
+const NUTK=['kcal','protein','carbs','fat','fibre'];
+const sumNut=L=>{const o={};for(const k of NUTK){let any=false,v=0;for(const d of L)if(d[k]!=null&&!isNaN(+d[k])){any=true;v+=+d[k]}if(any||k==='kcal'||k==='protein')o[k]=v}return o};
+const scaleNut=(b,f)=>{const o={};for(const k of NUTK)if(b[k]!=null)o[k]=k==='kcal'?Math.round(b[k]*f):Math.round(b[k]*f*10)/10;return o};
+const baseOf=d=>d.full||(d.dish?sumNut(d.dish.items):Object.fromEntries(NUTK.filter(k=>d[k]!=null).map(k=>[k,+d[k]])));
+const FR=[[1,'All of it'],[.75,'¾'],[2/3,'⅔'],[.5,'Half'],[1/3,'⅓'],[.25,'¼']];
+const fracTxt=f=>{const m=FR.find(([v])=>Math.abs(v-f)<.005);return m?(m[0]===1?'all':m[1]==='Half'?'half':m[1]):Math.round(f*100)+'%'};
+let DZ=null; // {mode:'combine',meal,ids} or {mode:'portion',id}
+function dishOpen(z){DZ=z;DZ.frac=1;
+  if(z.mode==='portion'){const d=docs.get(z.id);if(!d)return;DZ.frac=d.frac||1}
+  $('#dzTitle').textContent=z.mode==='combine'?'Make one dish':'How much did you eat?';
+  const d=z.mode==='portion'?docs.get(z.id):null;
+  $('#dzName').value=z.mode==='combine'?'':d.name.replace(/ \((all|half|¾|⅔|⅓|¼|\d+%)( of it)?\)$/,'');
+  $('#dzNameL').hidden=false;
+  $('#dzName').placeholder=z.mode==='combine'?`e.g. Chicken pasta (${MEALS.find(m=>m[0]===z.meal)[1].toLowerCase()})`:'';
+  $('#dzG1').value='';$('#dzG2').value='';$('#dzPct').value='';$('#dzRest').checked=false;$('#dzSave').checked=false;
+  $('#dzSaveL').hidden=z.mode!=='combine';$('#dzSplit').hidden=!(d&&d.dish);
+  $('#dzGo').textContent=z.mode==='combine'?'Combine into one dish':'Save';
+  dishDraw();$('#dishOv').hidden=false;
+}
+function dishItems(){if(DZ.mode==='combine')return DZ.ids.map(id=>[id,docs.get(id)]).filter(x=>x[1]);const d=docs.get(DZ.id);return d&&d.dish?d.dish.items.map((it,i)=>['i'+i,it]):[]}
+function dishBase(){if(DZ.mode==='combine')return sumNut(dishItems().filter(([id])=>!DZ.off||!DZ.off.has(id)).map(x=>x[1]));return baseOf(docs.get(DZ.id))}
+function dishDraw(){
+  const it=dishItems();DZ.off=DZ.off||new Set();
+  $('#dzList').innerHTML=it.length?`<p class="muted" style="font-size:13px;margin:0 0 6px">${DZ.mode==='combine'?'Ingredients in this dish (untick any that aren’t part of it)':'Ingredients'}</p><ul class="list">${it.map(([id,d])=>`<li>${DZ.mode==='combine'?`<label class="tog" style="flex:1;font-size:14px"><input type="checkbox" data-dzi="${esc(id)}" ${DZ.off.has(id)?'':'checked'}> ${esc(d.name)}</label>`:`<span class="nm">${esc(d.name)}</span>`}<span class="kc">${fmt(+d.kcal||0)}</span></li>`).join('')}</ul>`:'';
+  $('#dzFr').innerHTML=FR.map(([v,l])=>`<button type="button" class="chip" data-dzf="${v}" aria-pressed="${Math.abs(v-DZ.frac)<.005}">${l}</button>`).join('');
+  const b=dishBase(),e=scaleNut(b,DZ.frac);
+  $('#dzTot').innerHTML=`Whole dish <b>${fmt(Math.round(b.kcal||0))} kcal</b>${b.protein!=null?` · ${Math.round(b.protein)} g protein`:''}<br>You ate ${fracTxt(DZ.frac)}: <b style="color:var(--tom);font-size:18px">${fmt(e.kcal||0)} kcal</b>${e.protein!=null?` · ${Math.round(e.protein)} g protein`:''}`;
+  $('#dzRestL').hidden=DZ.frac>=.995;
+  $('#dzRestTxt').textContent=`Save the rest (${fmt(Math.round((b.kcal||0)*(1-DZ.frac)))} kcal) as leftovers in My meals`;
+}
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-dzf]');if(f){DZ.frac=+f.dataset.dzf;$('#dzPct').value='';$('#dzG1').value='';$('#dzG2').value='';dishDraw();return}
+  const c=e.target.closest('[data-dish]');if(c){const k=c.dataset.dish;dishOpen({mode:'combine',meal:k,ids:foodsOn(view.date).filter(([,d])=>mealOf(d)===k&&!d.dish).map(([id])=>id)});return}
+  const p=e.target.closest('[data-fport]');if(p){dishOpen({mode:'portion',id:p.dataset.fport});return}
+});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-dzi]');if(c){c.checked?DZ.off.delete(c.dataset.dzi):DZ.off.add(c.dataset.dzi);dishDraw()}});
+$('#dzPct').addEventListener('input',()=>{const v=+$('#dzPct').value;if(v>0&&v<=100){DZ.frac=v/100;dishDraw()}});
+const dzW=()=>{const a=+$('#dzG1').value,b=+$('#dzG2').value;if(a>0&&b>0){DZ.frac=Math.min(1,b/a);$('#dzPct').value=Math.round(DZ.frac*100);dishDraw()}};
+$('#dzG1').addEventListener('input',dzW);$('#dzG2').addEventListener('input',dzW);
+$('#dzClose').addEventListener('click',()=>{$('#dishOv').hidden=true});
+$('#dzSplit').addEventListener('click',()=>{const d=docs.get(DZ.id);if(!d||!d.dish)return;const f=d.frac||1,old={...d};
+  const ids=d.dish.items.map(it=>{const id=uid('f_');store.set(id,{...it,...scaleNut(baseOf(it),f),...(f<.995?{full:baseOf(it),frac:f}:{}),type:'food',date:d.date,meal:d.meal,t:Date.now()});return id});
+  store.del(DZ.id);$('#dishOv').hidden=true;toast('Split back into ingredients',()=>{ids.forEach(i=>store.del(i));store.set(DZ.id,old)})});
+$('#dzGo').addEventListener('click',()=>{
+  if(!store)return;const f=DZ.frac,b=dishBase(),rest=$('#dzRest').checked&&f<.995;
+  if(DZ.mode==='combine'){
+    const it=dishItems().filter(([id])=>!DZ.off.has(id));if(it.length<1){toast('Tick at least one ingredient');return}
+    const mealN=MEALS.find(m=>m[0]===DZ.meal)[1],nm=$('#dzName').value.trim()||mealN,old=it.map(([id,d])=>[id,d]);
+    const items=it.map(([,d])=>{const o={name:d.name};for(const k of NUTK)if(d[k]!=null)o[k]=d[k];if(d.frac&&d.frac<1)o.full=d.full;return o});
+    const id=uid('f_'),doc={type:'food',date:view.date,meal:DZ.meal,name:f<.995?`${nm} (${fracTxt(f)})`:nm,...scaleNut(b,f),full:b,frac:f,dish:{items},t:Date.now()};
+    it.forEach(([i])=>store.del(i));store.set(id,doc);
+    if($('#dzSave').checked)store.set(uid('rcp_'),{type:'recipe',name:nm,servings:1,items:items.map(x=>({name:x.name,...scaleNut(x,1)})),t:Date.now()});
+    if(rest)store.set(uid('rcp_'),{type:'recipe',name:`Leftover ${nm}`,servings:1,items:[{name:`${nm} (rest)`,...scaleNut(b,1-f)}],t:Date.now()});
+    $('#dishOv').hidden=true;
+    toast(`Combined ${it.length} ingredients into “${nm}”`+(rest?'. Leftovers saved':''),()=>{store.del(id);old.forEach(([i,d])=>store.set(i,d))});
+  }else{
+    const d=docs.get(DZ.id);if(!d)return;const old={...d},nm=$('#dzName').value.trim()||d.name;
+    store.set(DZ.id,{...d,name:f<.995?`${nm} (${fracTxt(f)})`:nm,...scaleNut(b,f),full:b,frac:f});
+    if(rest)store.set(uid('rcp_'),{type:'recipe',name:`Leftover ${nm}`,servings:1,items:[{name:`${nm} (rest)`,...scaleNut(b,1-f)}],t:Date.now()});
+    $('#dishOv').hidden=true;toast(`Updated: you ate ${fracTxt(f)}`+(rest?'. Leftovers saved':''),()=>store.set(DZ.id,old));
+  }
+});
+
 /* favourites */
 const favList=()=>((docs.get('favs')||{}).list)||[];
 const isFav=n=>favList().some(f=>f.n===n);

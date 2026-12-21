@@ -11,6 +11,12 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   Rate a food: Nutri-Score A-E for a barcode or label, without logging it.
   Protein, carbs, fat and fibre tracked against targets.
   Week: 7-day summary, calories per day, measured maintenance calories.
+- DISHES & PORTIONS
+  On Today, "Make one dish" on a meal combines its separate ingredients into one
+  entry (you can untick any that aren't part of it). Tap any food or dish to
+  say how much you ate: all, 3/4, 2/3, half, 1/3, 1/4, a percentage, or by
+  weight (whole dish g / eaten g). The rest can be saved as leftovers in My
+  meals. A dish can be split back into ingredients.
 - RECIPES
   45 diet-friendly recipes and filling snacks. Filter by meal (breakfast,
   lunch & dinner, snacks & sweets), diet (high-protein, vegetarian, vegan,
