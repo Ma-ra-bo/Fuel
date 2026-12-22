@@ -30,6 +30,9 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   matched to a similar USDA food say which one. Foods logged before this update
   are matched by their name (e.g. "Spinach, raw (60 g)"); hand-typed or scanned
   items have no detailed data.
+- REPEATS
+  Adding the same food (same amount) to the same meal again counts it as ×2,
+  ×3… on one line instead of a new line. Tap it to change the count with − / +.
 - DISHES & PORTIONS
   On Today, "Make one dish" on a meal combines its separate ingredients into one
   entry (you can untick any that aren't part of it). Tap any food or dish to
