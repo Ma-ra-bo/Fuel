@@ -164,6 +164,10 @@ TIPS
   through each step with an animation, tick-off ingredient list and timers
   (with a beep and vibration). The screen stays on while you cook. Swipe left
   or right to move between steps.
+- Knife skills: recipe steps that need a particular cut (dicing an onion, a
+  soffritto, julienne, deseeding a pepper and more) show an animation of the
+  technique, step by step. Browse them all with the Knife skills button on
+  the Recipes tab.
 - Reminders: Plan > Meds > Water & medication reminders. Tap "Allow
   notifications" once. Water reminders run every 1-3 hours between the times
   you pick and stop when you reach your goal. Medication reminders come at the

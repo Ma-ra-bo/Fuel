@@ -47,6 +47,12 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.tqbox{background:#f3e7d6;border-radius:18px;padding:6px;margin-bottom:8px}.tqsvg{width:100%;height:auto;display:block;max-height:34vh}
+.tqcap{font-size:14px;font-weight:700;text-align:center;padding:6px 6px 4px;color:#5a3b22;min-height:2.6em}
+.tq-cut{stroke:#5a3b22;stroke-width:1.3;opacity:.8}.tq-flat{stroke-dasharray:5 3}
+.tqchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tqchip{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}.tqchip[aria-pressed=true]{background:var(--tom);color:#fff;border-color:var(--tom)}
+.tqhow{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}.tqdet{margin-top:12px;background:var(--soft);border-radius:12px;padding:8px 12px}.tqdet summary{font-weight:700;cursor:pointer}.tqdet .tqhow{margin-top:8px}
+.tqgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tqgrid button{text-align:left;padding:10px;border-radius:14px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}.tqgrid b{display:block;font-size:14px}.tqgrid span{font-size:12px;color:var(--mute)}
 .ck svg,.ckmini svg{width:100%;height:100%;display:block}
 .ck *,.ckmini *{transform-box:fill-box}.ck .k-hand,.ckmini .k-hand{transform-box:view-box;transform-origin:80px 56px}
 .k-spoon{transform-origin:0% 100%;animation:kStir 1.4s ease-in-out infinite}@keyframes kStir{0%,100%{transform:translateX(-22px) rotate(-8deg)}50%{transform:translateX(22px) rotate(8deg)}}
@@ -623,7 +629,7 @@ details.card[open]>summary{margin-bottom:12px}
   <div class="subp" data-sub="browse">
   <div class="card">
     <h3 class="ct">Recipes <small id="rCount"></small></h3>
-    <input id="rQ" type="search" placeholder="Search recipes or ingredients" autocomplete="off" aria-label="Search recipes">
+    <div style="display:flex;gap:8px"><input id="rQ" type="search" placeholder="Search recipes or ingredients" autocomplete="off" aria-label="Search recipes" style="flex:1;min-width:0"><button type="button" class="ghostbtn" id="rKnife" style="flex:none;white-space:nowrap">🔪 Knife skills</button></div>
     <div class="rfil" id="rfMeal" style="margin-top:10px"></div>
     <div class="rfil" id="rfDiet"></div>
     <div class="rfil" id="rfTime"></div>
@@ -1173,6 +1179,10 @@ nav a[aria-current=page]{color:var(--tom)}
   <div class="ckbody" id="ckBody" aria-live="polite"></div>
   <div class="cknav"><button type="button" class="ghostbtn" id="ckPrev">Back</button><button type="button" class="primary" id="ckNext">Next</button></div>
 </div>
+<div class="over" id="tqOv" hidden style="z-index:21">
+  <div class="ohead"><b id="tqTitle">Knife skills</b><button type="button" id="tqClose">Close</button></div>
+  <div id="tqBody" style="overflow:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom))"></div>
+</div>
 <div class="rest" id="sRest" hidden role="timer"><span style="font-size:14px">Rest</span><b id="sRestT">1:30</b><button type="button" id="sRestAdd">+15 s</button><button type="button" id="sRestSkip">Skip</button></div>
 <div id="toast" hidden role="status"><span id="toastTxt"></span><button id="undo" type="button">Undo</button></div>
 
@@ -1180,6 +1190,7 @@ nav a[aria-current=page]{color:var(--tom)}
 <script src="lib/tesseract/tesseract.min.js"></script>
 <script src="exanim.js"></script>
 <script src="ckanim.js"></script>
+<script src="tq.js"></script>
 <script src="remind.js"></script>
 <script>
 {
@@ -3097,7 +3108,7 @@ const fmtMin=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+Math.round(m%60)+' min':'
 const ckmss=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 function guideHtml(r){const G=r.gd;if(!G)return`<ol class="rsteps">${r.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
   return`${G.eq.length?`<p class="note" style="margin:0 0 8px"><b>You’ll need:</b> ${esc(G.eq.join(' · '))}</p>`:''}
-  <ol class="gsteps">${G.steps.map((s,i)=>`<li><div class="ckmini">${CKANI(s[0])}</div><div><b>${i+1}. ${esc(s[1])}${s[3]?`<span class="gtime">⏱ ${fmtMin(s[3])}</span>`:''}</b><p>${esc(s[2])}</p>${s[4]?`<div class="gtip">💡 ${esc(s[4])}</div>`:''}</div></li>`).join('')}</ol>`}
+  <ol class="gsteps">${G.steps.map((s,i)=>`<li><div class="ckmini">${CKANI(s[0])}</div><div><b>${i+1}. ${esc(s[1])}${s[3]?`<span class="gtime">⏱ ${fmtMin(s[3])}</span>`:''}</b><p>${esc(s[2])}</p>${s[4]?`<div class="gtip">💡 ${esc(s[4])}</div>`:''}${tqChips(s[5])}</div></li>`).join('')}</ol>`}
 let ck=null,ckTick=0,ckWake=null;const ckTimers=[];
 function ckOpen(r){if(!r||!r.gd)return;ck={r,i:-1,done:{}};$('#ckTitle').textContent=r.n;$('#ckOv').hidden=false;ckDraw();
   try{if('wakeLock'in navigator)navigator.wakeLock.request('screen').then(w=>ckWake=w).catch(()=>{})}catch(e){}unlockAudio()}
@@ -3108,13 +3119,15 @@ function ckDraw(){const{r,i}=ck,G=r.gd,n=G.steps.length;
   if(i<0){h=`<h2>Before you start</h2><p class="muted" style="margin:0 0 10px">${r.t} min · makes ${r.sv} serving${r.sv===1?'':'s'} · ${n} steps. Tick things off as you go.</p>
     <h3 class="ct">Ingredients</h3><ul class="cklist">${r.ing.map((x,k)=>`<li><label><input type="checkbox" data-ckt="i${k}" ${ck.done['i'+k]?'checked':''}><span>${esc(x[0])}</span></label></li>`).join('')}</ul>
     ${G.eq.length?`<h3 class="ct" style="margin-top:14px">Equipment</h3><ul class="cklist">${G.eq.map((x,k)=>`<li><label><input type="checkbox" data-ckt="e${k}" ${ck.done['e'+k]?'checked':''}><span>${esc(x)}</span></label></li>`).join('')}</ul>`:''}
+    ${(()=>{const all=[...new Set(G.steps.flatMap(s=>s[5]||[]))];return all.length?`<h3 class="ct" style="margin-top:14px">Knife skills in this recipe</h3><p class="muted" style="margin:0 0 6px;font-size:13px">They play on the steps where you need them. Tap to watch now.</p>${tqChips(all,'data-tqo')}`:''})()}
     ${G.prep.length?`<h3 class="ct" style="margin-top:14px">Get ready</h3><ul class="cklist">${G.prep.map((x,k)=>`<li><label><input type="checkbox" data-ckt="p${k}" ${ck.done['p'+k]?'checked':''}><span>${esc(x)}</span></label></li>`).join('')}</ul>`:''}`}
   else if(i>=n){h=`<div class="ck">${CKANI('serve')}</div><h2>Done! Enjoy 🎉</h2><p class="cktext">${fmt(r.per.kcal)} kcal and ${w1(r.per.p)} g protein per serving.</p>
     <div class="cktimer"><button type="button" class="primary" id="ckLog">Log 1 serving to ${esc(MEALS.find(m=>m[0]===curMeal)[1].toLowerCase())}</button></div>`}
-  else{const s=G.steps[i],t=ckTimers.find(x=>x.step===i&&!x.fired);
-    h=`<div class="ck">${CKANI(s[0])}</div><div class="muted" style="font-size:13px;font-weight:700;letter-spacing:.04em">STEP ${i+1} OF ${n}</div><h2>${esc(s[1])}</h2><p class="cktext">${esc(s[2])}</p>${s[4]?`<div class="cktip">💡 ${esc(s[4])}</div>`:''}
+  else{const s=G.steps[i],t=ckTimers.find(x=>x.step===i&&!x.fired),tq=(s[5]||[]).filter(x=>window.TQ&&TQ[x]);if(tq.length&&!tq.includes(ck.tq))ck.tq=tq[0];
+    h=`${tq.length?`<div class="tqbox" id="ckTqP"></div>${tq.length>1?`<div class="tqchips" style="margin:6px 0 4px">${tq.map(x=>`<button type="button" class="tqchip" data-cktq="${x}" aria-pressed="${x===ck.tq}">🔪 ${esc(TQ[x].n)}</button>`).join('')}</div>`:''}`:`<div class="ck">${CKANI(s[0])}</div>`}<div class="muted" style="font-size:13px;font-weight:700;letter-spacing:.04em">STEP ${i+1} OF ${n}</div><h2>${esc(s[1])}</h2><p class="cktext">${esc(s[2])}</p>${s[4]?`<div class="cktip">💡 ${esc(s[4])}</div>`:''}
+    ${tq.length?`<details class="tqdet" open><summary id="ckTqS">How to: ${esc(TQ[ck.tq].n)}</summary><div id="ckTqH">${tqHow(ck.tq)}</div></details>`:''}
     ${s[3]?`<div class="cktimer"><button type="button" class="${t?'ghostbtn':'primary'}" id="ckStart">${t?'Timer running: '+ckmss((t.end-Date.now())/1000):'Start '+fmtMin(s[3])+' timer'}</button></div>`:''}`}
-  $('#ckBody').innerHTML=h;$('#ckBody').scrollTop=0;
+  $('#ckBody').innerHTML=h;$('#ckBody').scrollTop=0;if($('#ckTqP'))tqPlay($('#ckTqP'),ck.tq);
   $('#ckPrev').disabled=i<0;$('#ckNext').textContent=i<0?'Start cooking':i>=n?'Finish':i===n-1?'Done':'Next step';ckTimersDraw()}
 function ckTimersDraw(){const el=$('#ckTimers');if(!el)return;el.innerHTML=ckTimers.map((t,k)=>`<button type="button" data-ckti="${k}" class="${t.fired?'done':''}">${t.fired?'⏰ '+esc(t.name)+' done':'⏱ '+esc(t.name)+' '+ckmss((t.end-Date.now())/1000)}</button>`).join('');
   const b=$('#ckStart');if(b&&ck){const t=ckTimers.find(x=>x.step===ck.i&&!x.fired);if(t)b.textContent='Timer running: '+ckmss((t.end-Date.now())/1000)}}
@@ -3138,6 +3151,23 @@ document.addEventListener('click',e=>{const t=e.target;
 document.addEventListener('change',e=>{const c=e.target.closest('[data-ckt]');if(c&&ck)ck.done[c.dataset.ckt]=c.checked});
 {let sx=0,sy=0;const b=()=>$('#ckBody');document.addEventListener('touchstart',e=>{if(e.target.closest('#ckBody')){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
  document.addEventListener('touchend',e=>{if(!ck||!e.target.closest('#ckBody')||e.target.closest('label'))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const n=ck.r.gd.steps.length;if(dx<0&&ck.i<n){ck.i++;ckDraw()}else if(dx>0&&ck.i>=0){ck.i--;ckDraw()}}},{passive:true})}
+
+/* ---------- knife skills ---------- */
+const tqChips=(ids,attr)=>ids&&ids.length&&window.TQ?`<div class="tqchips">${ids.filter(t=>TQ[t]).map(t=>`<button type="button" class="tqchip" ${attr||'data-tq'}="${t}">🔪 ${esc(TQ[t].n)}</button>`).join('')}</div>`:'';
+const tqHow=t=>`<ol class="tqhow">${TQ[t].how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`;
+function tqOpen(id){const o=$('#tqOv');o.hidden=false;
+  if(!id){$('#tqTitle').textContent='Knife skills';tqStop($('#tqPlay'));$('#tqBody').innerHTML=`<p class="muted" style="margin:0 0 10px">Tap a technique to watch how it’s done. Recipes link to these on the steps where you need them.</p><div class="tqgrid">${Object.keys(TQ).map(k=>`<button type="button" data-tqo="${k}"><b>${esc(TQ[k].n)}</b><span>${esc(TQ[k].size)}</span></button>`).join('')}</div>`;return}
+  const t=TQ[id];$('#tqTitle').textContent=t.n;
+  $('#tqBody').innerHTML=`<div class="tqbox" id="tqPlay"></div><p class="muted" style="margin:6px 0 4px">Size: <b>${esc(t.size)}</b></p><h3 class="ct">How to</h3>${tqHow(id)}<button type="button" class="ghostbtn" data-tqo="" style="width:100%;margin-top:12px">All knife skills</button>`;
+  tqPlay($('#tqPlay'),id);$('#tqBody').scrollTop=0}
+function tqClose(){$('#tqOv').hidden=true;tqStop($('#tqPlay'));$('#tqBody').innerHTML=''}
+document.addEventListener('click',e=>{const t=e.target;
+  const a=t.closest('[data-tq]');if(a&&!a.closest('#ckOv')){tqOpen(a.dataset.tq);return}
+  const o=t.closest('[data-tqo]');if(o){tqOpen(o.dataset.tqo||null);return}
+  if(t.closest('#tqClose')){tqClose();return}
+  if(t.closest('#rKnife')){tqOpen(null);return}
+  const k=t.closest('[data-cktq]');if(k&&ck){ck.tq=k.dataset.cktq;document.querySelectorAll('#ckOv [data-cktq]').forEach(b=>b.setAttribute('aria-pressed',b===k));tqPlay($('#ckTqP'),ck.tq);$('#ckTqH').innerHTML=tqHow(ck.tq);$('#ckTqS').textContent='How to: '+TQ[ck.tq].n;return}
+});
 
 /* ---------- anatomical body figures (lib/body.json) ---------- */
 let BODY=null,bodyLoading=null;
