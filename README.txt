@@ -11,6 +11,15 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   Rate a food: Nutri-Score A-E for a barcode or label, without logging it.
   Protein, carbs, fat and fibre tracked against targets.
   Week: 7-day summary, calories per day, measured maintenance calories.
+- TAKEAWAY & HOME DISHES
+  51 common dishes added to the food library with typical portions: kebab /
+  shawarma wraps, döner, kebab plate and box, gyros, falafel, garlic sauce,
+  burgers, hot dog, wings, pizza slices, burrito, cepelinai, kibinai,
+  bulviniai blynai, kugelis, čeburekas, šašlykas, vėdarai, balandėliai,
+  kotletas, karbonadas, silkė pataluose, mišrainė, sushi, ramen, pho, pad
+  thai, curries, fried rice, spaghetti bolognese/carbonara and more. Each is
+  calculated from a typical recipe of USDA ingredients (nutrients included) and
+  is found by English or Lithuanian names (kebabas, šaurma, cepelinai...).
 - FULL NUTRITION
   "Full nutrition" (on a food in the library, any logged food or dish, each
   recipe, and "Vitamins, minerals & more today") expands to show starch,
