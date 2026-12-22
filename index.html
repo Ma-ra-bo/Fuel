@@ -47,6 +47,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.dymini{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;cursor:pointer}.dymini>span:first-child{font-size:24px}.dymini>span:nth-child(2){flex:1;display:grid}.dymini b{font-size:15px}.dymini small{font-size:13px;color:var(--mute)}.dymini>span:last-child{font-size:24px;color:var(--mute)}
+.dymeals .dyml{display:flex;align-items:center;gap:8px}.dyml .nm{flex:1;display:grid;gap:1px}.dyml small{font-size:12px;color:var(--mute)}.dyml .fbtn{text-align:left;font-size:15px}.dyact{display:flex;gap:6px;flex:none}.dyact .ghostbtn{min-width:40px;padding:6px 8px}.dyact .primary{min-height:40px;padding:6px 12px}.dyok{font-size:13px;font-weight:700;color:#2fb344}.dyempty .nm span{font-size:14px}
 details.sec>summary{display:flex;align-items:center;gap:8px}details.sec>summary .sct{flex:none;display:flex;align-items:center;gap:6px}details.sec>summary .sct small{font:500 13px var(--fb);color:var(--mute)}
 details.sec>summary .ssum{flex:1;text-align:right;font:500 13px var(--fb);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}details.sec[open]>summary{margin-bottom:10px}
 .rfdet{margin-top:4px;border-top:1px solid var(--line);padding-top:8px}.rfdet>summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px;min-height:36px}.rfdet>summary::-webkit-details-marker{display:none}.rfdet>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}.rfdet[open]>summary::after{transform:rotate(-135deg)}.rfdet small{font-weight:600;color:var(--tom)}
@@ -531,13 +533,15 @@ details.card[open]>summary{margin-bottom:12px}
 </style>
 
 <section id="today">
-  <div class="subnav" data-for="today"><button data-sub="log">Log food</button><button data-sub="review">Day review</button><button data-sub="week">Week</button></div>
+  <div class="subnav" data-for="today"><button data-sub="log">Log food</button><button data-sub="day">My day</button><button data-sub="review">Day review</button><button data-sub="week">Week</button></div>
 
   <div class="subp" data-sub="review">
     <div class="card" style="display:flex;align-items:center;gap:8px;padding:10px 12px"><button type="button" class="ghostbtn" id="rvPrev" aria-label="Previous day" style="min-width:44px">‹</button><b id="rvDay" style="flex:1;text-align:center;font-size:15px"></b><button type="button" class="ghostbtn" id="rvNext" aria-label="Next day" style="min-width:44px">›</button></div>
     <div id="rvBody"></div>
   </div>
+  <div class="subp" data-sub="day" hidden><div id="dayBody"></div></div>
   <div class="subp" data-sub="log">
+    <div class="card" id="dyMini" hidden style="padding:0"></div>
     <div class="card" id="bkBanner" hidden style="outline:2px solid var(--sun)"><b style="display:block;font-size:15px;margin-bottom:4px">💾 Time for a backup</b><p id="bkTxt" style="margin:0 0 10px;font-size:14px"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="primary" data-bk="file">Save backup</button><button type="button" class="ghostbtn" data-bk="share" id="bkShareB">Save to Drive…</button><button type="button" class="ghostbtn" data-bk="later">In 3 days</button></div></div>
     <div class="card" id="ciCard" hidden></div>
@@ -1347,6 +1351,7 @@ function render(){
   renderWeek();renderMeas();renderPhotos();renderMeds();renderGymPR();renderGw();renderHome();renderNudgeForm();sOpts();showSubs();renderProgress();if(!$('#recipes').hidden)renderRecipes2();
   if(typeof sumSoon==='function')sumSoon();
   try{uiRender()}catch(e){console.error(e)}
+  renderDay().catch(e=>console.error(e));
   if(view.tab==='today'&&SUBS.today==='review')renderReview();
   try{renderBk();if(localStorage.getItem('fuel.ciskip')!==today()||docs.get('ci_'+view.date))renderCI();else $('#ciCard').hidden=true}catch(e){}
 }
@@ -2121,7 +2126,7 @@ function showSubs(){
     n.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.sub===cur));if(b.dataset.sub===cur&&n.scrollWidth>n.clientWidth){const l=b.offsetLeft-n.offsetLeft;if(l<n.scrollLeft||l+b.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollLeft=l-16}});
     document.querySelectorAll(`#${t} .subp`).forEach(p=>p.hidden=p.dataset.sub!==cur)});
 }
-function goSub(t,s){SUBS[t]=s;if(t==='recipes')setTimeout(()=>{try{s==='plan'?renderPlan2():s==='shop'?renderShop():0}catch(e){}},0);if(t==='today'){$('#heroArea').hidden=s!=='log';$('#dayNav').hidden=s==='review'}if(t==='today'&&s==='review')setTimeout(()=>{try{renderReview()}catch(e){}},0);try{localStorage.setItem('fuel.subs',JSON.stringify(SUBS))}catch(e){}showSubs();if(t==='weight')setTimeout(()=>{try{renderProgress()}catch(e){}},0)}
+function goSub(t,s){SUBS[t]=s;if(t==='recipes')setTimeout(()=>{try{s==='plan'?renderPlan2():s==='shop'?renderShop():0}catch(e){}},0);if(t==='today'){$('#heroArea').hidden=s!=='log';if(s==='day')setTimeout(()=>renderDay().catch(console.error),0);$('#dayNav').hidden=s==='review'}if(t==='today'&&s==='review')setTimeout(()=>{try{renderReview()}catch(e){}},0);try{localStorage.setItem('fuel.subs',JSON.stringify(SUBS))}catch(e){}showSubs();if(t==='weight')setTimeout(()=>{try{renderProgress()}catch(e){}},0)}
 document.addEventListener('click',e=>{const b=e.target.closest('.subnav button');if(!b)return;goSub(b.closest('.subnav').dataset.for,b.dataset.sub);if(SUBS.weight==='wt')draw();window.scrollTo({top:0})});
 
 /* ---------- shared: show a found label (from OCR or barcode) ---------- */
@@ -2948,15 +2953,16 @@ async function renderPlan2(){
   const st=S(),start=addDays(today(),plWeek*7),days=Array.from({length:7},(_,i)=>addDays(start,i));
   $('#plRange').textContent=`${parse(days[0]).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} – ${parse(days[6]).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`;
   $('#plPrev').disabled=plWeek<=-4;
-  el.innerHTML=days.map(d=>{const it=planOf(d),T=planTot(d),pk=Math.min(100,T.k/st.goal*100),pp=st.protein?Math.min(100,T.p/st.protein*100):0;
+  const top=`<div style="display:flex;gap:8px;margin-bottom:12px"><button type="button" class="primary" id="plAutoWeek2" style="flex:2">✨ Plan my week</button><button type="button" class="ghostbtn" id="plReplan2" style="flex:1">↻ Replan</button></div>`;
+  el.innerHTML=top+days.map(d=>{const it=planOf(d),T=planTot(d),pk=Math.min(100,T.k/st.goal*100),pp=st.protein?Math.min(100,T.p/st.protein*100):0;
     return`<div class="card pld"><div class="pltop"><b>${esc(d===addDays(today(),1)?'Tomorrow':dayName(d))}</b><span class="muted" style="font-size:13px">${(d===today()||d===addDays(today(),1))?parse(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):''}</span></div>
     ${it.length?`<div class="plbars"><div><span>${fmt(T.k)} / ${fmt(st.goal)} kcal</span><i><b style="width:${pk}%;background:${T.k>st.goal*1.05?'var(--tom)':'var(--sun)'}"></b></i></div>${st.protein?`<div><span>${Math.round(T.p)} / ${st.protein} g protein</span><i><b style="width:${pp}%"></b></i></div>`:''}</div>
     <ul class="list">${PMEAL.flatMap(([mk,mn])=>it.filter(x=>x.meal===mk).map(x=>{const r=recById(x.rid);if(!r)return'';const logged=x.logged;
       return`<li style="align-items:center"><span class="nm"><small class="muted" style="display:block;font-size:12px">${mn}${x.sv!==1?` · ${x.sv} servings`:''}</small><button type="button" class="fbtn" data-plr="${r.id}">${esc(r.n)}</button></span><span class="kc" style="font-size:14px">${fmt(r.per.kcal*x.sv)}</span>${d<=today()?`<button type="button" class="ghostbtn" data-pllog="${d}|${x.id}" ${logged?'disabled':''} style="min-width:58px">${logged?'Logged':'Log'}</button>`:''}<button class="del" data-pldel="${d}|${x.id}" aria-label="Remove">×</button></li>`}))
       .join('')}</ul>`:'<p class="muted" style="margin:6px 0;font-size:14px">Nothing planned.</p>'}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="ghostbtn" data-pladd="${d}">+ Add a recipe</button><button type="button" class="ghostbtn" data-plauto="${d}">${it.length?'✨ Fill the rest':'✨ Plan this day for me'}</button></div></div>`}).join('')+
-    `<button type="button" class="primary" id="plAutoWeek" style="width:100%;margin-top:4px">✨ Plan all empty days this week</button>
-     <p class="note">Auto-planning picks recipes from the Recipes tab to get close to your calorie target with as much protein as possible, and avoids repeating the same dish two days running.</p>`;
+    `<div style="display:flex;gap:8px;margin-top:4px"><button type="button" class="primary" id="plAutoWeek" style="flex:2">✨ Plan my week</button><button type="button" class="ghostbtn" id="plReplan" style="flex:1">↻ Replan</button></div>
+     <p class="note">Plan my week picks everyday recipes to get close to your calorie target with plenty of protein. It prefers your saved and highly rated recipes and what’s in your fridge, avoids repeats within the week, and uses leftovers from big batch dinners for the next day’s lunch.</p>`;
 }
 function autoPlan(d,keep){
   const st=S(),goal=st.goal,have=keep?planOf(d):[],used=new Set([...planOf(addDays(d,-1)),...planOf(addDays(d,1))].map(x=>x.rid));
@@ -2992,7 +2998,8 @@ document.addEventListener('click',e=>{
   if(t.closest('#plPrev')){plWeek--;renderPlan2();return}if(t.closest('#plNext')){plWeek++;renderPlan2();return}
   if(b=t.closest('[data-pladd]')){loadRecs().then(()=>openPlanPick(b.dataset.pladd));return}
   if(b=t.closest('[data-plauto]')){const d=b.dataset.plauto,old=planOf(d);planSave(d,autoPlan(d,true));renderPlan2();toast('Day planned',()=>{planSave(d,old);renderPlan2()});return}
-  if(t.closest('#plAutoWeek')){const start=addDays(today(),plWeek*7);let n=0;for(let i=0;i<7;i++){const d=addDays(start,i);if(!planOf(d).length&&d>=today()){planSave(d,autoPlan(d,false));n++}}renderPlan2();toast(n?`Planned ${n} day${n===1?'':'s'}`:'No empty days left this week');return}
+  if(t.closest('#plAutoWeek')||t.closest('#plAutoWeek2')){const start=addDays(today(),plWeek*7),n=planWeek(start,false);renderPlan2();toast(n?`Planned ${n} day${n===1?'':'s'}`:'Every day this week already has a plan. Tap Replan to redo the meals you haven’t logged.');return}
+  if(t.closest('#plReplan')||t.closest('#plReplan2')){const start=addDays(today(),plWeek*7),old=Array.from({length:7},(_,i)=>[addDays(start,i),planOf(addDays(start,i))]);const n=planWeek(start,true);renderPlan2();toast(`Replanned ${n} day${n===1?'':'s'} (logged meals kept)`,()=>{old.forEach(([d,it])=>planSave(d,it));renderPlan2()});return}
   if(b=t.closest('[data-pldel]')){const[d,id]=b.dataset.pldel.split('|');planSave(d,planOf(d).filter(x=>x.id!==id));renderPlan2();return}
   if(b=t.closest('[data-pllog]')){const[d,id]=b.dataset.pllog.split('|'),L=planOf(d),x=L.find(y=>y.id===id),r=x&&recById(x.rid);if(!r)return;const p=r.per,q=x.sv;
     logFood({date:d,meal:x.meal,name:`${r.n} (${q} serving${q===1?'':'s'})`,kcal:p.kcal*q,protein:p.p*q,carbs:p.c*q,fat:p.f*q,fibre:p.fi*q,lib:r.ing.filter(i=>i[1]&&i[2]).map(i=>[i[1],Math.round(i[2]*q/r.sv*10)/10])},`Logged ${r.n}`);
@@ -3379,6 +3386,98 @@ let ciOpen=false;
 document.addEventListener('click',e=>{if(e.target.closest('#ciStart')){ciOpen=true;renderCI()}});
 secInit();
 {const d=$('#rfDet');if(d){try{d.open=localStorage.getItem('fuel.rfdet')==='1'}catch(e){}d.addEventListener('toggle',()=>{try{localStorage.setItem('fuel.rfdet',d.open?'1':'0')}catch(e){}})}}
+
+/* ---------- v43: Plan my week (smarter) and My day ---------- */
+// How the last few days should shape today: a calorie target, and what to favour.
+function dayCtx(d){const st=S(),g=st.goal,y=addDays(d,-1),yk=kcalOn(y),last3=[1,2,3].map(i=>addDays(d,-i)),reasons=[];let adj=0,protW=1,fillW=1;
+  if(yk>g*1.1){adj=-Math.min(250,Math.max(50,Math.round((yk-g)/2/50)*50));reasons.push(['⚖️',`Yesterday was ${fmt(yk-g)} kcal over. Today aims ${-adj} kcal lower; there’s no need to make up all of it.`])}
+  else if(yk>0&&yk<g*.75)reasons.push(['🍽️',`Yesterday was well under target (${fmt(yk)} kcal). Eat your full target today: going very low often backfires.`]);
+  const pl=last3.map(protOn).filter(v=>v>0);
+  if(st.protein&&pl.length&&pl.reduce((a,b)=>a+b,0)/pl.length<st.protein*.85){protW=1.6;reasons.push(['🥩',`Protein averaged ${Math.round(pl.reduce((a,b)=>a+b,0)/pl.length)} g over the last few days (goal ${st.protein} g), so today’s picks favour high-protein meals.`])}
+  const ci=docs.get('ci_'+d)||docs.get('ci_'+y);
+  if(ci&&ci.hunger>=4){fillW=2;reasons.push(['🍲','You’ve been feeling hungry, so today favours the most filling meals.'])}
+  const target=g<1200?g:Math.max(g+adj,Math.round(g*.85),1200);
+  if(!reasons.length&&kcalOn(y)>0)reasons.push(['✅','Yesterday was on track. Today keeps your normal target.']);
+  return{target,reasons,protW,fillW,ci}}
+// Auto-planner: hits the calorie target with lots of protein, and prefers favourites, high ratings,
+// what's in the fridge, variety across the week, and leftovers from yesterday's batch-cooked dinner.
+function autoPlan2(d,o={}){
+  const st=S(),T=o.target||st.goal,protW=o.protW||1,fillW=o.fillW||1;
+  const have=o.rebuild?planOf(d).filter(x=>x.logged):o.keep?planOf(d):[];
+  const avoid=new Set([...(o.avoid||[]),...[-5,-4,-3,-2,-1,1,2].flatMap(i=>planOf(addDays(d,i)).map(x=>x.rid))]);(o.not||[]).forEach(x=>avoid.add(x));
+  const favs=new Set(rFavs()),fr=frHave();
+  const yd=planOf(addDays(d,-1)).find(x=>x.meal==='dinner'),yr=yd&&recById(yd.rid),left=yr&&yr.sv>=3&&!(o.not||[]).includes(yr.id)?yr:null;
+  const hasM=m=>have.some(x=>x.meal===m),base={k:0,p:0};for(const x of have){const r=recById(x.rid);if(r){base.k+=r.per.kcal*x.sv;base.p+=r.per.p*x.sv}}
+  const pick=m=>{const L=RECS.filter(r=>!isTreat(r)&&(m==='breakfast'?r.m==='breakfast':m==='snack'?r.m==='snack':r.m==='main')&&!avoid.has(r.id));if(m==='lunch'&&left&&!L.includes(left))L.push(left);return L};
+  const slots=(o.only?[o.only]:PMEAL.map(x=>x[0])).filter(m=>!hasM(m));if(!slots.length)return have;
+  const P=slots.map(pick),bonus=r=>(favs.has(r.id)?1.5:0)+(rNote(r.id).stars||0)*.4+(fr.size?recFr(r).filter(n=>fr.has(n)).length/Math.max(1,recFr(r).length)*2:0);
+  let best=null;
+  for(let n=0;n<900;n++){const ch=P.map(L=>L[Math.floor(Math.random()*L.length)]);if(ch.some(x=>!x))continue;if(new Set(ch.map(r=>r.id)).size<ch.length)continue;
+    const k=base.k+ch.reduce((s,r)=>s+r.per.kcal,0),p=base.p+ch.reduce((s,r)=>s+r.per.p,0);
+    const sc=-Math.abs(T*.95-k)/50+(st.protein?Math.min(p/st.protein,1.1)*8*protW:p/20)+ch.reduce((s,r)=>s+r.sat,0)*.05*fillW+ch.reduce((s,r)=>s+bonus(r),0)+(left&&ch[slots.indexOf('lunch')]===left?2:0)-(k>T*1.03?(k-T)/25:0);
+    if(!best||sc>best[0])best=[sc,ch]}
+  if(!best)return have;
+  return[...have,...best[1].map((r,i)=>({id:uid('p'),rid:r.id,meal:slots[i],sv:1,...(left&&r===left&&slots[i]==='lunch'?{left:1}:{})}))]}
+function planWeek(start,replace){let n=0;const used=[];
+  for(let i=0;i<7;i++){const d=addDays(start,i);if(d<today())continue;const cur=planOf(d);if(cur.length&&!replace){used.push(...cur.map(x=>x.rid));continue}
+    const o=d===today()?dayCtx(d):{};const items=autoPlan2(d,{...o,rebuild:replace,avoid:used});planSave(d,items);used.push(...items.map(x=>x.rid));n++}
+  return n}
+/* workout suggestion for a day */
+function workoutFor(d){const st=S(),done=actsOn(d),days7=new Set(all('act').filter(([,a])=>a.date>=addDays(d,-7)&&a.date<d).map(([,a])=>a.date)),n7=days7.size;
+  const y1=actsOn(addDays(d,-1)).length>0,y2=actsOn(addDays(d,-2)).length>0,ci=docs.get('ci_'+d);
+  const tired=ci&&((ci.energy&&ci.energy<=2)||(ci.sleep&&ci.sleep<6));
+  const low=(()=>{try{const T=focusTargets(),{c}=setsByGroup(7);return Object.entries(T).map(([g,t])=>({g,r:(c[g]||0)/t})).filter(x=>x.r<.75).sort((a,b)=>a.r-b.r).slice(0,3).map(x=>MG[x.g].n)}catch(e){return[]}})();
+  const goalRec=ROUTINES.find(r=>r.id!=='focus'&&r.goals.includes(curGoal())&&r.sex.includes(P().sex||'m'));
+  const week=`${n7} session${n7===1?'':'s'} in the last 7 days · aim for 3–4`;
+  if(done.length)return{icon:'✅',title:'Done today',text:done.map(([,a])=>(ACTS[a.kind]||{n:'Activity'}).n+(a.min?` · ${Math.round(a.min)} min`:'')).join(', ')+'. Nice work.',week};
+  if(n7>=5||(y1&&y2))return{icon:'🧘',title:'Rest or a light walk',text:'You’ve trained a lot recently. Muscles grow while you rest, so take it easy: a 20–30 minute walk or some gentle core work.',go:'core',goN:'Core & posture (15 min)',week};
+  if(tired)return{icon:'🌙',title:'Take it easy today',text:'You slept little or feel low on energy. A walk or the short core routine keeps the habit without wearing you out.',go:'core',goN:'Core & posture',week};
+  return{icon:'💪',title:low.length?'Focus workout':'Workout',text:low.length?`Works what you’ve done least this week: ${low.join(', ')}. About 30–40 minutes.`:`You’ve covered every muscle group this week. ${goalRec?goalRec.n+' keeps you progressing.':''}`,go:low.length?'focus':goalRec&&goalRec.id,goN:low.length?'Start focus workout':goalRec&&'Start '+goalRec.n.toLowerCase(),alt:low.length&&goalRec?goalRec:null,week}}
+/* prep tasks and shopping focus */
+const MEAT=/^(Chicken|Beef|Pork|Turkey|Salmon|Cod|Shrimp|Tuna|Squid|Bacon|Sausages)$/;
+function prepFor(d){const out=[],now=planOf(d).filter(x=>!x.logged),tom=planOf(addDays(d,1));
+  for(const x of now){const r=recById(x.rid);if(!r)continue;
+    if(x.meal==='dinner'&&r.t>=15){const[h,m]=[19,0],st=new Date(2000,0,1,h,m-r.t);out.push(['👩‍🍳',`Start <b>${esc(r.n)}</b> around ${pad(st.getHours())}:${pad(st.getMinutes())} to eat at 19:00 (${r.t} min).`])}
+    if(r.sv>=3&&!x.left)out.push(['📦',`<b>${esc(r.n)}</b> makes ${r.sv} servings: box up the rest for the next few days (keeps 3–4 days in the fridge).`])}
+  for(const x of tom){const r=recById(x.rid);if(!r||!r.gd||x.left)continue;
+    const long=r.gd.steps.find(s=>s[3]>=60||/overnight|soak|marinat/i.test(s[2]));if(long)out.push(['🌙',`Tonight: <b>${esc(long[1].toLowerCase())}</b> for tomorrow’s ${esc(r.n)}${long[3]?` (${fmtMin(long[3])})`:''}.`]);
+    const meat=recFr(r).filter(n=>MEAT.test(n));if(meat.length)out.push(['🧊',`If your ${esc(meat.join(' and ').toLowerCase())} is frozen, move it to the fridge tonight for tomorrow’s ${esc(r.n)}.`])}
+  return out}
+function shopFor(d){const fr=frHave(),sh=docs.get('shop')||{},extra=new Set((sh.extra||[]).map(x=>x.n.toLowerCase())),need=new Map();
+  for(const dd of[d,addDays(d,1)])for(const x of planOf(dd)){if(x.logged)continue;const r=recById(x.rid);if(!r)continue;for(const n of recFr(r))if(!fr.has(n)){if(!need.has(n))need.set(n,[]);need.get(n).push(r.n)}}
+  return[...need.entries()].map(([n,rs])=>({n,rs:[...new Set(rs)],listed:extra.has(n.toLowerCase())}))}
+/* My day */
+async function renderDay(){const el=$('#dayBody');const mini=$('#dyMini');
+  if(!RECS){await loadRecs()}const d=view.date,st=S(),C=dayCtx(d),it=planOf(d),W=workoutFor(d),isToday=d===today(),isPast=d<today();
+  let k=0,p=0,lk=0;for(const x of it){const r=recById(x.rid);if(r){k+=r.per.kcal*x.sv;p+=r.per.p*x.sv;if(x.logged)lk++}}
+  if(mini){mini.hidden=!(isToday||it.length);mini.innerHTML=`<button type="button" class="dymini" data-gosub="day"><span>📋</span><span><b>My day</b><small>${it.length?`${lk} of ${it.length} planned meals logged`:'No meals planned yet. Tap to build your day.'} · ${esc(W.title)}</small></span><span aria-hidden="true">›</span></button>`}
+  if(!el||$('[data-sub=day].subp')?.hidden)return;
+  const pk=Math.min(100,k/C.target*100),pp=st.protein?Math.min(100,p/st.protein*100):0;
+  const meals=PMEAL.map(([mk,mn])=>{const xs=it.filter(x=>x.meal===mk);return xs.map(x=>{const r=recById(x.rid);if(!r)return'';return`<li class="dyml"><div class="nm"><small>${mn}${x.left?' · leftovers':''}${x.sv!==1?` · ${x.sv} servings`:''}</small><button type="button" class="fbtn" data-plr="${r.id}"><b>${esc(r.n)}</b></button><small>${fmt(r.per.kcal*x.sv)} kcal · ${Math.round(r.per.p*x.sv)} g protein · ${r.t} min</small></div>
+      <div class="dyact">${x.logged?'<span class="dyok">✓ Logged</span>':`${isPast?'':`<button type="button" class="ghostbtn" data-dycook="${r.id}" aria-label="Cook ${esc(r.n)}">👩‍🍳</button><button type="button" class="ghostbtn" data-dyswap="${d}|${x.id}" aria-label="Swap for another recipe">↻</button>`}<button type="button" class="primary" data-pllog="${d}|${x.id}">Log it</button>`}</div></li>`}).join('')||`<li class="dyml dyempty"><div class="nm"><small>${mn}</small><span class="muted">Nothing planned</span></div>${isPast?'':`<div class="dyact"><button type="button" class="ghostbtn" data-dyfill="${d}|${mk}">+ Suggest</button></div>`}</li>`}).join('');
+  const pr=prepFor(d),sh=shopFor(d);
+  el.innerHTML=`<div class="card"><h3 class="ct">${isToday?'Today':esc(dayName(d))} <small>target ${fmt(C.target)} kcal${C.target!==st.goal?` (usually ${fmt(st.goal)})`:''}</small></h3>
+      ${C.reasons.map(([i,t])=>`<p class="rvp"><span>${i}</span><span>${t}</span></p>`).join('')}
+      ${it.length?`<div class="plbars" style="margin-top:8px"><div><span>Planned ${fmt(k)} / ${fmt(C.target)} kcal</span><i><b style="width:${pk}%;background:${k>C.target*1.05?'var(--tom)':'var(--sun)'}"></b></i></div>${st.protein?`<div><span>${Math.round(p)} / ${st.protein} g protein</span><i><b style="width:${pp}%"></b></i></div>`:''}</div>`:''}
+      ${isPast?'':`<div style="display:flex;gap:8px;margin-top:10px">${it.length?`<button type="button" class="ghostbtn" id="dyRebuild" style="flex:1">↻ Rebuild meals not logged yet</button>`:`<button type="button" class="primary" id="dyBuild" style="flex:1">✨ Build my day</button>`}</div>`}</div>
+    <div class="card"><h3 class="ct">Meals</h3><ul class="list dymeals">${meals}</ul></div>
+    <div class="card"><h3 class="ct">Workout <small>${esc(W.week)}</small></h3><p class="rvp"><span>${W.icon}</span><span><b>${esc(W.title)}</b><br>${esc(W.text)}</span></p>
+      ${W.go&&isToday?`<button type="button" class="primary" data-homego="${W.go}" style="width:100%;margin-top:6px">${esc(W.goN)}</button>`:''}${W.alt&&isToday?`<button type="button" class="ghostbtn" data-homego="${W.alt.id}" style="width:100%;margin-top:8px">Or: ${esc(W.alt.n)}</button>`:''}</div>
+    <div class="card"><h3 class="ct">Prep</h3>${pr.length?pr.map(([i,t])=>`<p class="rvp"><span>${i}</span><span>${t}</span></p>`).join(''):'<p class="muted" style="margin:0;font-size:14px">Nothing to prepare ahead. Plan tomorrow’s meals to see what to start the night before.</p>'}</div>
+    <div class="card"><h3 class="ct">Shopping <small>for today &amp; tomorrow</small></h3>${sh.length?`<p class="muted" style="margin:0 0 8px;font-size:13px">Not in your fridge list. Tap anything you already have.</p><div class="rfil" style="flex-wrap:wrap">${sh.map(x=>`<button type="button" class="chip" data-dyhave="${esc(x.n)}" title="For ${esc(x.rs.join(', '))}">${x.listed?'🛒 ':''}${esc(x.n)}</button>`).join('')}</div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="primary" id="dyShop" style="flex:1">Add to shopping list</button><button type="button" class="ghostbtn" data-gosubx="recipes|shop" style="flex:1">Open list</button></div>`:`<p class="muted" style="margin:0;font-size:14px">${it.length||planOf(addDays(d,1)).length?'You have everything for today and tomorrow. 🎉':'Plan your meals to see what to buy.'}</p>`}</div>`;
+}
+document.addEventListener('click',e=>{const t=e.target;let b;
+  if(b=t.closest('[data-gosub]')){goSub('today',b.dataset.gosub);location.hash='#today/'+b.dataset.gosub;return}
+  if(b=t.closest('[data-gosubx]')){const[tb,s]=b.dataset.gosubx.split('|');location.hash='#'+tb+'/'+s;return}
+  if(t.closest('#dyBuild')||t.closest('#dyRebuild')){loadRecs().then(()=>{const d=view.date,old=planOf(d);planSave(d,autoPlan2(d,{...dayCtx(d),rebuild:!!t.closest('#dyRebuild')}));toast('Day planned',()=>planSave(d,old))});return}
+  if(b=t.closest('[data-dyswap]')){const[d,id]=b.dataset.dyswap.split('|'),old=planOf(d),x=old.find(y=>y.id===id);if(!x)return;
+    const rest=old.filter(y=>y.id!==id);planSave(d,rest);const nx=autoPlan2(d,{...dayCtx(d),keep:true,only:x.meal,not:[x.rid]});planSave(d,nx);const nr=recById((nx.find(y=>!rest.includes(y))||{}).rid);toast(nr?`Swapped for ${nr.n}`:'No other recipe fits',()=>planSave(d,old));return}
+  if(b=t.closest('[data-dyfill]')){const[d,m]=b.dataset.dyfill.split('|'),old=planOf(d);planSave(d,autoPlan2(d,{...dayCtx(d),keep:true,only:m}));toast('Added a suggestion',()=>planSave(d,old));return}
+  if(b=t.closest('[data-dycook]')){openRecipe(b.dataset.dycook);if(rOpen)ckOpen(rOpen);return}
+  if(b=t.closest('[data-dyhave]')){const h=frHave();h.add(b.dataset.dyhave);frSave(h);toast(`${b.dataset.dyhave} added to your fridge list`,()=>{const h2=frHave();h2.delete(b.dataset.dyhave);frSave(h2)});return}
+  if(t.closest('#dyShop')){const sh=shopFor(view.date),dd=shDoc();dd.extra=dd.extra||[];const ex=new Set(dd.extra.map(x=>x.n.toLowerCase()));let k=0;for(const x of sh)if(!ex.has(x.n.toLowerCase())){dd.extra.push({n:x.n,done:false});k++}store.set('shop',dd);toast(k?`Added ${k} item${k===1?'':'s'} to your shopping list`:'Already on your list');return}
+});
 
 /* ---------- anatomical body figures (lib/body.json) ---------- */
 let BODY=null,bodyLoading=null;

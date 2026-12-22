@@ -185,6 +185,12 @@ TIPS
 - Tidier screens: less-used cards fold into sections with a one-line summary;
   tap to open. Fuel remembers which ones you keep open. Graphs show calories,
   protein and weight trends.
+- My day (Today › My day): today's meals with one-tap Log it, Swap and Cook,
+  a calorie target adjusted from the last few days, the workout to do, what to
+  prepare (including the night before) and what to buy for today and tomorrow.
+- Plan my week (Recipes › Plan): fills the week using your goal, saved and
+  highly rated recipes, your fridge, variety and leftovers. Replan redoes any
+  meals you haven't logged.
 - Reminders: Plan > Meds > Water & medication reminders. Tap "Allow
   notifications" once. Water reminders run every 1-3 hours between the times
   you pick and stop when you reach your goal. Medication reminders come at the
