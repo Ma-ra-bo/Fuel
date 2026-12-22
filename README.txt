@@ -168,6 +168,10 @@ TIPS
   soffritto, julienne, deseeding a pepper and more) show an animation of the
   technique, step by step. Browse them all with the Knife skills button on
   the Recipes tab.
+- Cheat day recipes: on the Recipes tab, switch from Everyday to Cheat day for
+  200 easy, tasty treats (burgers, pizza, pasta, Asian and Mexican favourites,
+  Lithuanian classics, snacks and desserts), each with a full cooking-mode
+  guide. They never appear in your everyday suggestions or auto meal plans.
 - Reminders: Plan > Meds > Water & medication reminders. Tap "Allow
   notifications" once. Water reminders run every 1-3 hours between the times
   you pick and stop when you reach your goal. Medication reminders come at the

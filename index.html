@@ -47,6 +47,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.k-dough{transform-origin:50% 100%;animation:kDough 1.2s ease-in-out infinite}@keyframes kDough{0%,100%{transform:scale(1,1)}50%{transform:scale(1.18,.78)}}
+.k-palm{animation:kPalm 1.2s ease-in-out infinite}@keyframes kPalm{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,12px)}}
+.k-basket{animation:kBasket 2.4s ease-in-out infinite}@keyframes kBasket{0%,15%{transform:translateY(-22px)}35%,80%{transform:translateY(0)}100%{transform:translateY(-22px)}}
 .tqbox{background:#f3e7d6;border-radius:18px;padding:6px;margin-bottom:8px}.tqsvg{width:100%;height:auto;display:block;max-height:34vh}
 .tqcap{font-size:14px;font-weight:700;text-align:center;padding:6px 6px 4px;color:#5a3b22;min-height:2.6em}
 .tq-cut{stroke:#5a3b22;stroke-width:1.3;opacity:.8}.tq-flat{stroke-dasharray:5 3}
@@ -629,6 +632,7 @@ details.card[open]>summary{margin-bottom:12px}
   <div class="subp" data-sub="browse">
   <div class="card">
     <h3 class="ct">Recipes <small id="rCount"></small></h3>
+    <div class="rfil" id="rfMode" style="margin-bottom:8px"></div>
     <div style="display:flex;gap:8px"><input id="rQ" type="search" placeholder="Search recipes or ingredients" autocomplete="off" aria-label="Search recipes" style="flex:1;min-width:0"><button type="button" class="ghostbtn" id="rKnife" style="flex:none;white-space:nowrap">🔪 Knife skills</button></div>
     <div class="rfil" id="rfMeal" style="margin-top:10px"></div>
     <div class="rfil" id="rfDiet"></div>
@@ -2868,7 +2872,7 @@ async function openEatNow(){
   const budget=st.goal+(st.eatBack?burnOn(t):0),left=Math.round(budget-eaten),pLeft=Math.max(0,Math.round((st.protein||0)-prot)),slot=mealNow();
   const byName=new Map(FOODS.map(f=>[f.n,f]));
   const cands=[];
-  for(const r of RECS)cands.push({kind:'r',id:r.id,n:r.n,k:r.per.kcal,p:r.per.p,fi:r.per.fi,m:r.m,t:r.t,sat:r.sat});
+  for(const r of RECS)if(!isTreat(r))cands.push({kind:'r',id:r.id,n:r.n,k:r.per.kcal,p:r.per.p,fi:r.per.fi,m:r.m,t:r.t,sat:r.sat});
   for(const q of QUICK){let k=0,p=0,fi=0,ok=true,lib=[];for(let i=1;i<q.length;i+=2){const f=byName.get(q[i]);if(!f){ok=false;break}k+=f.k*q[i+1]/100;p+=f.p*q[i+1]/100;fi+=(f.fi||0)*q[i+1]/100;lib.push([f.n,q[i+1],f.k])}if(ok)cands.push({kind:'q',n:q[0],k:Math.round(k),p,fi,m:'snack',lib})}
   const score=c=>{if(c.k>left+60)return-1;let s=0;const use=c.k/Math.max(left,1);
     s+=pLeft>0?Math.min(c.p/pLeft,1)*3:0; s+=(c.p*4+c.fi*8)/Math.max(c.k,1)*2;
@@ -2919,7 +2923,7 @@ async function renderPlan2(){
 function autoPlan(d,keep){
   const st=S(),goal=st.goal,have=keep?planOf(d):[],used=new Set([...planOf(addDays(d,-1)),...planOf(addDays(d,1))].map(x=>x.rid));
   const hasM=m=>have.some(x=>x.meal===m),base=planTot(d);
-  const pick=m=>RECS.filter(r=>(m==='breakfast'?r.m==='breakfast':m==='snack'?r.m==='snack':r.m==='main')&&!used.has(r.id));
+  const pick=m=>RECS.filter(r=>!isTreat(r)&&(m==='breakfast'?r.m==='breakfast':m==='snack'?r.m==='snack':r.m==='main')&&!used.has(r.id));
   const slots=PMEAL.map(x=>x[0]).filter(m=>!hasM(m));if(!slots.length)return have;
   let best=null;
   for(let n=0;n<600;n++){const ch=slots.map(m=>{const L=pick(m);return L[Math.floor(Math.random()*L.length)]}).filter(Boolean);
@@ -2939,7 +2943,7 @@ function drawPlanPick(){const P0=plPick,st=S();
   h+=`<div class="cirow"><span>Meal</span>${PMEAL.map(([k,n])=>`<button type="button" class="chip" data-ppm="${k}" aria-pressed="${k===P0.meal}">${n}</button>`).join('')}</div>`;
   if(P0.rid)h+=`<button type="button" class="primary" data-ppadd="${P0.rid}" style="width:100%;margin-top:8px">Add to ${esc(dayName(P0.d).toLowerCase())}</button>`;
   else{const left=st.goal-planTot(P0.d).k,q=P0.q.toLowerCase();
-    const L=RECS.filter(r=>(P0.meal==='breakfast'?r.m==='breakfast':P0.meal==='snack'?r.m==='snack':r.m==='main')&&(!q||r.n.toLowerCase().includes(q))).sort((a,b)=>(a.per.kcal>left?1:0)-(b.per.kcal>left?1:0)||b.sat-a.sat);
+    const L=RECS.filter(r=>(P0.meal==='breakfast'?r.m==='breakfast':P0.meal==='snack'?(r.m==='snack'||r.m==='dessert'):r.m==='main')&&(!q||r.n.toLowerCase().includes(q))).sort((a,b)=>(a.per.kcal>left?1:0)-(b.per.kcal>left?1:0)||b.sat-a.sat);
     h+=`<input id="ppQ" type="search" placeholder="Search recipes" value="${esc(P0.q)}" style="margin:6px 0 8px"><p class="muted" style="font-size:13px;margin:0 0 6px">${fmt(Math.max(0,left))} kcal left in this day’s plan</p>
       <ul class="list">${L.map(r=>`<li style="align-items:center"><span class="nm">${esc(r.n)}<small class="muted" style="display:block;font-size:12px">${fmt(r.per.kcal)} kcal · ${Math.round(r.per.p)} g protein · ${r.t} min${r.per.kcal>left?' · over what’s left':''}</small></span><button type="button" class="primary" data-ppadd="${r.id}" style="min-width:60px">Add</button></li>`).join('')}</ul>`}
   $('#ppBody').innerHTML=h;
@@ -3361,22 +3365,24 @@ $('#ngCalW').addEventListener('click',()=>{const n=NG();if(n.weigh<0){toast('Pic
 
 /* ---------- food rating (Nutri-Score 2023, general foods) ---------- */
 /* ---------- Recipes tab ---------- */
-var RECS=null;const rf={q:'',meal:'all',diet:'any',time:0,diff:'any',filling:false,saved:false,tag:'',sort:'rec'};
+var RECS=null;const rf={q:'',meal:'all',diet:'any',time:0,diff:'any',filling:false,saved:false,tag:'',sort:'rec',mode:'day'};
 const DIETS=[['any','Any diet'],['hp','High-protein'],['veg','Vegetarian'],['vegan','Vegan'],['lc','Low-carb'],['gf','Gluten-free'],['df','Dairy-free'],['med','Mediterranean']];
 const DIETN=Object.fromEntries(DIETS);
-const RMEALS=[['all','All'],['breakfast','Breakfast'],['main','Lunch & dinner'],['snack','Snacks & sweets']];
+const RMEALS=[['all','All'],['breakfast','Breakfast'],['main','Lunch & dinner'],['snack','Snacks'],['dessert','Desserts']];
 const TAGN={'make-ahead':'Meal prep','freezer':'Freezer-friendly','no-cook':'No cooking','on-the-go':'On the go'};
 const fillLbl=s=>s>=12?['Very filling','vf']:s>=9?['Filling','fi']:['Satisfying','sa'];
 const rFavs=()=>((docs.get('rfavs')||{}).ids)||[];
 async function loadRecs(){if(RECS)return RECS;const r=await fetch('lib/recipes.json');RECS=await r.json();return RECS}
-function recScore(r){const g=(S().bodyGoal||'cut'),p=r.per;if(g==='build'||g==='recomp')return p.p/Math.max(p.kcal,1)*100*1.4+r.sat*.4;if(g==='cut'||g==='reduce')return r.sat+(p.kcal<450?1:0);return r.sat*.6+p.p/Math.max(p.kcal,1)*40}
-function recMatch(r,f){const q=f.q.toLowerCase().trim(),fav=new Set(rFavs());return(f.meal==='all'||r.m===f.meal)&&(f.diet==='any'||r.diet.includes(f.diet))&&(!f.time||r.t<=f.time)&&(f.diff==='any'||r.d===f.diff)&&(!f.filling||r.sat>=12)&&(!f.saved||fav.has(r.id))&&(!f.tag||r.tags.includes(f.tag))&&(!q||(r.n+' '+r.desc+' '+r.ing.map(i=>i[0]).join(' ')).toLowerCase().includes(q))}
+function recScore(r){if(isTreat(r))return(r.d==='Easy'?100:0)-r.t/10;const g=(S().bodyGoal||'cut'),p=r.per;if(g==='build'||g==='recomp')return p.p/Math.max(p.kcal,1)*100*1.4+r.sat*.4;if(g==='cut'||g==='reduce')return r.sat+(p.kcal<450?1:0);return r.sat*.6+p.p/Math.max(p.kcal,1)*40}
+const isTreat=r=>r.tags.includes('treat');
+function recMatch(r,f){const q=f.q.toLowerCase().trim(),fav=new Set(rFavs());return((f.mode==='treat')===isTreat(r))&&(f.meal==='all'||r.m===f.meal)&&(f.diet==='any'||r.diet.includes(f.diet))&&(!f.time||r.t<=f.time)&&(f.diff==='any'||r.d===f.diff)&&(!f.filling||r.sat>=12)&&(!f.saved||fav.has(r.id))&&(!f.tag||r.tags.includes(f.tag))&&(!q||(r.n+' '+r.desc+' '+r.ing.map(i=>i[0]).join(' ')).toLowerCase().includes(q))}
 const recCount=(key,v)=>RECS.filter(r=>recMatch(r,{...rf,[key]:v})).length;
 function chipRow(id,opts,cur,key){$(id).innerHTML=opts.map(([v,l])=>{const on=String(cur)===String(v),n=recCount(key,key==='time'?+v:v),all=v==='all'||v==='any'||v===0||v==='0';return`<button type="button" class="chip" data-rf="${key}" data-v="${v}" aria-pressed="${on}" ${!n&&!on?'disabled':''}>${l}${all?'':` <small style="opacity:.7">${n}</small>`}</button>`}).join('')}
 const RAUTO={time:'time',filling:'fill',hp:'prot',lc:'kcal'};
 function renderRecipes2(){
   if($('#recipes').hidden)return;
   if(!RECS){$('#rList').innerHTML='<p class="empty">Loading recipes…</p>';loadRecs().then(renderRecipes2).catch(()=>{$('#rList').innerHTML='<p class="empty">Couldn’t load the recipes.</p>'});return}
+  $('#rfMode').innerHTML=[['day','🥗 Everyday'],['treat','🍕 Cheat day']].map(([v,l])=>`<button type="button" class="chip" data-rmode="${v}" aria-pressed="${rf.mode===v}">${l} <small style="opacity:.7">${RECS.filter(r=>(v==='treat')===isTreat(r)).length}</small></button>`).join('');
   chipRow('#rfMeal',RMEALS,rf.meal,'meal');chipRow('#rfDiet',DIETS,rf.diet,'diet');
   chipRow('#rfTime',[[0,'Any time'],[10,'≤ 10 min'],[20,'≤ 20 min'],[40,'≤ 40 min']],rf.time,'time');
   chipRow('#rfDiff',[['any','Any level'],['Easy','Easy'],['Medium','Medium']],rf.diff,'diff');
@@ -3385,7 +3391,7 @@ function renderRecipes2(){
   let L=RECS.filter(r=>recMatch(r,rf));
   const S2={rec:(a,b)=>recScore(b)-recScore(a),fill:(a,b)=>b.sat-a.sat,prot:(a,b)=>b.per.p-a.per.p,kcal:(a,b)=>a.per.kcal-b.per.kcal,time:(a,b)=>a.t-b.t}[rf.sort];
   L.sort(S2);
-  const SN={rec:'best for your goal',fill:'most filling first',prot:'most protein first',kcal:'fewest calories first',time:'quickest first'};
+  const SN={rec:rf.mode==='treat'?'easiest & quickest first':'best for your goal',fill:'most filling first',prot:'most protein first',kcal:'fewest calories first',time:'quickest first'};
   $('#rCount').textContent=`${L.length} recipe${L.length===1?'':'s'} · ${SN[rf.sort]}`;
   $('#rList').innerHTML=L.length?L.map(r=>{const[fl,fc]=fillLbl(r.sat);return`<button type="button" class="rcard" data-rid="${r.id}">
     <span class="rt"><b>${esc(r.n)}</b>${fav.has(r.id)?'<span class="rstar">★</span>':''}</span>
@@ -3394,6 +3400,7 @@ function renderRecipes2(){
     <span class="rdiet">${r.diet.filter(d=>DIETN[d]).map(d=>DIETN[d]).join(' · ')}</span></button>`}).join(''):'<p class="empty">No recipes match. Try removing a filter.</p>';
 }
 document.addEventListener('click',e=>{
+  const md=e.target.closest('[data-rmode]');if(md){rf.mode=md.dataset.rmode;rf.meal='all';rf.diet='any';rf.tag='';rf.filling=false;renderRecipes2();return}
   const b=e.target.closest('[data-rf]');if(b){const k=b.dataset.rf;rf[k]=k==='time'?+b.dataset.v:b.dataset.v;
     if(k==='time')rf.sort=rf.time?'time':'rec';if(k==='diet')rf.sort=RAUTO[rf.diet]||'rec';$('#rSort').value=rf.sort;renderRecipes2();recScrollList();return}
   const t=e.target.closest('[data-rft]');if(t){rf[t.dataset.rft]=!rf[t.dataset.rft];if(t.dataset.rft==='filling'){rf.sort=rf.filling?'fill':'rec';$('#rSort').value=rf.sort}renderRecipes2();recScrollList();return}
@@ -3403,7 +3410,7 @@ document.addEventListener('click',e=>{
 let rfT=0;$('#rQ').addEventListener('input',()=>{clearTimeout(rfT);rfT=setTimeout(()=>{rf.q=$('#rQ').value;renderRecipes2()},150)});
 $('#rSort').addEventListener('change',()=>{rf.sort=$('#rSort').value;renderRecipes2()});
 function recScrollList(){const l=$('#rList'),r=l.getBoundingClientRect();if(r.top>innerHeight*.75)l.scrollIntoView({behavior:'smooth',block:'start'});l.animate&&l.animate([{opacity:.35},{opacity:1}],{duration:280})}
-$('#rReset').addEventListener('click',()=>{Object.assign(rf,{q:'',meal:'all',diet:'any',time:0,diff:'any',filling:false,saved:false,tag:'',sort:'rec'});$('#rQ').value='';$('#rSort').value='rec';renderRecipes2()});
+$('#rReset').addEventListener('click',()=>{Object.assign(rf,{q:'',meal:'all',diet:'any',time:0,diff:'any',filling:false,saved:false,tag:'',sort:'rec',mode:rf.mode});$('#rQ').value='';$('#rSort').value='rec';renderRecipes2()});
 let rOpen=null;
 function openRecipe(id){
   const r=RECS&&RECS.find(x=>x.id===id);if(!r)return;rOpen=r;

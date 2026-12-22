@@ -124,6 +124,20 @@ const porkClean=`${p('M24 80 C24 62 60 56 120 56 C180 56 216 64 218 78 C220 92 1
 const medallions=pile(9,120,78,44,24,(x,y)=>c(x,y,13,'#e58f8a','#b9605a',1.4)+c(x-3,y-2,4,'#f0aca6'));
 const shrimp=`${p('M60 100 C40 80 50 44 90 36 C130 28 170 44 176 76 C180 96 168 112 150 112 C154 96 148 70 120 64 C96 60 80 76 84 96 Z','#f3c7bd','#c98d80',1.4)}${[0,1,2,3,4].map(i=>p(`M${82+i*18} ${42+(i>2?i*4:0)} C${78+i*18} ${56} ${84+i*16} ${66} ${92+i*14} ${70}`,'','#e3a99c',1)).join('')}${p('M64 104 L48 118 L70 116Z','#e88f7c','#c96a58',1)}${p('M88 46 C120 38 160 50 166 80','','#6b5a4a',2)}`;
 const shrimpClean=shrimp.replace('#6b5a4a','#f6d9d1');
+
+const potLong=`${e(120,76,70,30,'#d9b072','#a37c3e',0,1.5)}${c(90,70,1.5,'#a37c3e')}${c(150,84,1.5,'#a37c3e')}`;
+const potPlanks=`${r(52,50,136,52,'#f4e3b0','#a37c3e',8)}`;
+const fries=pile(22,120,78,44,26,(x,y,a)=>r(x-22,y-3.5,44,7,'#f4e3b0','#c9a25e',2,a*.2-18));
+const potGrated=pile(70,120,80,40,22,(x,y,a)=>r(x-6,y-1,12,2,'#f4e3b0','#c9a25e',1,a));
+const steakS=`${p('M40 76 C40 54 80 44 130 46 C180 48 204 62 202 80 C200 98 168 108 120 106 C76 104 40 96 40 76Z','#b8433a','#7e2a22',1.5)}${p('M70 60 C110 72 150 78 186 92','','#e8b0a6',3)}${[0,1,2,3,4,5].map(i=>p(`M${60+i*24} ${54} L${86+i*22} ${100}`,'','#9a352d',1)).join('')}${lab(120,126,'grain runs this way ↘')}`;
+const steakSlices=pile(10,120,78,44,24,(x,y,a)=>`<g transform="rotate(${a*.2-18} ${x} ${y})">${r(x-5,y-16,10,32,'#b8433a','#7e2a22',3)}${r(x-2,y-14,4,28,'#e07a6a','',2)}</g>`);
+const baconStrips=`${[0,1,2,3].map(i=>`${r(40,50+i*14,160,11,'#e9a19a','#b9605a',3)}${p(`M44 ${55+i*14} C80 ${52+i*14} 120 ${58+i*14} 196 ${54+i*14}`,'','#f7ded6',3)}`).join('')}`;
+const lardons=pile(36,120,78,42,24,(x,y,a)=>r(x-5,y-2.5,10,5,'#e9a19a','#b9605a',1.5,a)+r(x-4,y-1,8,1.6,'#f7ded6','',.8,a));
+const doughBall=`${e(120,80,46,30,'#f3dfb8','#d6bd8a',0,1.6)}${p('M90 74 q30 -12 60 0','','#e5cd9c',2)}`;
+const doughFlat=`${e(130,82,66,22,'#f3dfb8','#d6bd8a',0,1.6)}`;
+const doughSmooth=`${e(120,80,44,30,'#f6e6c4','#d6bd8a',0,1.6)}${e(108,70,14,6,'#fff8e8','',0)}`;
+const station=`${[[50,'#f4efe0','flour'],[120,'#f6d77a','egg'],[190,'#d9a35b','crumbs']].map(([x,f,l])=>`${c(x,72,30,'#eef1f4','#b9c2cc',2)}${c(x,72,22,f,'',0)}${lab(x,118,l)}`).join('')}`;
+const breaded=pile(6,120,78,40,22,(x,y,a)=>e(x,y,18,10,'#d9a35b','#a8742f',a)+pile(8,x,y,12,6,(u,v)=>c(u,v,1.2,'#b9864a'),(x|0)));
 /* ---- techniques ---- */
 const CLAW='Claw grip: curl your fingertips under and let your knuckles guide the side of the blade.';
 const T={
@@ -219,6 +233,18 @@ pork_trim:{n:'Trim and slice pork tenderloin',size:'2 cm medallions',how:['Find 
  st:[{c:'Slide the knife under the silver skin',d:pork,cut:[[60,66,190,68]],m:'flat',r:porkClean},{c:'Rest, then slice into medallions',d:porkClean,cut:vcuts(32,212,9,52,104),r:medallions}]},
 shrimp_devein:{n:'Peel and devein shrimp',size:'whole',how:['Pull off the legs, then peel the shell away. Leave the tail on if you like.','Run a small knife shallowly along the back.','Lift out the dark vein with the knife tip and rinse.'],
  st:[{c:'Cut shallowly along the back',d:shrimp,cut:[[88,46,164,70]],m:'scrape'},{c:'Lift out the dark vein',d:shrimp,hold:300,r:shrimpClean}]},
+potato_fries:{n:'Cut potato fries',size:'1 cm sticks',how:['Square off the sides so the potato sits flat.','Slice into 1 cm planks.','Stack a few planks and cut into 1 cm sticks.','Soak 15 minutes in cold water and dry very well for crispier fries.'],
+ st:[{c:'Trim the sides flat',d:potLong,cut:[[50,50,190,50],[50,102,190,102]]},{c:'Slice into 1 cm planks',d:potPlanks,cut:hcuts(50,102,5,48,192)},{c:'Stack and cut into sticks',d:potPlanks,keep:1,cut:vcuts(56,184,12,46,106),r:fries}]},
+potato_grate:{n:'Grate and squeeze potatoes',size:'fine or coarse',how:['Peel and grate the potatoes (fine for cepelinai and kugelis, coarse for hash browns).','Work fast or add a little lemon or hot milk – grated potato goes grey quickly.','Squeeze out the liquid in a cloth. For cepelinai, let the liquid settle and keep the white starch at the bottom.'],
+ st:[{c:'Grate the potatoes',d:grater,m:'grate',food:'#f4e3b0',r:potGrated},{c:'Squeeze out the liquid in a cloth',d:towel.replace('twist and squeeze hard','keep the starch that settles'),hold:1800}]},
+steak_slice:{n:'Slice meat across the grain',size:'thin slices',how:['Find the grain: the lines of muscle fibre running through the meat.','Cut across those lines, not along them – this makes every bite tender.','For stir-fries, freeze the meat 30 minutes first so it slices thinly.','Rest cooked steak 5 minutes before slicing so the juices stay in.'],
+ st:[{c:'Slice across the grain',d:steakS,cut:Array.from({length:9},(_,i)=>[70+i*15,42,56+i*15,108]),r:steakSlices}]},
+bacon_dice:{n:'Cut bacon into lardons',size:'1 cm strips',how:['Stack the rashers.','Cut across into 1 cm strips.','Start them in a cold pan so the fat melts slowly and they crisp evenly.'],
+ st:[{c:'Stack the rashers, cut across',d:baconStrips,cut:vcuts(44,196,12,46,106),r:lardons}]},
+knead_dough:{n:'Knead dough',size:'smooth and stretchy',how:['Push the dough away with the heel of your hand.','Fold it back over itself.','Turn it a quarter turn and repeat.','After 5–10 minutes it turns smooth and springs back when poked.','Sticky dough? Oil your hands instead of adding lots of flour.'],
+ st:[{c:'Push away with the heel of your hand',d:doughBall,hold:500,r:doughFlat},{c:'Fold back and give it a quarter turn',d:doughFlat,hold:400,r:doughBall},{c:'Repeat until smooth and springy',d:doughBall,hold:500,r:doughSmooth}]},
+breading:{n:'Bread and coat (flour, egg, crumbs)',size:'even coating',how:['Set up three plates: seasoned flour, beaten egg, breadcrumbs.','Use one hand for dry and the other for wet, so your fingers don’t get clumpy.','Flour, shake off, egg, let drip, then press into the crumbs on both sides.','Rest 10 minutes before frying so the coating sticks.'],
+ st:[{c:'Flour → egg → crumbs',d:station,hold:2200},{c:'Press the crumbs on firmly',d:station,hold:300,r:breaded}]},
 };
 const BOARD=`<rect x="4" y="4" width="232" height="142" rx="12" fill="#d9a86c"/><rect x="4" y="4" width="232" height="142" rx="12" fill="url(#tqWood)"/>`;
 const KNIFE=`<g class="tq-k"><path d="M-60 0 L48 0 L48 -15 L-44 -15 C-54 -15 -60 -8 -60 0Z" fill="#e7ebef" stroke="#8a94a1" stroke-width="1.1"/><path d="M-58 -1 L48 -1" stroke="#fff" stroke-width="1.4"/><rect x="48" y="-17" width="40" height="15" rx="5" fill="#2f3337"/><circle cx="60" cy="-9.5" r="1.6" fill="#b9c0c7"/><circle cx="76" cy="-9.5" r="1.6" fill="#b9c0c7"/></g>`;
