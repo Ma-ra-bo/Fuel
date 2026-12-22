@@ -55,7 +55,11 @@
       if(s!=null&&!fired[k]&&!(w.stop&&n>=goal)&&!recent){fired[k]=now;
         out.push({tag:'water',title:'Time for some water',body:n>=goal?`You’ve had ${n} glasses today, goal reached. Keep it up.`:`${n} of ${goal} glasses so far today.`,data:{kind:'water'},actions:[{action:'water',title:'+1 glass'}]})}
     }
-    for(const k in fired)if(now-fired[k]>3*864e5)delete fired[k];
+    // weekly backup reminder (daytime only)
+    const bk=(docs.get('meta_backup')||{}).at||0,hr=new Date(now).getHours();let nf=0;for(const[,d]of docs)if(d&&d.type==='food'){if(++nf>=5)break}
+    if(R.backup!==false&&nf>=5&&now-bk>7*864e5&&hr>=10&&hr<20&&!(fired.bk&&now-fired.bk<7*864e5)){fired.bk=now;
+      out.push({tag:'backup',title:'Time to back up Fuel',body:bk?`Last backup was ${Math.floor((now-bk)/864e5)} days ago. Your data lives only on this phone.`:'You haven’t saved a backup yet. Your data lives only on this phone.',data:{kind:'backup'}})}
+    for(const k in fired)if(k!=='bk'&&now-fired[k]>3*864e5)delete fired[k];
     return out;
   }
   G.FuelRemind={due,settings,waterSlots,RDEF,ymd,nextDue,medTimes,occAfter,intv};

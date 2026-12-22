@@ -25,11 +25,30 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   recipe, and "Vitamins, minerals & more today") expands to show starch,
   sugars (sucrose, glucose, fructose, lactose...), fibre, net carbs, fat types
   (saturated, mono, poly, omega-3, omega-6, trans), cholesterol, 11 minerals,
-  14 vitamins, water and caffeine, with % of daily value. Data: USDA SR Legacy
+  14 vitamins, water and caffeine, with % of daily value. Barcode-scanned
+  products also keep whatever vitamins and minerals their label lists. Data: USDA SR Legacy
   (public domain), matched to the food library (7,369 of 7,650 foods). Foods
   matched to a similar USDA food say which one. Foods logged before this update
   are matched by their name (e.g. "Spinach, raw (60 g)"); hand-typed or scanned
   items have no detailed data.
+- WHAT CAN I EAT NOW?
+  Button on Today: suggests recipes and quick foods that fit the calories and
+  protein you have left, for the time of day, with one-tap logging.
+- MORNING CHECK-IN
+  Sleep, sleep quality, energy, mood and hunger in 10 seconds. After ~10 days the
+  reviews show patterns (e.g. how sleep relates to what you eat).
+- MEAL PLANNER & SHOPPING LIST
+  Recipes > Plan: plan days from recipes (or let Fuel plan them to hit your
+  calories and protein), log planned meals in one tap. Recipes > Shopping: one
+  combined list with amounts, grouped by aisle, tick-off, own items, share.
+- HEALTH (Plan > Health)
+  Lab results with charts, the lab's reference range and when hormone meds
+  started; injection-site rotation with a suggested next site; a report for
+  your doctor (meds and doses logged, labs, weight, measurements, body fat,
+  food, activity) to save as PDF or share.
+- BACKUPS
+  A reminder (on Today and as a weekly notification) when the last backup is
+  over a week old; "Save to Drive" shares the backup file to any app.
 - DAY REVIEW
   Today > Day review analyses yesterday (‹ › for other days): calories,
   protein, fibre, water, activity and doses against your targets; what went
@@ -74,7 +93,9 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   outdoor sports, rep counter, gym sets (exercise, weight, reps) with a rest timer,
   templates, and optional Bluetooth heart-rate monitor for better calorie numbers.
   Home: bodyweight and resistance-band routines. Tap any exercise to watch an
-  animation of how it's done. "Your training focus" counts your sets per muscle
+  animation: the working muscles glow, a faint ghost shows where the move is
+  going, and a caption gives each step with a rep counter. Records > Next
+  session targets suggests when to add weight or reps (progressive overload). "Your training focus" counts your sets per muscle
   group over the last 7 days, flags what you've been skipping for your profile
   and goal (e.g. glutes and hips for trans women, shoulders and back for trans
   men), suggests exercises with sets and reps, and builds a focus workout.
