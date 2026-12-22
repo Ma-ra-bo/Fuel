@@ -47,6 +47,13 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.rvgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rvt{background:var(--soft);border-radius:12px;padding:10px;display:grid;gap:2px;border-left:4px solid transparent}
+.rvt span{font-size:12px;color:var(--mute)}.rvt b{font:700 18px/1.2 var(--fh)}.rvt small{font-size:11px;color:var(--mute)}.rvt.ok{border-left-color:#2fb344}.rvt.low{border-left-color:var(--sun)}.rvt.high{border-left-color:var(--tom)}
+.rvp{display:flex;gap:10px;margin:0 0 10px;font-size:15px;line-height:1.45}.rvp>span:first-child{flex:none}.rvp .linkbtn{color:var(--tom)}
+.rvbar{display:grid;grid-template-columns:80px 1fr 52px;gap:8px;align-items:center;font-size:14px;margin:6px 0}.rvbar i{height:10px;background:var(--soft);border-radius:9px;overflow:hidden}.rvbar i b{display:block;height:100%;background:var(--tom)}.rvbar span:last-child{text-align:right}
+.rvweek{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:120px;align-items:end;padding-bottom:18px}.rvweek>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.rvweek i{width:70%;background:var(--sun);border-radius:6px 6px 2px 2px;min-height:2px}.rvweek i.hi{background:var(--tom)}.rvweek i.cur{outline:2px solid var(--ink)}.rvweek span{font-size:11px;color:var(--mute);position:absolute;bottom:0}
+.rvweek>div{position:relative}.rvweek em{position:absolute;left:0;right:0;border-top:2px dashed var(--mute);margin-bottom:18px}
 .qbadge{display:inline-block;background:var(--tom);color:#fff;border-radius:999px;padding:0 7px;font-size:12px;line-height:18px;vertical-align:1px}
 .chip:disabled{opacity:.4;cursor:default}
 .mdet{border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card)}.mdet>summary{cursor:pointer;padding:11px 0;font-size:14px;font-weight:600;color:var(--tom)}
@@ -396,8 +403,12 @@ details.card[open]>summary{margin-bottom:12px}
 </style>
 
 <section id="today">
-  <div class="subnav" data-for="today"><button data-sub="log">Log food</button><button data-sub="week">Week</button></div>
+  <div class="subnav" data-for="today"><button data-sub="log">Log food</button><button data-sub="review">Day review</button><button data-sub="week">Week</button></div>
 
+  <div class="subp" data-sub="review">
+    <div class="card" style="display:flex;align-items:center;gap:8px;padding:10px 12px"><button type="button" class="ghostbtn" id="rvPrev" aria-label="Previous day" style="min-width:44px">‹</button><b id="rvDay" style="flex:1;text-align:center;font-size:15px"></b><button type="button" class="ghostbtn" id="rvNext" aria-label="Next day" style="min-width:44px">›</button></div>
+    <div id="rvBody"></div>
+  </div>
   <div class="subp" data-sub="log">
     <div class="card" id="scanCard">
       <h3 class="ct">Add food</h3>
@@ -1112,14 +1123,15 @@ function render(){
     const a=document.querySelector(`nav a[data-tab=${t}]`);
     if(view.tab===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   }
-  $('#heroArea').hidden=!(view.tab==='today'||view.tab==='goals');
+  $('#heroArea').hidden=!(view.tab==='today'&&SUBS.today!=='review'||view.tab==='goals');
   if(view.tab==='recipes')setTimeout(()=>{try{renderRecipes2()}catch(e){}},0);
   $('#heroAct').hidden=view.tab!=='activity';
   $('#heroWeight').hidden=view.tab!=='weight';
-  $('#dayNav').hidden=!(view.tab==='today'||view.tab==='activity');
+  $('#dayNav').hidden=!(view.tab==='today'&&SUBS.today!=='review'||view.tab==='activity');
   renderToday(st);renderWeight(st);renderActivity();renderBody();
   renderWeek();renderMeas();renderPhotos();renderMeds();renderGymPR();renderGw();renderHome();renderNudgeForm();sOpts();showSubs();renderProgress();if(!$('#recipes').hidden)renderRecipes2();
   if(typeof sumSoon==='function')sumSoon();
+  if(view.tab==='today'&&SUBS.today==='review')renderReview();
 }
 
 function renderToday(st){
@@ -1905,7 +1917,7 @@ function showSubs(){
     n.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.sub===cur));if(b.dataset.sub===cur&&n.scrollWidth>n.clientWidth){const l=b.offsetLeft-n.offsetLeft;if(l<n.scrollLeft||l+b.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollLeft=l-16}});
     document.querySelectorAll(`#${t} .subp`).forEach(p=>p.hidden=p.dataset.sub!==cur)});
 }
-function goSub(t,s){SUBS[t]=s;try{localStorage.setItem('fuel.subs',JSON.stringify(SUBS))}catch(e){}showSubs();if(t==='weight')setTimeout(()=>{try{renderProgress()}catch(e){}},0)}
+function goSub(t,s){SUBS[t]=s;if(t==='today'){$('#heroArea').hidden=s==='review';$('#dayNav').hidden=s==='review'}if(t==='today'&&s==='review')setTimeout(()=>{try{renderReview()}catch(e){}},0);try{localStorage.setItem('fuel.subs',JSON.stringify(SUBS))}catch(e){}showSubs();if(t==='weight')setTimeout(()=>{try{renderProgress()}catch(e){}},0)}
 document.addEventListener('click',e=>{const b=e.target.closest('.subnav button');if(!b)return;goSub(b.closest('.subnav').dataset.for,b.dataset.sub);if(SUBS.weight==='wt')draw();window.scrollTo({top:0})});
 
 /* ---------- shared: show a found label (from OCR or barcode) ---------- */
@@ -2516,6 +2528,97 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-exa]');if(
  $('#fxMode').value=fxMode();
  $('#fxMode').addEventListener('change',()=>{try{localStorage.setItem('fuel.fx',$('#fxMode').value)}catch(e){}fxWake()});
  fxWake();}
+
+/* ---------- Day review: yesterday (or any day) analysed, with recommendations ---------- */
+let rvDate=null;
+const NUTFOOD={'306':['Potassium','potatoes, bananas, beans, yogurt, spinach'],'304':['Magnesium','buckwheat, pumpkin seeds, nuts, dark chocolate, beans'],'301':['Calcium','kefir, yogurt, cottage cheese, cheese, sardines'],'303':['Iron','lentils, beef, buckwheat, spinach, pumpkin seeds'],'401':['Vitamin C','red peppers, berries, citrus, cabbage, broccoli'],'435':['Folate','lentils, chickpeas, spinach, broccoli, avocado'],'328':['Vitamin D','salmon, herring, sardines, eggs (in winter, food alone is rarely enough; ask your doctor about a supplement)'],'418':['Vitamin B12','fish, eggs, dairy, meat'],'309':['Zinc','beef, pumpkin seeds, chickpeas, oats, cheese'],'320':['Vitamin A','carrots, sweet potato, spinach, eggs'],'430':['Vitamin K','kale, spinach, broccoli, cabbage']};
+function medsDue(day){const a=parse(day).getTime(),b=a+864e5;let due=0,took=0,list=[];
+  for(const[id,m]of all('med')){if(m.kind==='appt'||m.kind==='blood')continue;let n=0,x=a-1;for(let i=0;i<12;i++){const o=FuelRemind.occAfter(m,x);if(o==null||o>=b)break;n++;x=o}
+    if(!n)continue;const t=all('dose').filter(([,d])=>d.med===id&&d.at>=a&&d.at<b).length;due+=n;took+=Math.min(n,t);if(t<n)list.push(m.name)}
+  return{due,took,list}}
+function rvTile(label,val,sub,cls){return`<div class="rvt ${cls||''}"><span>${label}</span><b>${val}</b><small>${sub||''}</small></div>`}
+async function renderReview(){
+  const el=$('#rvBody');if(!el||$('[data-sub="review"].subp')&&$('#today').hidden)return;
+  const day=rvDate||addDays(today(),-1);rvDate=day;
+  const dn=dayName(day);$('#rvDay').textContent=(dn==='Today'||dn==='Yesterday'?dn+' · '+parse(day).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):parse(day).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}));
+  $('#rvNext').disabled=day>=today();
+  const st=S(),T=macroTargets(st),foods=foodsOn(day),acts=actsOn(day),burn=burnOn(day),budget=st.goal+(st.eatBack?burn:0);
+  const sum=k=>foods.reduce((s,[,d])=>s+(+d[k]||0),0),kcal=sum('kcal'),prot=sum('protein'),carbs=sum('carbs'),fat=sum('fat'),fib=sum('fibre');
+  const water=(docs.get('h_'+day)||{}).n||0,wg=st.water||8,md=medsDue(day),g=curGoal();
+  const good=[],todo=[];
+  // ---- calories
+  const diff=Math.round(kcal-budget);
+  if(!foods.length){todo.push(['📝','Nothing was logged this day. Even rough portions keep your averages and goal estimate honest.'])}
+  else{
+    const top=foods.slice().sort((a,b)=>(+b[1].kcal||0)-(+a[1].kcal||0))[0][1];
+    if(g==='build'){if(diff<-200)todo.push(['🍽️',`${fmt(-diff)} kcal under your target. To build muscle you need a small surplus: add a snack like a banana with peanut butter or a protein shake.`]);else good.push(['✅',`Calories on target for building (${fmt(kcal)} of ${fmt(budget)}).`])}
+    else if(diff>150)todo.push(['⚖️',`${fmt(diff)} kcal over your target. The biggest item was ${esc(top.name)} (${fmt(+top.kcal||0)} kcal).${diff>500?' One higher day doesn’t undo progress; just get back to normal today.':''}`]);
+    else if(diff<-600)todo.push(['🍽️',`${fmt(-diff)} kcal under your target. Very low days often lead to overeating later; aim closer to ${fmt(budget)}.`]);
+    else good.push(['✅',`Calories on target: ${fmt(kcal)} of ${fmt(budget)} kcal.`]);
+    const late=foods.filter(([,d])=>mealOf(d)==='dinner'||mealOf(d)==='snack').reduce((s,[,d])=>s+(+d.kcal||0),0);
+    if(kcal>800&&late/kcal>.6)todo.push(['🌙',`${Math.round(late/kcal*100)}% of calories came at dinner and snacks. A bigger breakfast or lunch with protein makes evenings easier.`]);
+  }
+  // ---- protein & fibre
+  if(foods.length&&T.p){if(prot>=T.p*.9)good.push(['💪',`Protein goal reached: ${Math.round(prot)} of ${T.p} g.`]);else todo.push(['🥚',`Protein ${Math.round(prot)} of ${T.p} g. Easy additions: Greek yogurt or cottage cheese (~20 g), 2 eggs (~13 g), a can of tuna (~30 g). <button type="button" class="linkbtn" data-rvgo="hp">See high-protein recipes</button>`])}
+  if(foods.length){if(fib>=T.fi*.9)good.push(['🌾',`Fibre goal reached: ${Math.round(fib)} g.`]);else if(fib<T.fi*.6)todo.push(['🌾',`Only ${Math.round(fib)} g fibre of ${T.fi} g. Fibre keeps you full: oats, beans or lentils, rye bread, berries and vegetables.`])}
+  // ---- water
+  if(water>=wg)good.push(['💧',`Water goal reached: ${water} glasses.`]);else todo.push(['💧',`${water} of ${wg} glasses of water.${RD().water.on?'':' <button type="button" class="linkbtn" data-rvgo="water">Turn on water reminders</button>'}`]);
+  // ---- activity
+  if(acts.length){const min=acts.reduce((s,[,d])=>s+(+d.min||0),0);good.push(['🏃',`${acts.length} activit${acts.length===1?'y':'ies'}, ${fmt(min)} min, ${fmt(burn)} kcal burned.`])}
+  else{let tip='A 30-minute brisk walk is an easy win.';try{const Tg=focusTargets(),{c}=setsByGroup(7),low=Object.entries(Tg).map(([k,t])=>[k,(c[k]||0)/t]).sort((a,b)=>a[1]-b[1])[0];if(low&&low[1]<.75){const id=MG[low[0]].ex[0];tip=`Your ${MG[low[0]].n.toLowerCase()} are behind this week: try <button type="button" class="linkbtn" data-exa="${id}" data-rx="${esc(rxFor(low[0],id))}">${esc(HOME_EX[id].n)} ▶</button>, ${esc(rxFor(low[0],id))}.`}}catch(e){}
+    todo.push(['🏃','No activity logged. '+tip])}
+  // ---- meds
+  if(md.due){if(md.took>=md.due)good.push(['💊',`All ${md.due} scheduled dose${md.due===1?'':'s'} marked as taken.`]);else todo.push(['💊',`${md.due-md.took} of ${md.due} dose${md.due===1?'':'s'} not marked as taken: ${md.list.map(esc).join(', ')}. If you did take them, mark them in Plan › Meds so reminders stay accurate.`])}
+  // ---- weight
+  const W=weights(),wd=W.find(w=>w.date===day),prevW=wd&&[...W].reverse().find(w=>w.date<day);
+  // ---- tiles
+  const cls=(v,t,lo=.9,hi=1.1)=>!t?'':v>=t*lo&&v<=t*hi?'ok':v<t*lo?'low':'high';
+  el.innerHTML=`<div class="card"><div class="rvgrid">
+      ${rvTile('Calories',fmt(kcal),`of ${fmt(budget)}`,!foods.length?'':g==='build'?cls(kcal,budget,.95,1.15):kcal<=budget+150?'ok':'high')}
+      ${rvTile('Protein',Math.round(prot)+' g',`of ${T.p} g`,foods.length?cls(prot,T.p,.9,99):'')}
+      ${rvTile('Fibre',Math.round(fib)+' g',`of ${T.fi} g`,foods.length?cls(fib,T.fi,.9,99):'')}
+      ${rvTile('Water',water,`of ${wg} glasses`,cls(water,wg,1,99))}
+      ${rvTile('Activity',fmt(burn)+' kcal',acts.length?`${acts.reduce((s,[,d])=>s+(+d.min||0),0)} min`:'none logged',acts.length?'ok':'low')}
+      ${md.due?rvTile('Meds',md.took+'/'+md.due,'doses taken',md.took>=md.due?'ok':'low'):rvTile('Weight',wd?w1(wd.kg)+' kg':'–',wd&&prevW?`${wd.kg-prevW.kg>0?'+':''}${w1(wd.kg-prevW.kg)} since ${parse(prevW.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`:'no weigh-in','')}
+    </div></div>
+    ${todo.length?`<div class="card"><h3 class="ct">Worth improving</h3>${todo.map(([i,t])=>`<p class="rvp"><span>${i}</span><span>${t}</span></p>`).join('')}</div>`:''}
+    ${good.length?`<div class="card"><h3 class="ct">Went well</h3>${good.map(([i,t])=>`<p class="rvp"><span>${i}</span><span>${t}</span></p>`).join('')}</div>`:''}
+    ${foods.length?rvFoodCard(foods,kcal,prot,carbs,fat):''}
+    <div id="rvNut"></div>
+    ${acts.length?`<div class="card"><h3 class="ct">Activity</h3><ul class="list">${acts.map(([,d])=>`<li><span class="nm">${esc((ACTS[d.kind]||{n:'Activity'}).n)}<small class="muted" style="display:block;font-size:12px">${esc(actLine(d))}</small></span><span class="kc">${fmt(+d.kcal||0)}</span></li>`).join('')}</ul></div>`:''}
+    ${rvWeekCard(day,st)}`;
+  // micronutrients (async)
+  if(foods.length){try{await loadMicros();let acc;for(const[,d]of foods)acc=docLib(d,1,acc);if(rvDate===day)$('#rvNut').innerHTML=rvNutCard(acc)}catch(e){}}
+}
+function rvFoodCard(foods,kcal,prot,carbs,fat){
+  const by={};for(const[,d]of foods){const m=mealOf(d);by[m]=(by[m]||0)+(+d.kcal||0)}
+  const top=foods.slice().sort((a,b)=>(+b[1].kcal||0)-(+a[1].kcal||0)).slice(0,3);
+  const e=prot*4+carbs*4+fat*9||1,pc=x=>Math.round(x/e*100);
+  return`<div class="card"><h3 class="ct">Food</h3>
+    ${MEALS.map(([k,n])=>by[k]?`<div class="rvbar"><span>${n}</span><i><b style="width:${Math.round(by[k]/kcal*100)}%"></b></i><span>${fmt(by[k])}</span></div>`:'').join('')}
+    <p style="margin:12px 0 4px;font-size:14px"><b>Biggest items:</b> ${top.map(([,d])=>`${esc(String(d.name).replace(/ \([^()]*\)$/,''))} (${fmt(+d.kcal||0)})`).join(', ')}</p>
+    <p style="margin:0;font-size:14px"><b>Energy split:</b> protein ${pc(prot*4)}% · carbs ${pc(carbs*4)}% · fat ${pc(fat*9)}%</p></div>`}
+function rvNutCard(acc){
+  if(!acc||!acc.hit)return'';const v=acc.v,low=[],high=[];
+  for(const k of Object.keys(NUTFOOD)){const[nm,dv]=[MDEF[k][0],MDEF[k][2]];if(v[k]==null)continue;const p=v[k]/dv;if(p<.5)low.push([k,p])}
+  low.sort((a,b)=>a[1]-b[1]);
+  for(const k of['307','606']){const d=MDEF[k];if(v[k]!=null&&v[k]>d[2])high.push([k==='606'?'Saturated fat':d[0],Math.round(v[k]/d[2]*100)])}
+  if(v['269']!=null&&v['269']>90)high.push(['Sugars',null]);
+  if(!low.length&&!high.length)return`<div class="card"><h3 class="ct">Vitamins &amp; minerals</h3><p class="rvp"><span>🌟</span><span>No big gaps in the foods with detailed data. Nice variety.</span></p></div>`;
+  return`<div class="card"><h3 class="ct">Vitamins &amp; minerals</h3>
+    ${low.slice(0,4).map(([k,p])=>`<p class="rvp"><span>🔻</span><span><b>${NUTFOOD[k][0]}</b> ${Math.round(p*100)}% of daily value. Good sources: ${NUTFOOD[k][1]}.</span></p>`).join('')}
+    ${high.map(([n,p])=>`<p class="rvp"><span>🔺</span><span><b>${n}</b> ${p?p+'% of the daily limit':'over 90 g'}. ${n==='Sodium'?'Takeaway, sausages, cheese and sauces add most salt.':n==='Saturated fat'?'Fatty meat, cheese, butter and fried food add most.':'Sweets, juice and sweet drinks add most.'}</span></p>`).join('')}
+    <p class="note">Based on ${acc.hit} food${acc.hit===1?'':'s'} with detailed data${acc.miss?`; ${acc.miss} without`:''}. Open “Vitamins, minerals &amp; more” on Log food for the full list.</p></div>`}
+function rvWeekCard(day,st){
+  const days=Array.from({length:7},(_,i)=>addDays(day,i-6)),kc=days.map(kcalOn),logged=kc.filter(x=>x>0),avg=logged.length?logged.reduce((a,b)=>a+b,0)/logged.length:0,max=Math.max(st.goal*1.3,...kc,1);
+  return`<div class="card"><h3 class="ct">7 days to ${parse(day).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} <small>${logged.length} logged</small></h3>
+    <div class="rvweek">${days.map((d,i)=>`<div><i style="height:${Math.round(kc[i]/max*100)}%" class="${kc[i]>st.goal+150?'hi':''}${d===day?' cur':''}"></i><span>${parse(d).toLocaleDateString('en-GB',{weekday:'narrow'})}</span></div>`).join('')}<em style="bottom:${Math.round(st.goal/max*100)}%"></em></div>
+    <p class="note">Average ${fmt(avg)} kcal on logged days (target ${fmt(st.goal)}). The line is your target.</p></div>`}
+$('#rvPrev').addEventListener('click',()=>{rvDate=addDays(rvDate||addDays(today(),-1),-1);renderReview()});
+$('#rvNext').addEventListener('click',()=>{rvDate=addDays(rvDate||addDays(today(),-1),1);if(rvDate>today())rvDate=today();renderReview()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rvgo]');if(!b)return;
+  if(b.dataset.rvgo==='hp'){location.hash='#recipes';setTimeout(()=>{rf.diet='hp';rf.sort='prot';$('#rSort').value='prot';renderRecipes2()},200)}
+  if(b.dataset.rvgo==='water'){location.hash='#goals';goSub('goals','meds');setTimeout(()=>$('#remCard').scrollIntoView({behavior:'smooth'}),200)}});
 
 /* ---------- progress charts + goal estimate ---------- */
 function miniChart(svg,pts,unit,goal){

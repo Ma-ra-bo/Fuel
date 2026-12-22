@@ -30,6 +30,12 @@ WHAT'S INSIDE (4 tabs, each with sub-tabs)
   matched to a similar USDA food say which one. Foods logged before this update
   are matched by their name (e.g. "Spinach, raw (60 g)"); hand-typed or scanned
   items have no detailed data.
+- DAY REVIEW
+  Today > Day review analyses yesterday (‹ › for other days): calories,
+  protein, fibre, water, activity and doses against your targets; what went
+  well and what to improve with concrete suggestions; calories by meal and the
+  biggest items; energy split; low vitamins/minerals with good food sources and
+  too much salt or saturated fat; activities; and a 7-day calorie chart.
 - REPEATS
   Adding the same food (same amount) to the same meal again counts it as ×2,
   ×3… on one line instead of a new line. Tap it to change the count with − / +.
