@@ -182,6 +182,9 @@ TIPS
 - Dark mode: follow your phone, always on, or only in the evening (Settings).
 - Photos: compare any two progress photos with a before/after slider.
 - Optional "forgot to log?" reminders at the times you choose.
+- Tidier screens: less-used cards fold into sections with a one-line summary;
+  tap to open. Fuel remembers which ones you keep open. Graphs show calories,
+  protein and weight trends.
 - Reminders: Plan > Meds > Water & medication reminders. Tap "Allow
   notifications" once. Water reminders run every 1-3 hours between the times
   you pick and stop when you reach your goal. Medication reminders come at the

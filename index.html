@@ -47,6 +47,15 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+details.sec>summary{display:flex;align-items:center;gap:8px}details.sec>summary .sct{flex:none;display:flex;align-items:center;gap:6px}details.sec>summary .sct small{font:500 13px var(--fb);color:var(--mute)}
+details.sec>summary .ssum{flex:1;text-align:right;font:500 13px var(--fb);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}details.sec[open]>summary{margin-bottom:10px}
+.rfdet{margin-top:4px;border-top:1px solid var(--line);padding-top:8px}.rfdet>summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px;min-height:36px}.rfdet>summary::-webkit-details-marker{display:none}.rfdet>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}.rfdet[open]>summary::after{transform:rotate(-135deg)}.rfdet small{font-weight:600;color:var(--tom)}
+.chartsvg{width:100%;height:auto;display:block;overflow:visible}.chartsvg .cb{fill:color-mix(in srgb,var(--sea) 55%,transparent)}.chartsvg .cb.ok{fill:#2fb344}.chartsvg .cb.over{fill:var(--tom)}.chartsvg .cb.cur{stroke:var(--ink);stroke-width:1.5}
+.chartsvg .cv{font:700 9.5px var(--fb);fill:var(--ink)}.chartsvg .cl{font:600 10px var(--fb);fill:var(--mute)}.chartsvg .cl.cur{fill:var(--ink)}.chartsvg .cg{stroke:var(--sun);stroke-width:2;stroke-dasharray:5 4}.chartsvg .cgt{font:700 9.5px var(--fb);fill:var(--mute)}
+.chartsvg .cline{fill:none;stroke:var(--tom);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.chartsvg .cdot{fill:var(--card);stroke:var(--tom);stroke-width:2}.chartsvg .cgr{stroke:var(--line);stroke-width:1}
+#recent .chip:nth-child(n+6){display:none}
+.clegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:4px}.clegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:color-mix(in srgb,var(--sea) 55%,transparent)}.clegend i.ok{background:#2fb344}.clegend i.over{background:var(--tom)}.clegend i.gl{height:0;border-top:2px dashed var(--sun);border-radius:0;width:14px;background:none}
+.minirow{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--mute)}.minirow b{color:var(--ink)}
 .servsc{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}.servsc button{width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;line-height:1}.servsc b{color:var(--ink);min-width:1.4em;text-align:center}
 .rstars{display:inline-flex;gap:2px}.rstars button{background:none;border:0;padding:2px 4px;min-height:0;font-size:28px;line-height:1;color:var(--sun);cursor:pointer}
 .rnote textarea{width:100%;margin-top:4px}.rrate{font-size:12px;color:var(--sun);margin-left:6px;white-space:nowrap}
@@ -532,7 +541,6 @@ details.card[open]>summary{margin-bottom:12px}
     <div class="card" id="bkBanner" hidden style="outline:2px solid var(--sun)"><b style="display:block;font-size:15px;margin-bottom:4px">💾 Time for a backup</b><p id="bkTxt" style="margin:0 0 10px;font-size:14px"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="primary" data-bk="file">Save backup</button><button type="button" class="ghostbtn" data-bk="share" id="bkShareB">Save to Drive…</button><button type="button" class="ghostbtn" data-bk="later">In 3 days</button></div></div>
     <div class="card" id="ciCard" hidden></div>
-    <button type="button" class="ghostbtn" id="eatNow" style="width:100%;margin:0 0 12px;min-height:48px;font-weight:700">🍽️ What can I eat now?</button>
     <div class="card" id="scanCard">
       <h3 class="ct">Add food</h3>
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 10px"><span class="muted" style="font-size:13px">Adding to</span><div id="mealPick" style="display:contents"></div></div>
@@ -574,6 +582,9 @@ details.card[open]>summary{margin-bottom:12px}
           </div>
         </div>
       </div>
+      <div class="chips" id="recent" style="margin-top:10px"></div>
+      <button type="button" class="ghostbtn" id="eatNow" style="width:100%;margin:10px 0 0;min-height:44px;font-weight:700">🍽️ What can I eat now?</button>
+      <details class="mdet" id="manDet" style="margin-top:10px"><summary>Enter calories yourself</summary>
       <form id="addForm" class="add" autocomplete="off" style="margin-top:12px">
         <label class="full">Food<input id="fName" placeholder="e.g. Greek yogurt with berries" required maxlength="80"></label>
         <label>Calories<input id="fKcal" type="number" inputmode="numeric" min="0" max="5000" placeholder="kcal" required></label>
@@ -582,19 +593,18 @@ details.card[open]>summary{margin-bottom:12px}
         <label>Fat (g)<input id="fFat" type="number" inputmode="decimal" min="0" max="500" step="0.1" placeholder="optional"></label>
         <label>Fibre (g)<input id="fFib" type="number" inputmode="decimal" min="0" max="200" step="0.1" placeholder="optional"></label>
         <button class="primary full" type="submit">Add</button>
-        <div class="full chips" id="recent"></div>
-      </form>
+      </form></details>
     </div>
 
-    <div class="card">
-      <h3 class="ct">Rate a food <small>Nutri-Score A–E</small></h3>
+    <details class="card sec" data-sec="rate">
+      <summary><span class="sct">Rate a food <small>Nutri-Score A–E</small></span><small class="ssum" data-ssum="rate"></small></summary>
       <p style="margin:0 0 10px;font-size:14px">Check how good a food is before you buy or eat it. Nothing gets added to your log.</p>
       <div class="btnrow">
         <button type="button" class="scanbtn ghostbtn" id="rateBc" style="background:var(--soft);color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M16 6v12M20 6v12"/></svg>Scan barcode</button>
         <label class="scanbtn button" id="rateLbl" role="button" tabindex="0" style="border-radius:var(--rs);font-weight:700;cursor:pointer;background:var(--soft);color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Read label<input id="rateFile" type="file" accept="image/*" capture="environment" hidden></label>
       </div>
-    </div>
-    <div class="card"><h3 class="ct">Eaten</h3><details class="mdet" id="todayMicro" style="margin:0 0 12px"><summary>Vitamins, minerals &amp; more today</summary><div class="mbody"></div></details>
+    </details>
+    <div class="card"><h3 class="ct">Eaten <small id="eatSum"></small></h3><details class="mdet" id="todayMicro" style="margin:0 0 12px"><summary>Vitamins, minerals &amp; more today</summary><div class="mbody"></div></details>
 <div id="foodList"></div></div>
     <details class="card" id="rcCard"><summary>My meals &amp; recipes</summary>
       <ul class="list" id="rcList"></ul>
@@ -611,13 +621,16 @@ details.card[open]>summary{margin-bottom:12px}
       <button type="button" class="primary" id="rcSave" style="width:100%;margin-top:8px">Save meal</button>
     </details>
     <div class="card"><h3 class="ct">Water <small id="waterTxt"></small></h3><div class="water" id="water"></div><button type="button" class="linkbtn" id="waterRem" style="margin-top:10px;font-size:13px">🔔 <span id="waterRemTxt">Set water reminders</span></button></div>
+    <details class="card sec" data-sec="tdchart" data-open><summary><span class="sct">Your last 7 days</span><small class="ssum" data-ssum="tdchart"></small></summary><div id="tdChart"></div></details>
   </div>
 
   <div class="subp" data-sub="week" hidden>
     <div class="card"><h3 class="ct">Week review</h3><div id="wkRev"></div></div>
-    <div class="card"><h3 class="ct">Last 7 days <small id="wkRange"></small></h3><div class="stats" id="wkSum"></div></div>
-    <div class="card"><h3 class="ct">Calories per day</h3><div class="week" id="week"></div><p class="note">The yellow line marks your daily goal.</p></div>
-    <div class="card"><h3 class="ct">Your real maintenance</h3><div id="tdeeWeek"></div></div>
+    <details class="card sec" data-sec="wksum"><summary><span class="sct">Last 7 days <small id="wkRange"></small></span><small class="ssum" data-ssum="wksum"></small></summary><div class="stats" id="wkSum"></div></details>
+    <details class="card sec" data-sec="wkcal" data-open><summary><span class="sct">Calories per day</span><small class="ssum" data-ssum="wkcal"></small></summary><div id="week"></div><p class="note">The dashed line is your daily goal.</p></details>
+    <details class="card sec" data-sec="wkprot" data-open><summary><span class="sct">Protein per day</span><small class="ssum" data-ssum="wkprot"></small></summary><div id="wkProt"></div></details>
+    <details class="card sec" data-sec="wkwt"><summary><span class="sct">Weight, last 30 days</span><small class="ssum" data-ssum="wkwt"></small></summary><div id="wkWt"></div></details>
+    <details class="card sec" data-sec="wktdee"><summary><span class="sct">Your real maintenance</span><small class="ssum" data-ssum="wktdee"></small></summary><div id="tdeeWeek"></div></details>
   </div>
 </section>
 
@@ -641,12 +654,14 @@ details.card[open]>summary{margin-bottom:12px}
     <div class="rfil" id="rfMode" style="margin-bottom:8px"></div>
     <div style="display:flex;gap:8px"><input id="rQ" type="search" placeholder="Search recipes or ingredients" autocomplete="off" aria-label="Search recipes" style="flex:1;min-width:0"><button type="button" class="ghostbtn" id="rKnife" style="flex:none;white-space:nowrap">🔪 Knife skills</button></div>
     <div class="rfil" id="rfMeal" style="margin-top:10px"></div>
-    <div class="rfil" id="rfDiet"></div>
+    <details class="rfdet" id="rfDet"><summary>Filters &amp; sort <small id="rfActive"></small></summary>
+    <div class="rfil" id="rfDiet" style="margin-top:8px"></div>
     <div class="rfil" id="rfTime"></div>
     <div class="rfil" id="rfDiff"></div>
     <div class="rfil" id="rfMore"></div>
     <div style="display:flex;gap:8px;align-items:center;margin-top:4px"><label style="flex:1;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)">Sort<select id="rSort" style="flex:1"><option value="rec">Best for your goal</option><option value="fill">Most filling</option><option value="prot">Most protein</option><option value="kcal">Fewest calories</option><option value="time">Quickest</option></select></label><button type="button" class="ghost" id="rReset">Reset</button></div>
     <p class="note">“Filling” is based on protein and fibre per calorie, the two things that keep you full longest.</p>
+    </details>
   </div>
   <div id="rList"></div>
 </div>
@@ -711,9 +726,9 @@ details.card[open]>summary{margin-bottom:12px}
 
   <div class="subp" data-sub="records" hidden>
     <div class="card"><h3 class="ct">Last 7 days</h3><div class="totals" id="aTotals"></div><div class="week" id="aWeek" style="margin-top:14px"></div></div>
-    <div class="card"><h3 class="ct">Personal bests</h3><ul class="list" id="aPB"></ul></div>
-    <div class="card"><h3 class="ct">Next session targets <small>progressive overload</small></h3><ul class="list" id="ovList"></ul><p class="note">Based on your last session of each exercise: when every set reaches the top of the rep range, add weight; otherwise add a rep. ▲▼ shows the change in estimated strength over your last sessions.</p></div>
-    <div class="card"><h3 class="ct">Gym records <small>est. 1-rep max</small></h3><ul class="list" id="gymPR"></ul></div>
+    <details class="card sec" data-sec="apb"><summary><span class="sct">Personal bests</span><small class="ssum" data-ssum="apb"></small></summary><ul class="list" id="aPB"></ul></details>
+    <details class="card sec" data-sec="aov" data-open><summary><span class="sct">Next session targets <small>progressive overload</small></span><small class="ssum" data-ssum="aov"></small></summary><ul class="list" id="ovList"></ul><p class="note">Based on your last session of each exercise: when every set reaches the top of the rep range, add weight; otherwise add a rep. ▲▼ shows the change in estimated strength over your last sessions.</p></details>
+    <details class="card sec" data-sec="agym"><summary><span class="sct">Gym records <small>est. 1-rep max</small></span><small class="ssum" data-ssum="agym"></small></summary><ul class="list" id="gymPR"></ul></details>
     <p class="note">GPS routes use OpenStreetMap maps. Calories are estimated with MET values from the Compendium of Physical Activities: MET × body weight (kg) × hours. For running, walking and cycling, the MET comes from your average speed. Estimated 1-rep max uses the Epley formula.</p>
   </div>
 </section>
@@ -843,8 +858,8 @@ details.card[open]>summary{margin-bottom:12px}
         <button class="primary full" type="submit">Save</button>
       </form>
     </details>
-    <div class="card">
-      <h3 class="ct">Your goals</h3>
+    <details class="card sec" data-sec="goals">
+      <summary><span class="sct">Your goals</span><small class="ssum" data-ssum="goals"></small></summary>
       <form id="gForm" class="gform" autocomplete="off">
         <label class="full">Body goal<select id="gGoal"><option value="cut">Lose fat, keep muscle</option><option value="recomp">Lose fat, build muscle (recomposition)</option><option value="build">Build muscle</option><option value="reduce">Lose fat and reduce muscle</option><option value="maintain">Maintain</option></select><span id="gGoalTxt" style="font-size:13px"></span></label>
         <label>Daily calories<input id="gKcal" type="number" inputmode="numeric" min="800" max="6000" required></label>
@@ -858,8 +873,8 @@ details.card[open]>summary{margin-bottom:12px}
         <label class="full" style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px"><input id="gEat" type="checkbox" style="width:22px;min-height:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--tom)"><span>Add activity calories to my daily budget<br><span class="muted" style="font-size:13px">Off by default: burn estimates often run high, so leaving them out helps fat loss.</span></span></label>
         <button class="primary full" type="submit">Save goals</button>
       </form>
-    </div>
-    <div class="card"><h3 class="ct">Your real maintenance</h3><div id="tdeeCard"></div></div>
+    </details>
+    <details class="card sec" data-sec="tdee"><summary><span class="sct">Your real maintenance</span><small class="ssum" data-ssum="tdee"></small></summary><div id="tdeeCard"></div></details>
     <details class="card"><summary>Estimate from a formula</summary>
       <form id="estForm" class="est" autocomplete="off">
         <label>Sex<select id="eSex"><option value="m">Male</option><option value="f">Female</option><option value="tw">Trans woman (male to female)</option><option value="tm">Trans man (female to male)</option></select></label>
@@ -881,7 +896,7 @@ details.card[open]>summary{margin-bottom:12px}
   </div>
 
   <div class="subp" data-sub="meds" hidden>
-    <div class="card" id="remCard"><h3 class="ct">Water &amp; medication reminders <small id="remState"></small></h3>
+    <details class="card sec" data-sec="rem" id="remCard"><summary><span class="sct">Water &amp; medication reminders <small id="remState"></small></span><small class="ssum" data-ssum="rem"></small></summary>
       <div id="remPerm" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="primary" id="notifBtn" style="flex:1">Allow notifications</button><button type="button" class="ghostbtn" id="remTest" style="flex:1">Send a test</button></div>
       <p class="note" id="remBlocked" hidden>Notifications are blocked for Fuel. Turn them on in your phone’s Settings › Apps › Fuel › Notifications, then come back.</p>
       <label class="tog" style="margin-top:16px"><input type="checkbox" id="rsOn"> <b>Pin today’s summary in notifications</b></label>
@@ -903,10 +918,10 @@ details.card[open]>summary{margin-bottom:12px}
         <p class="note">Fuel sends them while it’s open or running in the background. Android may stop it after you swipe it away or after a while unused. Then reminders wait until you open Fuel again; some phones also wake it now and then. For reminders you must never miss, add them to your calendar too. Your calendar app alerts you even when Fuel is closed.</p>
         <button type="button" class="ghostbtn" id="rwIcs" style="width:100%">Add water reminders to calendar</button>
       </details>
-    </div>
+    </details>
     <div class="card"><h3 class="ct">Medications &amp; appointments</h3><div id="medList"></div></div>
-    <div class="card" id="injCard" hidden><h3 class="ct">Injection sites</h3><div id="injBody"></div></div>
-    <div class="card"><h3 class="ct">Lab results</h3><div id="labBody"></div>
+    <details class="card sec" data-sec="inj" data-open id="injCard" hidden><summary><span class="sct">Injection sites</span><small class="ssum" data-ssum="inj"></small></summary><div id="injBody"></div></details>
+    <details class="card sec" data-sec="labs"><summary><span class="sct">Lab results</span><small class="ssum" data-ssum="labs"></small></summary><div id="labBody"></div>
       <details style="margin-top:10px"><summary style="font-weight:700;color:var(--tom)">+ Add a result</summary>
       <form id="lbForm" class="form2" style="margin-top:10px">
         <label class="full">Test<select id="lbTest"></select></label>
@@ -918,8 +933,8 @@ details.card[open]>summary{margin-bottom:12px}
         <label>Date<input id="lbDate" type="date"></label>
         <label>Note<input id="lbNotes" maxlength="80" placeholder="e.g. 24 h after dose"></label>
         <button class="primary full">Save result</button>
-      </form></details></div>
-    <div class="card"><h3 class="ct">Report for your doctor</h3><p style="margin:0 0 10px;font-size:14px">A summary of your medications, doses logged, lab results, weight, measurements, body fat, food and activity, ready to save as a PDF or share.</p><button type="button" class="primary" id="repOpen" style="width:100%">Make a report</button></div>
+      </form></details></details>
+    <details class="card sec" data-sec="report"><summary><span class="sct">Report for your doctor</span><small class="ssum" data-ssum="report"></small></summary><p style="margin:0 0 10px;font-size:14px">A summary of your medications, doses logged, lab results, weight, measurements, body fat, food and activity, ready to save as a PDF or share.</p><button type="button" class="primary" id="repOpen" style="width:100%">Make a report</button></details>
     <details class="card" id="medAddCard"><summary id="medAddSum">Add medication or appointment</summary>
       <form id="medForm" class="form2" autocomplete="off">
         <label class="full">Name<input id="mdName" required maxlength="60" placeholder="e.g. Estradiol gel, Testosterone injection, Blood test"></label>
@@ -942,20 +957,20 @@ details.card[open]>summary{margin-bottom:12px}
   </div>
 
   <div class="subp" data-sub="settings" hidden>
-    <div class="card"><h3 class="ct">Look</h3><div class="looks" id="looks"><button type="button" class="look" data-look="ember" aria-pressed="false"><i style="background:linear-gradient(150deg,#ee5a3b,#c9361e)"></i><span><b style="font-family:Sora,sans-serif">Ember</b>Warm tomato, rounded</span></button><button type="button" class="look" data-look="midnight" aria-pressed="false"><i style="background:radial-gradient(120% 140% at 100% 0%,#4a35b8,#1d1745 45%,#0b0c10)"></i><span><b style="font-family:'Space Grotesk',sans-serif">Midnight</b>Dark, violet and lime</span></button><button type="button" class="look" data-look="ocean" aria-pressed="false"><i style="background:linear-gradient(160deg,#12939d,#08374a)"></i><span><b style="font-family:Fraunces,Georgia,serif">Ocean</b>Teal, soft, serif headings</span></button><button type="button" class="look" data-look="mono" aria-pressed="false"><i style="background:#ffd400"></i><span><b style="font-family:'IBM Plex Mono',monospace">Mono</b>Bold black and yellow</span></button><button type="button" class="look" data-look="trans" aria-pressed="false"><i style="background:linear-gradient(135deg,#a9e3fb,#fff 50%,#f9c6d1)"></i><span><b style="font-family:Sora,sans-serif">Trans pastel</b>Soft blue, pink and white</span></button><button type="button" class="look" data-look="sakura" aria-pressed="false"><i style="background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cg transform='translate(0 0) scale(1.05) rotate(0)' opacity='1'%3E%3Cg fill='%23f9c4d6'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3C/svg%3E&quot;) 78% 50%/40px no-repeat,linear-gradient(135deg,#fde2ec,#e6dcf8 60%,#cfe9fb)"></i><span><b style="font-family:Quicksand,sans-serif">Sakura</b>Cute pastel with cherry blossoms</span></button></div>
+    <details class="card sec" data-sec="look"><summary><span class="sct">Look</span><small class="ssum" data-ssum="look"></small></summary><div class="looks" id="looks"><button type="button" class="look" data-look="ember" aria-pressed="false"><i style="background:linear-gradient(150deg,#ee5a3b,#c9361e)"></i><span><b style="font-family:Sora,sans-serif">Ember</b>Warm tomato, rounded</span></button><button type="button" class="look" data-look="midnight" aria-pressed="false"><i style="background:radial-gradient(120% 140% at 100% 0%,#4a35b8,#1d1745 45%,#0b0c10)"></i><span><b style="font-family:'Space Grotesk',sans-serif">Midnight</b>Dark, violet and lime</span></button><button type="button" class="look" data-look="ocean" aria-pressed="false"><i style="background:linear-gradient(160deg,#12939d,#08374a)"></i><span><b style="font-family:Fraunces,Georgia,serif">Ocean</b>Teal, soft, serif headings</span></button><button type="button" class="look" data-look="mono" aria-pressed="false"><i style="background:#ffd400"></i><span><b style="font-family:'IBM Plex Mono',monospace">Mono</b>Bold black and yellow</span></button><button type="button" class="look" data-look="trans" aria-pressed="false"><i style="background:linear-gradient(135deg,#a9e3fb,#fff 50%,#f9c6d1)"></i><span><b style="font-family:Sora,sans-serif">Trans pastel</b>Soft blue, pink and white</span></button><button type="button" class="look" data-look="sakura" aria-pressed="false"><i style="background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-11 -11 22 22'%3E%3Cg transform='translate(0 0) scale(1.05) rotate(0)' opacity='1'%3E%3Cg fill='%23f9c4d6'%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(0)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(72)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(144)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(216)'/%3E%3Cpath d='M0 0 C-3.2 -2.2 -3.4 -7.2 0 -9.2 C0.9 -8.3 1.5 -8.2 2.3 -8.9 C4.2 -6.6 3 -2.2 0 0Z' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.7' fill='%23f48fb1'/%3E%3C/g%3E%3C/svg%3E&quot;) 78% 50%/40px no-repeat,linear-gradient(135deg,#fde2ec,#e6dcf8 60%,#cfe9fb)"></i><span><b style="font-family:Quicksand,sans-serif">Sakura</b>Cute pastel with cherry blossoms</span></button></div>
       <label style="display:block;margin-top:14px">Dark mode<select id="themeMode"><option value="auto">Follow my phone’s setting</option><option value="evening">Dark in the evening (8 pm – 7 am)</option><option value="dark">Always dark</option><option value="light">Always light</option></select></label>
       <label style="display:block;margin-top:14px">Moving effects (petals, branches, shimmer)<select id="fxMode"><option value="active">Only while I’m using the app (saves battery)</option><option value="always">Always moving</option><option value="off">Off, keep them still</option></select></label>
-      <p class="note">Moving effects make the screen redraw many times a second, which uses battery. By default they pause after 10 seconds without a tap or scroll, and start again when you touch the screen.</p></div>
-    <div class="card"><h3 class="ct">Reminders</h3>
+      <p class="note">Moving effects make the screen redraw many times a second, which uses battery. By default they pause after 10 seconds without a tap or scroll, and start again when you touch the screen.</p></details>
+    <details class="card sec" data-sec="nrem"><summary><span class="sct">Reminders</span><small class="ssum" data-ssum="nrem"></small></summary>
       <label style="display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" id="ngDaily" style="width:22px;height:22px;min-height:22px;accent-color:var(--tom)">Evening summary of my day</label>
       <div class="form2" style="margin-top:10px"><label>Summary time<input type="time" id="ngTime" value="20:00"></label>
       <label>Weekly weigh-in day<select id="ngWeigh"><option value="-1">Off</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></label></div>
       <div class="btnrow" style="margin-top:10px"><button type="button" class="ghostbtn" id="ngCal">Add daily check-in to calendar</button><button type="button" class="ghostbtn" id="ngCalW">Add weigh-in to calendar</button></div>
       <p class="note">The summary and weigh-in reminders show when you open the app (and as notifications while it's open, if allowed in Meds). For reminders when the app is closed, add them to your calendar.</p>
-    </div>
-    <div class="card"><h3 class="ct">App updates</h3><p id="verTxt" style="margin:0 0 10px;font-size:14px">App version: checking…</p><button type="button" class="ghostbtn" id="updCheck" style="width:100%">Check for updates</button><p class="note">The app checks for a new version each time you open it and shows an Update button when one is ready.</p></div>
-    <div class="card" id="bkCard">
-      <h3 class="ct">Backup <small id="bkStatus"></small></h3>
+    </details>
+    <details class="card sec" data-sec="upd"><summary><span class="sct">App updates</span><small class="ssum" data-ssum="upd"></small></summary><p id="verTxt" style="margin:0 0 10px;font-size:14px">App version: checking…</p><button type="button" class="ghostbtn" id="updCheck" style="width:100%">Check for updates</button><p class="note">The app checks for a new version each time you open it and shows an Update button when one is ready.</p></details>
+    <details class="card sec" data-sec="bk" id="bkCard">
+      <summary><span class="sct">Backup <small id="bkStatus"></small></span><small class="ssum" data-ssum="bk"></small></summary>
       <p style="margin:0 0 10px">Everything is stored only on this phone. Save a backup now and then, so you don't lose your data if you clear the browser or change phones.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="primary" id="bExport">Save backup file</button>
@@ -964,7 +979,7 @@ details.card[open]>summary{margin-bottom:12px}
       </div>
       <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="bPhotos" checked style="width:20px;min-height:20px;height:20px;accent-color:var(--tom)">Include progress photos</label>
       <div class="muted" id="bInfo" style="font-size:13px;margin-top:8px"></div>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -1323,7 +1338,7 @@ function render(){
     const a=document.querySelector(`nav a[data-tab=${t}]`);
     if(view.tab===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   }
-  $('#heroArea').hidden=!(view.tab==='today'&&SUBS.today!=='review'||view.tab==='goals');
+  $('#heroArea').hidden=!(view.tab==='today'&&SUBS.today==='log');
   if(view.tab==='recipes')setTimeout(()=>{try{SUBS.recipes==='plan'?renderPlan2():SUBS.recipes==='shop'?renderShop():renderRecipes2()}catch(e){}},0);
   $('#heroAct').hidden=view.tab!=='activity';
   $('#heroWeight').hidden=view.tab!=='weight';
@@ -1331,6 +1346,7 @@ function render(){
   renderToday(st);renderWeight(st);renderActivity();renderBody();
   renderWeek();renderMeas();renderPhotos();renderMeds();renderGymPR();renderGw();renderHome();renderNudgeForm();sOpts();showSubs();renderProgress();if(!$('#recipes').hidden)renderRecipes2();
   if(typeof sumSoon==='function')sumSoon();
+  try{uiRender()}catch(e){console.error(e)}
   if(view.tab==='today'&&SUBS.today==='review')renderReview();
   try{renderBk();if(localStorage.getItem('fuel.ciskip')!==today()||docs.get('ci_'+view.date))renderCI();else $('#ciCard').hidden=true}catch(e){}
 }
@@ -1366,7 +1382,6 @@ function renderToday(st){
 
   const days=Array.from({length:7},(_,i)=>addDays(view.date,i-6));
   const vals=days.map(kcalOn), mx=Math.max(st.goal*1.25,...vals);
-  $('#week').innerHTML=days.map((d,i)=>`<div class="wk${d===view.date?' cur':''}"><span>${parse(d).toLocaleDateString('en-GB',{weekday:'short'})}</span><div class="tr"><i class="${vals[i]>st.goal?'over':''}" style="width:${vals[i]/mx*100}%"></i><s style="left:${st.goal/mx*100}%"></s></div><span style="text-align:end">${vals[i]?fmt(vals[i]):'–'}</span></div>`).join('');
 }
 
 function renderWeight(st){
@@ -2106,7 +2121,7 @@ function showSubs(){
     n.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.sub===cur));if(b.dataset.sub===cur&&n.scrollWidth>n.clientWidth){const l=b.offsetLeft-n.offsetLeft;if(l<n.scrollLeft||l+b.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollLeft=l-16}});
     document.querySelectorAll(`#${t} .subp`).forEach(p=>p.hidden=p.dataset.sub!==cur)});
 }
-function goSub(t,s){SUBS[t]=s;if(t==='recipes')setTimeout(()=>{try{s==='plan'?renderPlan2():s==='shop'?renderShop():0}catch(e){}},0);if(t==='today'){$('#heroArea').hidden=s==='review';$('#dayNav').hidden=s==='review'}if(t==='today'&&s==='review')setTimeout(()=>{try{renderReview()}catch(e){}},0);try{localStorage.setItem('fuel.subs',JSON.stringify(SUBS))}catch(e){}showSubs();if(t==='weight')setTimeout(()=>{try{renderProgress()}catch(e){}},0)}
+function goSub(t,s){SUBS[t]=s;if(t==='recipes')setTimeout(()=>{try{s==='plan'?renderPlan2():s==='shop'?renderShop():0}catch(e){}},0);if(t==='today'){$('#heroArea').hidden=s!=='log';$('#dayNav').hidden=s==='review'}if(t==='today'&&s==='review')setTimeout(()=>{try{renderReview()}catch(e){}},0);try{localStorage.setItem('fuel.subs',JSON.stringify(SUBS))}catch(e){}showSubs();if(t==='weight')setTimeout(()=>{try{renderProgress()}catch(e){}},0)}
 document.addEventListener('click',e=>{const b=e.target.closest('.subnav button');if(!b)return;goSub(b.closest('.subnav').dataset.for,b.dataset.sub);if(SUBS.weight==='wt')draw();window.scrollTo({top:0})});
 
 /* ---------- shared: show a found label (from OCR or barcode) ---------- */
@@ -2851,6 +2866,7 @@ let ciDraft=null;
 function renderCI(){
   const el=$('#ciCard');if(!el)return;const d=docs.get('ci_'+view.date);
   if(view.date!==today()&&!d){el.hidden=true;return}el.hidden=false;
+  if(!d&&!ciDraft&&!ciOpen){el.innerHTML=`<div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">☀️</span><div style="flex:1"><b style="font-size:15px">Morning check-in</b><div class="muted" style="font-size:13px">10 seconds</div></div><button type="button" class="primary" id="ciStart" style="flex:none;min-height:40px">Check in</button><button type="button" class="linkbtn" id="ciSkip" style="flex:none">Not now</button></div>`;return}
   if(d&&!ciDraft){el.innerHTML=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:15px">Check-in</b><span class="cich">😴 ${w1(d.sleep)} h${d.sq?' · '+'★'.repeat(d.sq):''}</span>${CI.map(([k,n,em])=>d[k]?`<span class="cich">${n} ${em[d[k]-1]}</span>`:'').join('')}<button type="button" class="linkbtn" id="ciEdit" style="margin-left:auto">Edit</button></div>`;return}
   const v=ciDraft||{sleep:d?d.sleep:7.5,sq:d?d.sq:0,energy:d?d.energy:0,mood:d?d.mood:0,hunger:d?d.hunger:0};ciDraft=v;
   el.innerHTML=`<h3 class="ct">Morning check-in <small>10 seconds</small></h3>
@@ -3313,6 +3329,57 @@ document.addEventListener('input',e=>{if(e.target.id==='phSl'){const v=e.target.
 document.addEventListener('change',e=>{if(e.target.id==='phA'||e.target.id==='phB'){phPick[$('#phCmpPose').value+e.target.id]=e.target.value;renderPhotos()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-phmode]');if(b){phMode=b.dataset.phmode;try{localStorage.setItem('fuel.phmode',phMode)}catch(_){}renderPhotos()}});
 
+/* ---------- v42: collapsible sections, summaries and charts ---------- */
+const secState=()=>{try{return JSON.parse(localStorage.getItem('fuel.sec')||'{}')}catch(e){return{}}};
+function secInit(){const st=secState();document.querySelectorAll('details.sec').forEach(d=>{const k=d.dataset.sec;d.open=k in st?!!st[k]:d.hasAttribute('data-open');
+  d.addEventListener('toggle',()=>{const s2=secState();s2[k]=d.open?1:0;try{localStorage.setItem('fuel.sec',JSON.stringify(s2))}catch(e){}})})}
+const ssum=(k,t)=>{const e=document.querySelector(`[data-ssum="${k}"]`);if(e)e.textContent=t||''};
+/* simple SVG charts that follow the theme colours */
+function barSvg(vals,labels,o={}){const W=320,H=150,pb=22,pt=16,n=vals.length,mx=Math.max(o.goal?o.goal*1.2:0,...vals,1),bw=W/n*.62,sp=W/n;
+  const y=v=>H-pb-(v/mx)*(H-pb-pt);let g='';
+  vals.forEach((v,i)=>{const x=i*sp+(sp-bw)/2,over=o.goal&&o.over!==false&&v>o.goal*1.05,cls=v?over?'cb over':o.goal&&v>=o.goal*(o.lowOk||.85)?'cb ok':'cb':'cb none';
+    g+=`<rect class="${cls}${o.cur===i?' cur':''}" x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,H-pb-y(v)).toFixed(1)}" rx="4"/>`;
+    if(v)g+=`<text class="cv" x="${(x+bw/2).toFixed(1)}" y="${(y(v)-4).toFixed(1)}" text-anchor="middle">${o.fmt?o.fmt(v):Math.round(v)}</text>`;
+    g+=`<text class="cl${o.cur===i?' cur':''}" x="${(x+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle">${labels[i]}</text>`});
+  if(o.goal)g+=`<line class="cg" x1="0" x2="${W}" y1="${y(o.goal).toFixed(1)}" y2="${y(o.goal).toFixed(1)}"/>`;
+  return`<svg class="chartsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'Chart')}">${g}</svg>`}
+function lineSvg2(pts,o={}){if(pts.length<2)return`<p class="empty" style="margin:0">${esc(o.empty||'Not enough data yet.')}</p>`;
+  const W=320,H=140,pl=34,pb=20,pt=12,xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),lo=Math.min(...ys),hi=Math.max(...ys),pad=Math.max(.5,(hi-lo)*.15),a=lo-pad,b=hi+pad;
+  const X=x=>pl+(x-x0)/Math.max(1,x1-x0)*(W-pl-6),Y=v=>pt+(b-v)/(b-a)*(H-pt-pb);
+  const d=pts.map((p,i)=>`${i?'L':'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' ');
+  const tick=[a+(b-a)*.15,(a+b)/2,b-(b-a)*.15].map(v=>`<line class="cgr" x1="${pl}" x2="${W}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="cl" x="${pl-4}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end">${w1(v)}</text>`).join('');
+  const fmtD=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  return`<svg class="chartsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'Trend')}">${tick}<path class="cline" d="${d}"/>${pts.map(p=>`<circle class="cdot" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3"/>`).join('')}<text class="cl" x="${pl}" y="${H-4}">${fmtD(x0)}</text><text class="cl" x="${W-2}" y="${H-4}" text-anchor="end">${fmtD(x1)}</text></svg>`}
+const protOn=d=>foodsOn(d).reduce((s,[,f])=>s+(+f.protein||0),0);
+const wdShort=d=>parse(d).toLocaleDateString('en-GB',{weekday:'narrow'});
+function uiRender(){const st=S(),days=Array.from({length:7},(_,i)=>addDays(view.date,i-6)),kc=days.map(kcalOn),pr=days.map(protOn),logged=kc.filter(v=>v>0);
+  const avg=logged.length?Math.round(logged.reduce((a,b)=>a+b,0)/logged.length):0,ok=kc.filter(v=>v>0&&v<=st.goal*1.05&&v>=st.goal*.8).length;
+  const kcSvg=barSvg(kc,days.map(wdShort),{goal:st.goal,cur:6,label:'Calories per day, last 7 days',fmt:v=>v>=1000?w1(v/1000)+'k':Math.round(v)})+`<div class="clegend"><span><i class="ok"></i>on target</span><span><i class="over"></i>over</span><span><i></i>under</span><span><i class="gl"></i>goal</span></div>`;
+  if($('#tdChart'))$('#tdChart').innerHTML=kcSvg+`<div class="minirow"><span>🥩 Protein goal met <b>${pr.filter(v=>st.protein&&v>=st.protein*.9).length}/7</b> days</span><span>💧 Water goal <b>${days.filter(d=>((docs.get('h_'+d)||{}).n||0)>=(st.water||8)).length}/7</b></span></div>`;
+  ssum('tdchart',logged.length?`avg ${fmt(avg)} kcal · ${ok}/7 on target`:'');
+  if($('#week'))$('#week').innerHTML=kcSvg;ssum('wkcal',logged.length?`avg ${fmt(avg)} kcal`:'');
+  if($('#wkProt'))$('#wkProt').innerHTML=barSvg(pr,days.map(wdShort),{goal:st.protein||0,cur:6,over:false,lowOk:.9,label:'Protein per day',fmt:v=>Math.round(v)+''});
+  const pl=pr.filter(v=>v>0);ssum('wkprot',pl.length?`avg ${Math.round(pl.reduce((a,b)=>a+b,0)/pl.length)} g${st.protein?' · goal '+st.protein+' g':''}`:'');
+  const since=addDays(today(),-30),ws=all('weight').map(([,w])=>w).filter(w=>w.date>=since).sort((a,b)=>a.date<b.date?-1:1);
+  if($('#wkWt'))$('#wkWt').innerHTML=lineSvg2(ws.map(w=>[parse(w.date).getTime(),conv(w.kg)]),{label:'Weight, last 30 days',empty:'Log at least two weigh-ins to see a trend.'});
+  ssum('wkwt',ws.length?`${w1(conv(ws[ws.length-1].kg))} ${st.unit}${ws.length>1?` · ${sgn(conv(ws[ws.length-1].kg)-conv(ws[0].kg))} ${st.unit}`:''}`:'');
+  const eat=foodsOn(view.date).reduce((s,[,f])=>s+(+f.kcal||0),0);if($('#eatSum'))$('#eatSum').textContent=eat?`${fmt(eat)} kcal`:'';
+  ssum('rate','Check before you buy');
+  ssum('goals',`${fmt(st.goal)} kcal${st.protein?` · ${st.protein} g protein`:''}`);
+  const R=RD();ssum('rem',[R.sum&&'summary',R.water.on&&'water',R.meds!==false&&'meds',R.log&&R.log.on&&'log food'].filter(Boolean).join(' · ')||'off');
+  ssum('labs',(()=>{const n=all('lab').length;return n?`${n} result${n===1?'':'s'}`:''})());
+  ssum('apb',(()=>{const n=document.querySelectorAll('#aPB li').length;return n?`${n}`:''})());
+  ssum('agym',(()=>{const n=document.querySelectorAll('#gymPR li').length;return n?`${n} lifts`:''})());
+  ssum('aov',(()=>{const n=document.querySelectorAll('#ovList li').length;return n?`${n}`:''})());
+  ssum('look',(()=>{const b=document.querySelector('#looks .look[aria-pressed=true] b');return b?b.textContent:''})());
+  ssum('upd',($('#verTxt')||{}).textContent?.replace('App version: ','')||'');
+  for(const k of['tdee','wktdee']){const t=(document.querySelector(`[data-sec="${k}"]`)||{}).textContent||'',m=t.match(/([\d,]{3,6})\s*kcal/);ssum(k,m?`about ${m[1]} kcal a day`:'still learning')}
+}
+let ciOpen=false;
+document.addEventListener('click',e=>{if(e.target.closest('#ciStart')){ciOpen=true;renderCI()}});
+secInit();
+{const d=$('#rfDet');if(d){try{d.open=localStorage.getItem('fuel.rfdet')==='1'}catch(e){}d.addEventListener('toggle',()=>{try{localStorage.setItem('fuel.rfdet',d.open?'1':'0')}catch(e){}})}}
+
 /* ---------- anatomical body figures (lib/body.json) ---------- */
 let BODY=null,bodyLoading=null;
 function loadBody(){if(BODY)return Promise.resolve(BODY);return bodyLoading||(bodyLoading=fetch('lib/body.json').then(r=>r.json()).then(j=>BODY=j))}
@@ -3528,6 +3595,7 @@ function renderRecipes2(){
   chipRow('#rfTime',[[0,'Any time'],[10,'≤ 10 min'],[20,'≤ 20 min'],[40,'≤ 40 min']],rf.time,'time');
   chipRow('#rfDiff',[['any','Any level'],['Easy','Easy'],['Medium','Medium']],rf.diff,'diff');
   $('#rfMore').innerHTML=[['filling','Very filling'],['saved','★ Saved'],['cooked','🍳 Cook again']].map(([k,l])=>`<button type="button" class="chip" data-rft="${k}" aria-pressed="${rf[k]}">${l}</button>`).join('')+Object.entries(TAGN).map(([k,l])=>`<button type="button" class="chip" data-rftag="${k}" aria-pressed="${rf.tag===k}">${l}</button>`).join('');
+  {const n=[rf.diet!=='any',!!rf.time,rf.diff!=='any',rf.filling,rf.saved,rf.cooked,!!rf.tag,rf.sort!=='rec'].filter(Boolean).length;$('#rfActive').textContent=n?`${n} active`:''}
   const q=rf.q.toLowerCase().trim(),fav=new Set(rFavs());
   let L=RECS.filter(r=>recMatch(r,rf));
   const S2={rec:(a,b)=>recScore(b)-recScore(a),fill:(a,b)=>b.sat-a.sat,prot:(a,b)=>b.per.p-a.per.p,kcal:(a,b)=>a.per.kcal-b.per.kcal,time:(a,b)=>a.t-b.t}[rf.sort];
