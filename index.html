@@ -47,6 +47,61 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.ck svg,.ckmini svg{width:100%;height:100%;display:block}
+.ck *,.ckmini *{transform-box:fill-box}.ck .k-hand,.ckmini .k-hand{transform-box:view-box;transform-origin:80px 56px}
+.k-spoon{transform-origin:0% 100%;animation:kStir 1.4s ease-in-out infinite}@keyframes kStir{0%,100%{transform:translateX(-22px) rotate(-8deg)}50%{transform:translateX(22px) rotate(8deg)}}
+.k-wh{transform-origin:0% 100%;animation:kWh .35s ease-in-out infinite alternate}@keyframes kWh{from{transform:translateX(-14px) rotate(-6deg)}to{transform:translateX(14px) rotate(6deg)}}
+.k-knife{transform-origin:100% 50%;animation:kChop .7s ease-in infinite}@keyframes kChop{0%,100%{transform:translate(0,-8px) rotate(-6deg)}45%,60%{transform:translate(0,18px) rotate(0)}}
+.k-slice .k-knife{animation:kSlice 1s ease-in-out infinite}@keyframes kSlice{0%,100%{transform:translate(0,-6px)}50%{transform:translate(-10px,20px)}}
+.k-pc{animation:kPc 2.1s linear infinite}@keyframes kPc{0%{opacity:0;transform:translateX(40px)}15%,100%{opacity:1;transform:none}}
+.k-food{animation:kGr .6s ease-in-out infinite alternate}@keyframes kGr{from{transform:translateY(0)}to{transform:translateY(36px)}}
+.k-shred{animation:kFall 1.2s linear infinite}@keyframes kFall{0%{transform:translateY(-14px);opacity:0}20%{opacity:1}100%{transform:translateY(4px);opacity:1}}
+.k-vortex{transform-origin:50% 50%;animation:kSpin .5s linear infinite}@keyframes kSpin{to{transform:scaleX(-1)}}
+.k-blend{animation:kShake .12s linear infinite alternate}@keyframes kShake{from{transform:translateX(-1px)}to{transform:translateX(1px)}}
+.k-masher{animation:kMash .8s ease-in-out infinite}@keyframes kMash{0%,100%{transform:translateY(-10px)}50%{transform:translateY(10px)}}
+.k-steam{animation:kSteam 1.6s ease-out infinite;opacity:0}@keyframes kSteam{0%{transform:translateY(8px);opacity:0}30%{opacity:.9}100%{transform:translateY(-14px);opacity:0}}
+.k-bub{animation:kBub 1.1s ease-in infinite}@keyframes kBub{0%{transform:translateY(0) scale(.4);opacity:0}30%{opacity:.9}100%{transform:translateY(-34px) scale(1);opacity:0}}
+.k-flame{transform-origin:50% 100%;animation:kFlame .25s ease-in-out infinite alternate}@keyframes kFlame{from{transform:scaleY(.8)}to{transform:scaleY(1.15)}}
+.k-low{animation-duration:.5s}
+.k-lid{animation:kLid 1.2s ease-in-out infinite}@keyframes kLid{0%,80%,100%{transform:none}88%{transform:translateY(-4px) rotate(-2deg)}}
+.k-sz{animation:kSz .6s ease-out infinite}@keyframes kSz{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-16px);opacity:0}}
+.k-spat{transform-origin:100% 0%;animation:kSpat 1.2s ease-in-out infinite}@keyframes kSpat{0%,100%{transform:translateX(0)}50%{transform:translateX(-26px)}}
+.k-cake{transform-origin:50% 50%;animation:kFlip 1.8s ease-in-out infinite}@keyframes kFlip{0%,15%,100%{transform:none}50%{transform:translateY(-48px) rotateX(180deg)}85%{transform:none}}
+.k-flap{transform-origin:50% 100%;animation:kFold 2.4s ease-in-out infinite}@keyframes kFold{0%,20%{transform:none}55%,80%{transform:scaleY(-1)}100%{transform:none}}
+.k-glow{animation:kGlow 1.6s ease-in-out infinite alternate;opacity:.2}@keyframes kGlow{to{opacity:.55}}
+.k-heat{animation:kSteam 1.4s ease-out infinite;opacity:0}
+.k-bread{animation:kToast 2.4s ease-in-out infinite}@keyframes kToast{0%,55%{transform:translateY(26px)}65%{transform:translateY(-8px)}75%,100%{transform:none}}
+.k-flake{transform-origin:50% 50%;animation:kRot 4s linear infinite}@keyframes kRot{to{transform:rotate(360deg)}}
+.k-frz .k-flake{animation-duration:2.5s}
+.k-hand{animation:kRot 3s linear infinite}
+.k-drop{animation:kDrop .8s linear infinite}@keyframes kDrop{0%{transform:translateY(0);opacity:1}100%{transform:translateY(30px);opacity:0}}
+.k-jig{animation:kShake .25s linear infinite alternate}
+.k-shaker{transform-origin:50% 0%;animation:kShk .5s ease-in-out infinite alternate}@keyframes kShk{from{transform:rotate(160deg) translateY(-6px)}to{transform:rotate(180deg) translateY(4px)}}
+.k-season .k-shaker{transform-origin:50% 50%}
+.k-grain{animation:kFall2 .9s linear infinite}@keyframes kFall2{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(24px);opacity:0}}
+.k-bottle{animation:kBob 1.2s ease-in-out infinite alternate}@keyframes kBob{to{transform:translateY(-4px)}}
+.k-stream{stroke-dasharray:6 5;animation:kDash .5s linear infinite}@keyframes kDash{to{stroke-dashoffset:-11}}
+.k-knife2{animation:kSpr 1.4s ease-in-out infinite}@keyframes kSpr{0%,100%{transform:translateX(-8px)}50%{transform:translateX(30px)}}
+.k-layer{transform-origin:0% 50%;animation:kLay 2.8s ease-in-out infinite}@keyframes kLay{0%{transform:scaleX(.1)}50%,100%{transform:scaleX(1)}}
+.k-log{animation:kRoll 2.6s ease-in-out infinite}@keyframes kRoll{0%{transform:translateX(0) rotate(0)}70%,100%{transform:translateX(86px) rotate(360deg)}}
+.k-sheet{transform-origin:100% 50%;animation:kSh 2.6s ease-in-out infinite}@keyframes kSh{0%{transform:scaleX(1)}70%,100%{transform:scaleX(.1)}}
+.k-in>*{animation:kIn 2.4s ease-out infinite}.k-in>*:nth-child(2){animation-delay:.3s}.k-in>*:nth-child(3){animation-delay:.6s}@keyframes kIn{0%{transform:translateY(-40px);opacity:0}25%,85%{transform:none;opacity:1}100%{opacity:0}}
+.k-fl{transform-origin:0% 100%;animation:kFl 1s ease-in-out infinite alternate}.k-fr{transform-origin:100% 100%;animation:kFr 1s ease-in-out infinite alternate}@keyframes kFl{to{transform:translateX(-14px)}}@keyframes kFr{to{transform:translateX(14px)}}
+.k-corn{animation:kPop 1.4s ease-out infinite}@keyframes kPop{0%{transform:translateY(6px) scale(.4)}40%{transform:translateY(-34px) scale(1)}70%,100%{transform:translateY(-4px) scale(1)}}
+.k-blk{animation:kBlk .9s ease-in-out infinite alternate}@keyframes kBlk{to{transform:scale(.92)}}
+.k-bit{animation:kFall3 1.1s linear infinite}@keyframes kFall3{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(26px)}}
+:root.fxrest .ck *,:root.fxrest .ckmini *{animation-play-state:running!important}
+.ckmini{width:54px;height:38px;flex:none;border-radius:10px;background:var(--soft);padding:2px}
+.gsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}.gsteps li{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:10px}
+.gsteps b{display:block;font-size:15px}.gsteps p{margin:2px 0 0;font-size:14px}.gsteps .gtip{font-size:13px;color:var(--mute);margin-top:4px}.gtime{display:inline-block;font-size:12px;font-weight:700;background:var(--card);border-radius:8px;padding:1px 7px;margin-left:6px;color:var(--tom)}
+.cklist{list-style:none;margin:0;padding:0;display:grid;gap:4px}.cklist label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:15px}.cklist input{width:20px;height:20px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--tom)}.cklist input:checked+span{text-decoration:line-through;opacity:.55}
+#ckOv .ckbody{flex:1;min-height:0;overflow:auto;padding:14px 16px}#ckOv[hidden]{display:none!important}
+#ckOv .ck{background:var(--soft);border-radius:18px;height:min(34vh,240px);padding:8px;margin-bottom:12px}
+#ckOv .ckdots{display:flex;gap:4px;padding:0 16px 8px}#ckOv .ckdots i{flex:1;height:4px;border-radius:2px;background:var(--line)}#ckOv .ckdots i.on{background:var(--tom)}
+#ckOv h2{margin:0 0 6px;font-size:22px}#ckOv .cktext{font-size:18px;line-height:1.45;margin:0}#ckOv .cktip{margin-top:12px;background:var(--soft);border-left:4px solid var(--sun);border-radius:10px;padding:8px 12px;font-size:15px}
+.cktimer{display:flex;align-items:center;gap:10px;margin-top:14px}.cktimer button{flex:1}
+#ckTimers{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px}#ckTimers:empty{display:none}#ckTimers button{font-size:13px;padding:6px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-variant-numeric:tabular-nums}#ckTimers button.done{background:var(--tom);color:#fff;animation:kBlink .6s steps(2) infinite}@keyframes kBlink{50%{opacity:.6}}
+.cknav{display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}.cknav button{flex:1}
 .bfig .bout{fill:var(--soft);stroke:var(--mute);stroke-width:1.4;vector-effect:non-scaling-stroke}.bfig .bmus{fill:color-mix(in srgb,var(--mute) 10%,var(--soft));stroke:color-mix(in srgb,var(--mute) 45%,var(--soft));stroke-width:.7;vector-effect:non-scaling-stroke}.bfig .bhead{fill:var(--soft);stroke:var(--mute);stroke-width:.8;vector-effect:non-scaling-stroke}.bfig .bhair{fill:color-mix(in srgb,var(--mute) 70%,var(--ink))}.bfig{pointer-events:none}.bfig g[data-site],.bfig g[data-ms],.bfig g[data-injs]{pointer-events:auto;cursor:pointer}
 .site circle{fill:var(--card);stroke:var(--sun)}.site text{fill:var(--ink);font-weight:700}.site.on circle{fill:var(--tom);stroke:var(--tom)}.site.on text{fill:#fff}
 .cpulse{fill:none;stroke:var(--tom);animation:cpulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes cpulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
@@ -56,15 +111,16 @@
 .calbox{margin:10px 0 4px}.calani{width:100%;height:auto;display:block;border-radius:14px}
 .calani .ca-lbl{font-size:10px;font-weight:600;fill:#8a6a5a}
 .calani .ca-fold{transform-box:fill-box;transform-origin:50% 100%;animation:caFold 6s ease-in-out infinite}
-.calani .ca-thumb{animation:caThumb 6s ease-in-out infinite}.calani .ca-hand{animation:caIdx 6s ease-in-out infinite}
+.calani .ca-hand2{animation:caHand2 6s ease-in-out infinite}.calani .ca-th{transform-box:view-box;transform-origin:112px 22px;animation:caTh 6s ease-in-out infinite}.calani .ca-ix{transform-box:view-box;transform-origin:150px 16px;animation:caIx 6s ease-in-out infinite}
 .calani .ca-cal{animation:caCal 6s ease-in-out infinite}
 .calani .ca-armL{transform-origin:254px 57px;animation:caArmL 6s ease-in-out infinite}.calani .ca-armR{transform-origin:264px 69px;animation:caArmR 6s ease-in-out infinite}
 .calani .ca-needle{transform-origin:272px 40px;animation:caNeedle 6s ease-in-out infinite}.calani .ca-lever{transform-origin:250px 84px;animation:caLever 6s ease-in-out infinite}
 .calani .ca-read{animation:caRead 6s ease-in-out infinite}.calani .ca-1cm{animation:ca1cm 6s ease-in-out infinite}
 .calani .ca-cap text{opacity:0;animation:6s linear infinite}.calani .ca-cap .c1{animation-name:caC1}.calani .ca-cap .c2{animation-name:caC2}.calani .ca-cap .c3{animation-name:caC3}.calani .ca-cap .c4{animation-name:caC4}
 @keyframes caFold{0%,12%{transform:scaleY(.06)}25%,86%{transform:scaleY(1)}97%,100%{transform:scaleY(.06)}}
-@keyframes caThumb{0%,6%{transform:translate(-22px,62px)}13%{transform:translate(-14px,66px)}25%,86%{transform:none}97%,100%{transform:translate(-22px,62px)}}
-@keyframes caIdx{0%,6%{transform:translate(24px,62px)}13%{transform:translate(16px,66px)}25%,86%{transform:none}97%,100%{transform:translate(24px,62px)}}
+@keyframes caHand2{0%,4%{transform:translate(-10px,58px);opacity:0}8%{opacity:1;transform:translate(0,58px)}14%{transform:translate(0,58px)}25%,86%{transform:none}96%{transform:translate(0,58px);opacity:1}100%{transform:translate(-10px,58px);opacity:0}}
+@keyframes caTh{0%,8%{transform:rotate(16deg)}14%,88%{transform:none}96%,100%{transform:rotate(16deg)}}
+@keyframes caIx{0%,8%{transform:rotate(-14deg)}14%,88%{transform:none}96%,100%{transform:rotate(-14deg)}}
 @keyframes caCal{0%,26%{transform:translate(120px,-30px);opacity:0}30%{opacity:1}42%,80%{transform:none;opacity:1}90%,100%{transform:translate(120px,-30px);opacity:0}}
 @keyframes caArmL{0%,42%{transform:rotate(-7deg)}50%,77%{transform:rotate(0)}83%,100%{transform:rotate(-7deg)}}
 @keyframes caArmR{0%,42%{transform:rotate(6deg)}50%,77%{transform:rotate(0)}83%,100%{transform:rotate(6deg)}}
@@ -1111,12 +1167,19 @@ nav a[aria-current=page]{color:var(--tom)}
     <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="ghostbtn" id="rcpStar" style="flex:1">☆ Save</button><button type="button" class="ghostbtn" id="rcpSave" style="flex:1">Add to My meals</button><button type="button" class="ghostbtn" id="rcpPlan" style="flex:1">Add to plan</button></div>
   </div>
 </div>
+<div class="over" id="ckOv" hidden style="display:flex;flex-direction:column">
+  <div class="ohead"><b id="ckTitle">Cooking</b><button type="button" id="ckClose">Close</button></div>
+  <div class="ckdots" id="ckDots" style="padding-top:10px"></div><div id="ckTimers"></div>
+  <div class="ckbody" id="ckBody" aria-live="polite"></div>
+  <div class="cknav"><button type="button" class="ghostbtn" id="ckPrev">Back</button><button type="button" class="primary" id="ckNext">Next</button></div>
+</div>
 <div class="rest" id="sRest" hidden role="timer"><span style="font-size:14px">Rest</span><b id="sRestT">1:30</b><button type="button" id="sRestAdd">+15 s</button><button type="button" id="sRestSkip">Skip</button></div>
 <div id="toast" hidden role="status"><span id="toastTxt"></span><button id="undo" type="button">Undo</button></div>
 
 <script src="lib/leaflet/leaflet.js"></script>
 <script src="lib/tesseract/tesseract.min.js"></script>
 <script src="exanim.js"></script>
+<script src="ckanim.js"></script>
 <script src="remind.js"></script>
 <script>
 {
@@ -3029,6 +3092,53 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
 });
 document.addEventListener('input',e=>{if(e.target.id==='repNotes'){clearTimeout(e.target._t);e.target._t=setTimeout(()=>{$('#repDoc').innerHTML=buildReport()},500)}});
 const REPCSS=`.repdoc{font:14px/1.5 system-ui,sans-serif;color:#222;max-width:760px;margin:0 auto;padding:8px}.repdoc h1{font-size:24px;margin:0}.repdoc h2{font-size:17px;margin:20px 0 6px;border-bottom:2px solid #ddd;padding-bottom:3px}.repdoc h3{font-size:15px;margin:10px 0 4px}.repdoc .rmeta,.repdoc .rnote{color:#666;font-size:12px}.repdoc .rt{border-collapse:collapse;width:100%;font-size:13px}.repdoc .rt td,.repdoc .rt th{border-bottom:1px solid #e5e5e5;padding:5px 6px;text-align:left;vertical-align:top}.repdoc .rt th{background:#f5f5f5}.repdoc .lsvg{width:100%;max-width:520px;height:auto;display:block}.repdoc .lband{fill:#2fb34422}.repdoc .lgrid{stroke:#e5e5e5}.repdoc .ltx{font-size:10px;fill:#777}.repdoc .lmark{stroke:#999;stroke-dasharray:3 3}.repdoc .lline{fill:none;stroke:#c0392b;stroke-width:2}.repdoc .ldot{fill:#c0392b}.repdoc .ldot.out{fill:#e67e22}.repdoc .rlab{break-inside:avoid}`;
+/* ---------- guided cooking mode ---------- */
+const fmtMin=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+Math.round(m%60)+' min':''}`:m<1?`${Math.round(m*60)} s`:`${Math.round(m)} min`;
+const ckmss=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+function guideHtml(r){const G=r.gd;if(!G)return`<ol class="rsteps">${r.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+  return`${G.eq.length?`<p class="note" style="margin:0 0 8px"><b>You’ll need:</b> ${esc(G.eq.join(' · '))}</p>`:''}
+  <ol class="gsteps">${G.steps.map((s,i)=>`<li><div class="ckmini">${CKANI(s[0])}</div><div><b>${i+1}. ${esc(s[1])}${s[3]?`<span class="gtime">⏱ ${fmtMin(s[3])}</span>`:''}</b><p>${esc(s[2])}</p>${s[4]?`<div class="gtip">💡 ${esc(s[4])}</div>`:''}</div></li>`).join('')}</ol>`}
+let ck=null,ckTick=0,ckWake=null;const ckTimers=[];
+function ckOpen(r){if(!r||!r.gd)return;ck={r,i:-1,done:{}};$('#ckTitle').textContent=r.n;$('#ckOv').hidden=false;ckDraw();
+  try{if('wakeLock'in navigator)navigator.wakeLock.request('screen').then(w=>ckWake=w).catch(()=>{})}catch(e){}unlockAudio()}
+function ckClose(){$('#ckOv').hidden=true;try{ckWake&&ckWake.release()}catch(e){}ckWake=null;if(!ckTimers.some(t=>!t.fired)){ckTimers.length=0;clearInterval(ckTick);ckTick=0}}
+function ckDraw(){const{r,i}=ck,G=r.gd,n=G.steps.length;
+  $('#ckDots').innerHTML=`<i class="on"></i>`+G.steps.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
+  let h='';
+  if(i<0){h=`<h2>Before you start</h2><p class="muted" style="margin:0 0 10px">${r.t} min · makes ${r.sv} serving${r.sv===1?'':'s'} · ${n} steps. Tick things off as you go.</p>
+    <h3 class="ct">Ingredients</h3><ul class="cklist">${r.ing.map((x,k)=>`<li><label><input type="checkbox" data-ckt="i${k}" ${ck.done['i'+k]?'checked':''}><span>${esc(x[0])}</span></label></li>`).join('')}</ul>
+    ${G.eq.length?`<h3 class="ct" style="margin-top:14px">Equipment</h3><ul class="cklist">${G.eq.map((x,k)=>`<li><label><input type="checkbox" data-ckt="e${k}" ${ck.done['e'+k]?'checked':''}><span>${esc(x)}</span></label></li>`).join('')}</ul>`:''}
+    ${G.prep.length?`<h3 class="ct" style="margin-top:14px">Get ready</h3><ul class="cklist">${G.prep.map((x,k)=>`<li><label><input type="checkbox" data-ckt="p${k}" ${ck.done['p'+k]?'checked':''}><span>${esc(x)}</span></label></li>`).join('')}</ul>`:''}`}
+  else if(i>=n){h=`<div class="ck">${CKANI('serve')}</div><h2>Done! Enjoy 🎉</h2><p class="cktext">${fmt(r.per.kcal)} kcal and ${w1(r.per.p)} g protein per serving.</p>
+    <div class="cktimer"><button type="button" class="primary" id="ckLog">Log 1 serving to ${esc(MEALS.find(m=>m[0]===curMeal)[1].toLowerCase())}</button></div>`}
+  else{const s=G.steps[i],t=ckTimers.find(x=>x.step===i&&!x.fired);
+    h=`<div class="ck">${CKANI(s[0])}</div><div class="muted" style="font-size:13px;font-weight:700;letter-spacing:.04em">STEP ${i+1} OF ${n}</div><h2>${esc(s[1])}</h2><p class="cktext">${esc(s[2])}</p>${s[4]?`<div class="cktip">💡 ${esc(s[4])}</div>`:''}
+    ${s[3]?`<div class="cktimer"><button type="button" class="${t?'ghostbtn':'primary'}" id="ckStart">${t?'Timer running: '+ckmss((t.end-Date.now())/1000):'Start '+fmtMin(s[3])+' timer'}</button></div>`:''}`}
+  $('#ckBody').innerHTML=h;$('#ckBody').scrollTop=0;
+  $('#ckPrev').disabled=i<0;$('#ckNext').textContent=i<0?'Start cooking':i>=n?'Finish':i===n-1?'Done':'Next step';ckTimersDraw()}
+function ckTimersDraw(){const el=$('#ckTimers');if(!el)return;el.innerHTML=ckTimers.map((t,k)=>`<button type="button" data-ckti="${k}" class="${t.fired?'done':''}">${t.fired?'⏰ '+esc(t.name)+' done':'⏱ '+esc(t.name)+' '+ckmss((t.end-Date.now())/1000)}</button>`).join('');
+  const b=$('#ckStart');if(b&&ck){const t=ckTimers.find(x=>x.step===ck.i&&!x.fired);if(t)b.textContent='Timer running: '+ckmss((t.end-Date.now())/1000)}}
+function ckStartTimer(){const s=ck.r.gd.steps[ck.i];if(!s[3]||ckTimers.some(x=>x.step===ck.i&&!x.fired))return;
+  ckTimers.push({step:ck.i,name:s[1],recipe:ck.r.n,end:Date.now()+s[3]*60000,fired:false});
+  try{if('Notification'in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
+  if(!ckTick)ckTick=setInterval(ckTickF,1000);ckDraw()}
+function ckTickF(){const now=Date.now();for(const t of ckTimers)if(!t.fired&&now>=t.end){t.fired=true;beep();try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
+  showNudge('⏰ '+t.name+' timer done',t.recipe,()=>{if($('#ckOv').hidden&&ck)$('#ckOv').hidden=false})}
+  if(!ckTimers.length){clearInterval(ckTick);ckTick=0}ckTimersDraw()}
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('#rcpCook')&&rOpen){ckOpen(rOpen);return}
+  if(!ck)return;
+  if(t.closest('#ckClose')){ckClose();return}
+  if(t.closest('#ckPrev')){if(ck.i>=0){ck.i--;ckDraw()}return}
+  if(t.closest('#ckNext')){const n=ck.r.gd.steps.length;if(ck.i>=n){ckClose();return}ck.i++;ckDraw();return}
+  if(t.closest('#ckStart')){ckStartTimer();return}
+  if(t.closest('#ckLog')){const r=ck.r,p=r.per;logFood({name:`${r.n} (1 serving)`,kcal:p.kcal,protein:p.p,carbs:p.c,fat:p.f,fibre:p.fi,lib:r.ing.filter(i=>i[1]&&i[2]).map(i=>[i[1],Math.round(i[2]/r.sv*10)/10])},`Logged to ${MEALS.find(m=>m[0]===curMeal)[1].toLowerCase()}`);ckClose();$('#rcpOv').hidden=true;return}
+  const tb=t.closest('[data-ckti]');if(tb){const k=+tb.dataset.ckti,x=ckTimers[k];if(x.fired){ckTimers.splice(k,1);ckTimersDraw()}else{ck.i=x.step;ckDraw()}return}
+});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-ckt]');if(c&&ck)ck.done[c.dataset.ckt]=c.checked});
+{let sx=0,sy=0;const b=()=>$('#ckBody');document.addEventListener('touchstart',e=>{if(e.target.closest('#ckBody')){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+ document.addEventListener('touchend',e=>{if(!ck||!e.target.closest('#ckBody')||e.target.closest('label'))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const n=ck.r.gd.steps.length;if(dx<0&&ck.i<n){ck.i++;ckDraw()}else if(dx>0&&ck.i>=0){ck.i--;ckDraw()}}},{passive:true})}
+
 /* ---------- anatomical body figures (lib/body.json) ---------- */
 let BODY=null,bodyLoading=null;
 function loadBody(){if(BODY)return Promise.resolve(BODY);return bodyLoading||(bodyLoading=fetch('lib/body.json').then(r=>r.json()).then(j=>BODY=j))}
@@ -3084,11 +3194,11 @@ return`<svg viewBox="0 0 320 200" class="calani" role="img" aria-label="Animatio
 <rect y="156" width="320" height="20" fill="url(#caMus)"/><rect y="133" width="320" height="24" fill="#f4d67e"/>
 <g fill="#eac06a" opacity=".8"><ellipse cx="30" cy="145" rx="9" ry="5"/><ellipse cx="62" cy="147" rx="8" ry="5"/><ellipse cx="250" cy="144" rx="9" ry="5"/><ellipse cx="288" cy="147" rx="8" ry="5"/></g>
 <rect y="128" width="320" height="6" fill="#e5ad90"/>
-<text x="312" y="124" text-anchor="end" class="ca-lbl">skin</text><text x="312" y="150" text-anchor="end" class="ca-lbl">fat</text><text x="312" y="169" text-anchor="end" class="ca-lbl" fill="#fff">muscle (stays down)</text>
+<text x="312" y="124" text-anchor="end" class="ca-lbl">skin</text><text x="312" y="150" text-anchor="end" class="ca-lbl">fat</text><text x="312" y="169" text-anchor="end" class="ca-lbl" style="fill:#fff">muscle (stays down)</text>
 <g class="ca-cal"><g class="ca-armL"><path d="M252 52 L148 86 L141 87 L141 97 L149 96 L256 62Z" fill="url(#caMetal)" stroke="#6c737b" stroke-width=".8"/><rect x="135" y="85" width="9" height="14" rx="3" fill="#33383d"/></g></g>
-<g class="ca-hand"><path d="M54 -6 C86 8 120 4 150 16 C172 24 190 38 192 58 C193 66 186 70 181 64 C178 48 166 36 148 32 C132 29 116 30 100 34 Z" fill="url(#caHand)" stroke="#c98d6d"/><ellipse cx="185" cy="62" rx="5" ry="4" fill="#f8e5d8" stroke="#d9a487" stroke-width=".8"/></g>
+
 <g class="ca-fold"><path d="M92 131 C122 131 136 122 140 100 C143 74 146 46 160 46 C174 46 177 74 180 100 C184 122 198 131 228 131 Z" fill="url(#caFat)" stroke="#e5ad90" stroke-width="5" stroke-linejoin="round"/><path d="M160 52 V128" stroke="#e5ad90" stroke-width="2.5"/><path d="M151 58 C148 80 147 105 145 122" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/></g>
-<g class="ca-thumb"><path d="M20 30 C60 28 100 40 128 52 C136 55 140 60 138 66 C136 71 130 72 125 69 C102 58 70 52 30 58 Z" fill="url(#caHand)" stroke="#c98d6d"/><ellipse cx="133" cy="63" rx="5" ry="4" fill="#f8e5d8" stroke="#d9a487" stroke-width=".8" transform="rotate(25 133 63)"/></g>
+<g class="ca-hand2"><path d="M152 6 L186 10 L198 24 L192 34" stroke="#c98d6d" stroke-width="15.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M152 6 L186 10 L198 24 L192 34" stroke="url(#caHand)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M146 -4 L182 -2 L196 10 L192 20" stroke="#c98d6d" stroke-width="14.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M146 -4 L182 -2 L196 10 L192 20" stroke="url(#caHand)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M40 -30 L150 -14 C168 -10 170 14 156 24 L128 34 C116 38 104 30 96 22 L30 0Z" fill="url(#caHand)" stroke="#c98d6d" stroke-width="1.2"/><path d="M128 6 q8 -3 14 0" stroke="#c98d6d" stroke-width="1" fill="none" opacity=".7"/><g class="ca-th"><path d="M112 22 L128 44 L139 62" stroke="#c98d6d" stroke-width="16.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M112 22 L128 44 L139 62" stroke="url(#caHand)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="135" cy="60" rx="4" ry="5.5" transform="rotate(-30 135 60)" fill="#f8e5d8" stroke="#d9a487" stroke-width=".8"/><path d="M122 38 q5 -2 9 1" stroke="#c98d6d" stroke-width="1" fill="none"/></g><g class="ca-ix"><path d="M150 16 L176 26 L187 44 L181 62" stroke="#c98d6d" stroke-width="14.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M150 16 L176 26 L187 44 L181 62" stroke="url(#caHand)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="185" cy="58" rx="3.6" ry="5" transform="rotate(15 185 58)" fill="#f8e5d8" stroke="#d9a487" stroke-width=".8"/><path d="M172 22 q3 4 1 8 M185 40 q-4 2 -7 0" stroke="#c98d6d" stroke-width="1" fill="none"/></g></g>
 <g class="ca-1cm"><path d="M126 70 V92" stroke="#d2412c" stroke-width="1.6" stroke-dasharray="2.5 2"/><path d="M122 70 h8 M122 92 h8" stroke="#d2412c" stroke-width="1.6"/><text x="119" y="85" text-anchor="end" font-size="12" font-weight="700" fill="#b33a28">1 cm</text></g>
 <g class="ca-cal"><g class="ca-armR"><path d="M262 64 L190 88 L183 89 L183 99 L191 98 L266 74Z" fill="url(#caMetal)" stroke="#6c737b" stroke-width=".8"/><rect x="180" y="87" width="9" height="14" rx="3" fill="#33383d"/></g>
 <path d="M250 30 h40 a10 10 0 0 1 10 10 v34 a10 10 0 0 1 -10 10 h-40 a10 10 0 0 1 -10 -10 v-34 a10 10 0 0 1 10 -10z" fill="#2f3337"/>
@@ -3275,8 +3385,9 @@ function openRecipe(id){
     <details class="mdet" data-mdet="recipe"><summary>Full nutrition per serving: vitamins, minerals, sugars, fats</summary><div class="mbody"></div></details>
     <h3 class="ct" style="margin-top:16px">Ingredients <small>for ${r.sv} serving${r.sv===1?'':'s'}</small></h3>
     <ul class="list">${r.ing.map(i=>`<li><span class="nm">${esc(i[0])}</span></li>`).join('')}</ul>
-    <h3 class="ct" style="margin-top:16px">Method</h3>
-    <ol class="rsteps">${r.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <h3 class="ct" style="margin-top:16px;display:flex;align-items:center;gap:8px">Method <small>${r.gd?r.gd.steps.length+' steps':''}</small></h3>
+    ${r.gd?`<button type="button" class="primary" id="rcpCook" style="width:100%;margin:4px 0 12px">👩‍🍳 Start cooking mode</button>`:''}
+    ${guideHtml(r)}
     <p class="note">Nutrition is calculated per serving from USDA data for the listed ingredients. Salt, spices and water aren’t counted. Values are approximate.</p>`;
   $('#rcpStar').textContent=fav?'★ Saved':'☆ Save';
   $('#rcpQty').value=1;rcpMealChips();

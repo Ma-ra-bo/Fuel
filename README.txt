@@ -160,6 +160,10 @@ TIPS
 - Barcode lookups need internet, except for products you've scanned before.
 - Label reading: photograph only the nutrition table, close up, flat, in good
   light. Always check the numbers before tapping Add.
+- Cooking mode: open any recipe and tap "Start cooking mode". It walks you
+  through each step with an animation, tick-off ingredient list and timers
+  (with a beep and vibration). The screen stays on while you cook. Swipe left
+  or right to move between steps.
 - Reminders: Plan > Meds > Water & medication reminders. Tap "Allow
   notifications" once. Water reminders run every 1-3 hours between the times
   you pick and stop when you reach your goal. Medication reminders come at the
