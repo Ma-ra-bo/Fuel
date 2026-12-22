@@ -173,3 +173,5 @@ Map data (c) OpenStreetMap contributors. Barcode data from Open Food Facts (ODbL
 Food library: USDA FoodData Central (SR Legacy, public domain) via the TempoLife
 food dataset (tempolife.app), CC-BY-4.0.
 Uses Leaflet (BSD-2), Tesseract.js (Apache-2.0) and ZXing (Apache-2.0).
+Body figures from react-native-body-highlighter (c) 2022 ELABBASSI Hicham, MIT
+licence: https://github.com/HichamELBSI/react-native-body-highlighter

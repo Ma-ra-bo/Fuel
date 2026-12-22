@@ -47,6 +47,33 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.bfig .bout{fill:var(--soft);stroke:var(--mute);stroke-width:1.4;vector-effect:non-scaling-stroke}.bfig .bmus{fill:color-mix(in srgb,var(--mute) 10%,var(--soft));stroke:color-mix(in srgb,var(--mute) 45%,var(--soft));stroke-width:.7;vector-effect:non-scaling-stroke}.bfig .bhead{fill:var(--soft);stroke:var(--mute);stroke-width:.8;vector-effect:non-scaling-stroke}.bfig .bhair{fill:color-mix(in srgb,var(--mute) 70%,var(--ink))}.bfig{pointer-events:none}.bfig g[data-site],.bfig g[data-ms],.bfig g[data-injs]{pointer-events:auto;cursor:pointer}
+.site circle{fill:var(--card);stroke:var(--sun)}.site text{fill:var(--ink);font-weight:700}.site.on circle{fill:var(--tom);stroke:var(--tom)}.site.on text{fill:#fff}
+.cpulse{fill:none;stroke:var(--tom);animation:cpulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes cpulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.mtn circle{fill:var(--card);stroke:var(--sun)}.mtn text{fill:var(--ink);font-weight:700}.mt2.on .mtn circle{fill:var(--tom);stroke:var(--tom)}.mt2.on .mtn text{fill:#fff}
+.mt2.on .tape.front{animation:tdash2 1.2s linear infinite}@keyframes tdash2{to{stroke-dashoffset:-60}}
+.fdir{font-weight:600;font-size:12px;color:var(--tom);margin-left:4px;white-space:nowrap}
+.calbox{margin:10px 0 4px}.calani{width:100%;height:auto;display:block;border-radius:14px}
+.calani .ca-lbl{font-size:10px;font-weight:600;fill:#8a6a5a}
+.calani .ca-fold{transform-box:fill-box;transform-origin:50% 100%;animation:caFold 6s ease-in-out infinite}
+.calani .ca-thumb{animation:caThumb 6s ease-in-out infinite}.calani .ca-hand{animation:caIdx 6s ease-in-out infinite}
+.calani .ca-cal{animation:caCal 6s ease-in-out infinite}
+.calani .ca-armL{transform-origin:254px 57px;animation:caArmL 6s ease-in-out infinite}.calani .ca-armR{transform-origin:264px 69px;animation:caArmR 6s ease-in-out infinite}
+.calani .ca-needle{transform-origin:272px 40px;animation:caNeedle 6s ease-in-out infinite}.calani .ca-lever{transform-origin:250px 84px;animation:caLever 6s ease-in-out infinite}
+.calani .ca-read{animation:caRead 6s ease-in-out infinite}.calani .ca-1cm{animation:ca1cm 6s ease-in-out infinite}
+.calani .ca-cap text{opacity:0;animation:6s linear infinite}.calani .ca-cap .c1{animation-name:caC1}.calani .ca-cap .c2{animation-name:caC2}.calani .ca-cap .c3{animation-name:caC3}.calani .ca-cap .c4{animation-name:caC4}
+@keyframes caFold{0%,12%{transform:scaleY(.06)}25%,86%{transform:scaleY(1)}97%,100%{transform:scaleY(.06)}}
+@keyframes caThumb{0%,6%{transform:translate(-22px,62px)}13%{transform:translate(-14px,66px)}25%,86%{transform:none}97%,100%{transform:translate(-22px,62px)}}
+@keyframes caIdx{0%,6%{transform:translate(24px,62px)}13%{transform:translate(16px,66px)}25%,86%{transform:none}97%,100%{transform:translate(24px,62px)}}
+@keyframes caCal{0%,26%{transform:translate(120px,-30px);opacity:0}30%{opacity:1}42%,80%{transform:none;opacity:1}90%,100%{transform:translate(120px,-30px);opacity:0}}
+@keyframes caArmL{0%,42%{transform:rotate(-7deg)}50%,77%{transform:rotate(0)}83%,100%{transform:rotate(-7deg)}}
+@keyframes caArmR{0%,42%{transform:rotate(6deg)}50%,77%{transform:rotate(0)}83%,100%{transform:rotate(6deg)}}
+@keyframes caLever{0%,42%{transform:rotate(16deg)}50%,77%{transform:rotate(0)}83%,100%{transform:rotate(16deg)}}
+@keyframes caNeedle{0%,48%{transform:rotate(-135deg)}57%,77%{transform:rotate(-20deg)}85%,100%{transform:rotate(-135deg)}}
+@keyframes caRead{0%,64%{opacity:0;transform:translateY(6px)}68%,78%{opacity:1;transform:none}82%,100%{opacity:0}}
+@keyframes ca1cm{0%,30%{opacity:0}36%,50%{opacity:1}55%,100%{opacity:0}}
+@keyframes caC1{0%,25%{opacity:1}26%,100%{opacity:0}}@keyframes caC2{0%,25%{opacity:0}26%,49%{opacity:1}50%,100%{opacity:0}}@keyframes caC3{0%,49%{opacity:0}50%,79%{opacity:1}80%,100%{opacity:0}}@keyframes caC4{0%,79%{opacity:0}80%,100%{opacity:1}}
+:root.fxrest .calani *,:root.fxrest .cpulse,:root.fxrest .mt2.on .tape.front{animation-play-state:running!important}
 .sil{pointer-events:none}.mt2 .tape{pointer-events:stroke;stroke-linecap:round}.sil .silf{fill:var(--soft);stroke:var(--mute);stroke-width:1.6}.sil .sild{fill:none;stroke:var(--mute);stroke-width:1.1;opacity:.55;stroke-linecap:round}.sil .sildot{fill:var(--mute)}
 .cmark{stroke:var(--sun);stroke-width:4;stroke-linecap:round;opacity:.7}.cmark.on{opacity:1;stroke:var(--tom)}.clead{stroke:var(--tom);stroke-width:1.5;stroke-dasharray:3 3}
 .cinset .cbg{fill:var(--card);stroke:var(--tom);stroke-width:2.5}.cskin{fill:#f2c9b1;stroke:#d9a487;stroke-width:1.5}.cfold{fill:none;stroke:#d9a487;stroke-width:1.2}.cfing{fill:#e8b496;stroke:#c98d6d}.carm{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.cpad{fill:var(--tom)}.chinge{fill:var(--ink)}
@@ -650,7 +677,7 @@ details.card[open]>summary{margin-bottom:12px}
       <h3 class="ct">Body fat with calipers</h3>
       <div class="bfwrap">
         <div>
-          <div style="display:flex;gap:8px;align-items:center"><svg id="bfFig" viewBox="0 0 240 292" role="img" aria-label="Where to take each skinfold, front and back views" style="flex:1.6;min-width:0"></svg><svg id="bfZoom" viewBox="-52 -52 104 124" aria-label="Close-up: how to hold the caliper on the fold" style="flex:1;min-width:0"></svg></div>
+          <svg id="bfFig" viewBox="0 0 240 300" role="img" aria-label="Where to take each skinfold, front and back views"></svg><div class="calbox"><div id="bfZoom"></div><p id="bfZoomL" class="muted" style="font-size:13px;margin:6px 2px 0"></p></div>
           <ul class="howto" id="bfHow"></ul>
         </div>
         <form id="bfForm" class="bfform" autocomplete="off">
@@ -2948,12 +2975,6 @@ const INJ=[['lbelly','Left belly',70,146,'f'],['rbelly','Right belly',94,146,'f'
 const injSites=()=>(docs.get('injset')||{}).sites||['lbelly','rbelly','lthigh','rthigh'];
 function injHistory(){return all('dose').filter(([,d])=>d.site).map(([,d])=>d).sort((a,b)=>b.at-a.at)}
 function injNext(){const h=injHistory(),use=injSites();let best=null;for(const k of use){const l=h.find(d=>d.site===k),t=l?l.at:0;if(!best||t<best[1])best=[k,t]}return best&&best[0]}
-function injSvg(sel,interactive){const h=injHistory(),nx=injNext(),now=Date.now(),use=injSites();
-  let s=`<svg viewBox="0 0 330 280" class="injsvg">${bodySil(82,'front')}${bodySil(234,'back')}<text x="82" y="276" text-anchor="middle" class="ltx">Front</text><text x="234" y="276" text-anchor="middle" class="ltx">Back</text>`;
-  for(const[k,n,x0,y0,side]of INJ){const x=side==='b'?x0:x0,l=h.find(d=>d.site===k),days=l?Math.floor((now-l.at)/864e5):null,on=use.includes(k);
-    const cls=!on?'off':k===sel?'sel':k===nx?'next':days!=null&&days<7?'recent':'ok';
-    s+=`<g class="inj ${cls}" ${interactive&&on?`data-injs="${k}"`:''}><circle cx="${x}" cy="${y0}" r="${k===nx?13:10}"/>${days!=null&&on?`<text x="${x}" y="${y0+4}" text-anchor="middle">${days>99?'99+':days}</text>`:''}</g>`}
-  return s+'</svg>'}
 function renderInj(){const card=$('#injCard');if(!card)return;const meds=all('med').filter(([,m])=>m.kind==='inj');card.hidden=!meds.length;if(!meds.length)return;
   const h=injHistory(),nx=injNext(),N=Object.fromEntries(INJ.map(x=>[x[0],x[1]]));
   $('#injBody').innerHTML=`${injSvg(null,false)}
@@ -3008,55 +3029,77 @@ document.addEventListener('click',async e=>{const t=e.target;let b;
 });
 document.addEventListener('input',e=>{if(e.target.id==='repNotes'){clearTimeout(e.target._t);e.target._t=setTimeout(()=>{$('#repDoc').innerHTML=buildReport()},500)}});
 const REPCSS=`.repdoc{font:14px/1.5 system-ui,sans-serif;color:#222;max-width:760px;margin:0 auto;padding:8px}.repdoc h1{font-size:24px;margin:0}.repdoc h2{font-size:17px;margin:20px 0 6px;border-bottom:2px solid #ddd;padding-bottom:3px}.repdoc h3{font-size:15px;margin:10px 0 4px}.repdoc .rmeta,.repdoc .rnote{color:#666;font-size:12px}.repdoc .rt{border-collapse:collapse;width:100%;font-size:13px}.repdoc .rt td,.repdoc .rt th{border-bottom:1px solid #e5e5e5;padding:5px 6px;text-align:left;vertical-align:top}.repdoc .rt th{background:#f5f5f5}.repdoc .lsvg{width:100%;max-width:520px;height:auto;display:block}.repdoc .lband{fill:#2fb34422}.repdoc .lgrid{stroke:#e5e5e5}.repdoc .ltx{font-size:10px;fill:#777}.repdoc .lmark{stroke:#999;stroke-dasharray:3 3}.repdoc .lline{fill:none;stroke:#c0392b;stroke-width:2}.repdoc .ldot{fill:#c0392b}.repdoc .ldot.out{fill:#e67e22}.repdoc .rlab{break-inside:avoid}`;
-/* ---------- body silhouette (front/back), used by measurements and injection sites ---------- */
-function crPath(P,closed){let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;const n=P.length,g=i=>P[closed?(i+n)%n:Math.max(0,Math.min(n-1,i))];
-  for(let i=0;i<(closed?n:n-1);i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);
-    d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
-  return d+(closed?'Z':'')}
-function bodySil(cx,side,opt){
-  const p=(typeof P==='function'?P():{}),fem=p.sex==='f'||p.sex==='tw',W=fem?{sh:29,ws:19,hp:31,th:27}:{sh:33,ws:23,hp:27,th:25};
-  const R=[[6,47],[8,57],[W.sh-6,61],[W.sh,68],[W.sh+5,84],[W.sh+8,118],[W.sh+11,152],[W.sh+12,170],[W.sh+13,184],[W.sh+9,190],[W.sh+5,182],[W.sh+3,158],[W.sh,122],[W.sh-4,92],[W.sh-7,86],
-    [W.ws+(fem?1:2),112],[W.ws,130],[W.hp-2,152],[W.hp,166],[W.th,196],[W.th-6,224],[W.th-7,236],[W.th-5,250],[W.th-10,262],[W.th-6,268],[5,268],[6,258],[7,238],[6,226],[6,200],[3,180]];
-  const L=R.slice().reverse().map(([x,y])=>[cx-x,y]),Rr=R.map(([x,y])=>[cx+x,y]);
-  const outline=crPath([...Rr,[cx,178],...L],true);
-  let s=`<g class="sil"><ellipse cx="${cx}" cy="29" rx="14.5" ry="18" class="silf"/><path d="${outline}" class="silf"/>`;
-  if(side==='front')s+=`<path d="M${cx-W.sh+10} 70 Q${cx} 78 ${cx+W.sh-10} 70" class="sild"/>${fem?`<path d="M${cx-17} 92 q8 9 16 2 M${cx+1} 94 q8 7 16-2" class="sild"/>`:`<path d="M${cx-18} 94 q9 5 17 1 M${cx+1} 95 q9 4 17-1" class="sild"/>`}<circle cx="${cx}" cy="134" r="1.6" class="sildot"/><path d="M${cx-W.hp+6} 160 Q${cx} 182 ${cx+W.hp-6} 160" class="sild"/>`;
-  else s+=`<path d="M${cx} 62 V170" class="sild"/><path d="M${cx-20} 82 q7 14 16 14 M${cx+20} 82 q-7 14 -16 14" class="sild"/><path d="M${cx} 160 q-12 16 -24 8 M${cx} 160 q12 16 24 8" class="sild"/>`;
-  return s+'</g>'}
-/* ---------- skinfold guide: body with sites + animated caliper close-up ---------- */
-function caliperInset(k,cx,cy,r){const S=SITES[k],rot=S.dir==='v'?0:S.dir==='d'?(S.f==='back'?-40:40):90;
-  return`<g class="cinset" transform="translate(${cx} ${cy})"><circle r="${r}" class="cbg"/><g clip-path="url(#cclip)"><g transform="rotate(${rot})">
-    <path d="M-${r+20} 26 H-14 Q-12 26 -10 14 Q-8 -24 0 -26 Q8 -24 10 14 Q12 26 14 26 H${r+20} V${r+30} H-${r+20}Z" class="cskin"/>
-    <path d="M-5 -14 Q0 -6 5 -14" class="cfold"/>
-    <g class="cpinch"><ellipse cx="-15" cy="-20" rx="7" ry="10" class="cfing"/><ellipse cx="15" cy="-20" rx="7" ry="10" class="cfing"/></g>
-    <g class="cjaw l"><path d="M-12 4 L-26 -2 L30 -44" class="carm"/><rect x="-16" y="0" width="5" height="9" rx="1.5" class="cpad"/></g>
-    <g class="cjaw r"><path d="M12 4 L26 -2 L38 -36" class="carm"/><rect x="11" y="0" width="5" height="9" rx="1.5" class="cpad"/></g>
-    <circle cx="34" cy="-40" r="5" class="chinge"/></g></g>
-    <text y="${r+14}" text-anchor="middle" class="ltx">${S.dir==='v'?'Vertical fold':S.dir==='d'?'Diagonal fold':'Horizontal fold'}</text><text y="${r+25}" text-anchor="middle" class="ltx">jaws 1 cm below fingers</text></g>`}
+/* ---------- anatomical body figures (lib/body.json) ---------- */
+let BODY=null,bodyLoading=null;
+function loadBody(){if(BODY)return Promise.resolve(BODY);return bodyLoading||(bodyLoading=fetch('lib/body.json').then(r=>r.json()).then(j=>BODY=j))}
+const bodySex=()=>['f','tw'].includes(P().sex)?'f':'m';
+// A figure drawn into a box of the parent SVG. inner(k) returns extra markup in figure units (k = figure units per px).
+function bodyFig(side,x,y,w,h,inner){const G=BODY[bodySex()],V=G[side],b=V.box,pad=b[3]*.02,vb=[b[0]-pad,b[1]-pad,b[2]+pad*2,b[3]+pad*2],k=Math.max(vb[2]/w,vb[3]/h);
+  let s=`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid meet" class="bfig"><path d="${V.outline}" class="bout"/>`;
+  for(const[sl,ps]of V.parts)for(const p of ps)s+=`<path d="${p}" class="${sl==='hair'?'bhair':sl==='head'?'bhead':'bmus'}"/>`;
+  return s+(inner?inner(k,G):'')+'</svg>'}
+const mk=(k,cx,cy,n,cls,attr)=>`<g class="${cls}" ${attr||''}><circle cx="${cx}" cy="${cy}" r="${7.5*k}" stroke-width="${1.6*k}"/><text x="${cx}" y="${cy+3*k}" style="font-size:${8.5*k}px" text-anchor="middle">${n}</text></g>`;
+/* skinfold sites */
 function drawFig(active){
-  const sites=bfSites(),k=active||sites[0];
-  let s=bodySil(62,'front')+bodySil(178,'back')+`<text x="62" y="286" text-anchor="middle" class="ltx">Front</text><text x="178" y="286" text-anchor="middle" class="ltx">Back</text>`;
-  const pos=key=>{const S=SITES[key],front=S.f==='front';return front?[62+(S.x-75)*.9,S.y*.93]:[178+(S.x-225)*.9,S.y*.93]};
-  sites.forEach((key,i)=>{const S=SITES[key],[x,y]=pos(key),on=key===k,l=S.dir==='v'?`M${x} ${y-11}v22`:`M${x-8} ${y-8}l16 16`;
-    s+=`<path d="${l}" class="cmark${on?' on':''}"/><g class="site${on?' on':''}" data-site="${key}"><circle cx="${x}" cy="${y}" r="${on?11:9}"/><text x="${x}" y="${y+4}" text-anchor="middle">${i+1}</text></g>`});
-  $('#bfFig').setAttribute('viewBox','0 0 240 292');$('#bfFig').innerHTML=s;
-  const z=$('#bfZoom');if(z)z.innerHTML=`<defs><clipPath id="cclip"><circle r="46"/></clipPath></defs>`+caliperInset(k,0,0,46);
-  const p=P();
-  $('#bfHow').innerHTML=sites.map((key,i)=>{const S=SITES[key],h=typeof S.how==='string'?S.how:S.how[p.sex==='f'||p.sex==='tw'?'f':'m'];return`<li data-how="${key}" class="${key===k?'on':''}"><b>${i+1}. ${esc(S.n)}</b>${esc(h)}</li>`}).join('')+
-    `<li class="steps"><b>Each site in 4 steps</b>1. Pinch the skin and fat between thumb and finger, 8 cm apart, and lift it away from the muscle. 2. Put the caliper jaws 1 cm from your fingers, halfway down the fold. 3. Let go of the trigger, wait 2 seconds, read the mm. 4. Measure each site 2–3 times and use the average.</li>`;
+  const sites=bfSites(),k0=active||sites[0];
+  if(!BODY){loadBody().then(()=>drawFig(active));return}
+  const draw=side=>(k,G)=>sites.map((key,i)=>{const f=G.fold[key];if(!f||f[0]!==side)return'';const[,x,y,dir]=f,on=key===k0,L=16*k;
+    const line=dir==='v'?`M${x} ${y-L}V${y+L}`:`M${x-L*.7} ${y-L*.7}L${x+L*.7} ${y+L*.7}`;
+    return`<path d="${line}" class="cmark${on?' on':''}" stroke-width="${(on?4:3)*k}"/>${on?`<circle cx="${x}" cy="${y}" r="${15*k}" class="cpulse" stroke-width="${2*k}"/>`:''}${mk(k*.85,x,y,i+1,'site'+(on?' on':''),`data-site="${key}"`)}`}).join('');
+  $('#bfFig').setAttribute('viewBox','0 0 240 300');
+  $('#bfFig').innerHTML=bodyFig('front',0,0,120,286,draw('front'))+bodyFig('back',120,0,120,286,draw('back'))+`<text x="60" y="298" text-anchor="middle" class="ltx">Front</text><text x="180" y="298" text-anchor="middle" class="ltx">Back</text>`;
+  const S=SITES[k0],p=P(),dirTxt=S.dir==='v'?'vertical':S.dir==='d'?'diagonal':'horizontal';
+  $('#bfHow').innerHTML=sites.map((key,i)=>{const T=SITES[key],h=typeof T.how==='string'?T.how:T.how[p.sex==='f'||p.sex==='tw'?'f':'m'];return`<li data-how="${key}" class="${key===k0?'on':''}"><b>${i+1}. ${esc(T.n)} <span class="fdir">${T.dir==='v'?'│ vertical fold':'╲ diagonal fold'}</span></b>${esc(h)}</li>`}).join('');
+  const z=$('#bfZoom');if(z&&!z.dataset.done){z.innerHTML=CALANI;z.dataset.done=1}
+  const zl=$('#bfZoomL');if(zl)zl.textContent=`${S.n}: pinch a ${dirTxt} fold, measure on the right side of your body.`;
 }
-/* ---------- tape guide: body with animated tape + close-up ---------- */
-const MPOS2={neck:[0,53,9,'f'],shoulders:[0,70,37,'f'],chest:[0,93,29,'f'],waist:[0,128,21,'f'],hips:[0,164,31,'f'],thigh:[16,196,13,'f'],arm:[39,100,7,'f']};
+/* tape measurements */
 function drawMFig(active){
-  const cx=100,k=active||'waist',fem=['f','tw'].includes(P().sex);
-  let s=bodySil(cx,'front');
-  MS.forEach(([key],i)=>{let[dx,cy,rx]=MPOS2[key];if(fem&&key==='hips')rx+=3;if(fem&&key==='waist')rx-=2;const x=cx+dx,on=key===k,bx=dx>0?x+rx+12:x-rx-12;
-    s+=`<g class="mt2${on?' on':''}" data-ms="${key}"><ellipse cx="${x}" cy="${cy}" rx="${rx}" ry="${Math.max(2.5,rx*.18)}" class="tape back"/><path d="M${x-rx} ${cy} A${rx} ${Math.max(2.5,rx*.18)} 0 0 0 ${x+rx} ${cy}" class="tape front"/><circle cx="${bx}" cy="${cy}" r="9"/><text x="${bx}" y="${cy+4}" text-anchor="middle">${i+1}</text></g>`});
-  $('#mFig').setAttribute('viewBox','0 0 200 300');$('#mFig').innerHTML=s;
-  const i=MS.findIndex(m=>m[0]===k),TIPX={waist:'Tape level all round, snug but not pressing in. Read it after a normal breath out.',hips:'Check in a mirror that the tape is level across the back.',chest:'Tape level across the back, under the armpits.',shoulders:'Over the widest bony point of each shoulder.',arm:'Arm relaxed and hanging, tape at right angles to the arm.',thigh:'Weight on both legs, tape level, not tilted.',neck:'Tape just below the larynx, sloping slightly down at the front is fine.'};
+  const k0=active||'waist';if(!BODY){loadBody().then(()=>drawMFig(active));return}
+  const inner=(k,G)=>MS.map(([key],i)=>{const t=G.tape[key];if(!t)return'';const[cx,cy,hw]=t,on=key===k0,ry=Math.max(3*k,hw*.16),bx=key==='arm'||key==='thigh'?cx-hw-11*k:cx+hw+11*k;
+    return`<g class="mt2${on?' on':''}" data-ms="${key}"><ellipse cx="${cx}" cy="${cy}" rx="${hw}" ry="${ry}" class="tape back" stroke-width="${(on?3:2)*k}"/><path d="M${cx-hw} ${cy} A${hw} ${ry} 0 0 0 ${cx+hw} ${cy}" class="tape front" stroke-width="${(on?4.5:3)*k}" stroke-dasharray="${on?`${7*k} ${4*k}`:'none'}"/>${mk(k,bx,cy,i+1,'mtn')}</g>`}).join('');
+  $('#mFig').setAttribute('viewBox','0 0 200 300');$('#mFig').innerHTML=bodyFig('front',10,2,180,296,inner);
+  const i=MS.findIndex(m=>m[0]===k0),TIPX={waist:'Tape level all round, snug but not pressing in. Read it after a normal breath out.',hips:'Check in a mirror that the tape is level across the back.',chest:'Tape level across the back, under the armpits.',shoulders:'Over the widest bony point of each shoulder.',arm:'Arm relaxed and hanging, tape at right angles to the arm.',thigh:'Weight on both legs, tape level, not tilted.',neck:'Tape just below the larynx, sloping slightly down at the front is fine.'};
   $('#mHow').innerHTML=`<div class="mcard"><svg viewBox="0 0 120 70" class="tapeani" aria-hidden="true"><rect x="10" y="14" width="100" height="42" rx="21" class="tbody"/><path d="M14 35 H106" class="tline"/><g class="tick">${Array.from({length:10},(_,j)=>`<line x1="${18+j*9}" y1="29" x2="${18+j*9}" y2="${j%2?33:37}"/>`).join('')}</g><circle cx="60" cy="35" r="3" class="tlvl"/></svg>
-    <b style="display:block;font-size:15px">${i+1}. ${esc(MS[i][1])}</b>${esc(MTIP[k])}<div class="muted" style="font-size:13px;margin-top:4px">${esc(TIPX[k]||'')}</div></div><div class="muted" style="font-size:13px">Tap a number on the figure or a box below. Measure at the same time of day, ideally in the morning.</div>`;
+    <b style="display:block;font-size:15px">${i+1}. ${esc(MS[i][1])}</b>${esc(MTIP[k0])}<div class="muted" style="font-size:13px;margin-top:4px">${esc(TIPX[k0]||'')}</div></div><div class="muted" style="font-size:13px">Tap a number on the figure or a box below. Measure at the same time of day, ideally in the morning.</div>`;
 }
+/* injection sites */
+function injSvg(sel,interactive){
+  if(!BODY){loadBody().then(()=>{renderInj();if(injFor)drawAsk()});return'<p class="muted">Loading…</p>'}
+  const h=injHistory(),nx=injNext(),now=Date.now(),use=injSites();
+  const inner=side=>(k,G)=>INJ.map(([key])=>{const p=G.inj[key];if(!p||p[0]!==side)return'';const l=h.find(d=>d.site===key),days=l?Math.floor((now-l.at)/864e5):null,on=use.includes(key);
+    const cls=!on?'off':key===sel?'sel':key===nx?'next':days!=null&&days<7?'recent':'ok';
+    return`<g class="inj ${cls}" ${interactive&&on?`data-injs="${key}"`:''}><circle cx="${p[1]}" cy="${p[2]}" r="${(key===nx?10:8.5)*k}" stroke-width="${(key===nx?2.5:1.6)*k}"/>${days!=null&&on?`<text x="${p[1]}" y="${p[2]+3.2*k}" style="font-size:${8.5*k}px" text-anchor="middle">${days>99?'99+':days}</text>`:''}</g>`}).join('');
+  return`<svg viewBox="0 0 300 300" class="injsvg">${bodyFig('front',0,0,150,284,inner('front'))}${bodyFig('back',150,0,150,284,inner('back'))}<text x="75" y="297" text-anchor="middle" class="ltx">Front</text><text x="225" y="297" text-anchor="middle" class="ltx">Back</text></svg>`}
+/* caliper technique animation: cross-section of a skinfold being measured */
+const CALANI=(()=>{const tk=Array.from({length:13},(_,i)=>{const a=(-135+i*22.5)*Math.PI/180;return`<line x1="${(272+19*Math.sin(a)).toFixed(1)}" y1="${(40-19*Math.cos(a)).toFixed(1)}" x2="${(272+(i%2?22:24)*Math.sin(a)).toFixed(1)}" y2="${(40-(i%2?22:24)*Math.cos(a)).toFixed(1)}"/>`}).join('');
+return`<svg viewBox="0 0 320 200" class="calani" role="img" aria-label="Animation, cross-section of the skin: pinch and lift skin and fat away from the muscle, put the caliper jaws 1 cm below your fingers, wait 2 seconds and read the dial, then release">
+<defs><linearGradient id="caFat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9c35e"/><stop offset=".45" stop-color="#f7dc8c"/><stop offset="1" stop-color="#e2b752"/></linearGradient>
+<linearGradient id="caHand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c9ad"/><stop offset="1" stop-color="#d89b7b"/></linearGradient>
+<linearGradient id="caMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset=".5" stop-color="#b9c0c7"/><stop offset="1" stop-color="#858d96"/></linearGradient>
+<pattern id="caMus" width="10" height="6" patternUnits="userSpaceOnUse"><rect width="10" height="6" fill="#c4584b"/><path d="M0 3 H10" stroke="#a8443a" stroke-width="1"/></pattern>
+<clipPath id="caClip"><rect width="320" height="170" rx="14"/></clipPath></defs>
+<rect width="320" height="200" rx="14" fill="#f6f1ec"/>
+<g clip-path="url(#caClip)"><g transform="translate(0,-8)">
+<rect y="156" width="320" height="20" fill="url(#caMus)"/><rect y="133" width="320" height="24" fill="#f4d67e"/>
+<g fill="#eac06a" opacity=".8"><ellipse cx="30" cy="145" rx="9" ry="5"/><ellipse cx="62" cy="147" rx="8" ry="5"/><ellipse cx="250" cy="144" rx="9" ry="5"/><ellipse cx="288" cy="147" rx="8" ry="5"/></g>
+<rect y="128" width="320" height="6" fill="#e5ad90"/>
+<text x="312" y="124" text-anchor="end" class="ca-lbl">skin</text><text x="312" y="150" text-anchor="end" class="ca-lbl">fat</text><text x="312" y="169" text-anchor="end" class="ca-lbl" fill="#fff">muscle (stays down)</text>
+<g class="ca-cal"><g class="ca-armL"><path d="M252 52 L148 86 L141 87 L141 97 L149 96 L256 62Z" fill="url(#caMetal)" stroke="#6c737b" stroke-width=".8"/><rect x="135" y="85" width="9" height="14" rx="3" fill="#33383d"/></g></g>
+<g class="ca-hand"><path d="M54 -6 C86 8 120 4 150 16 C172 24 190 38 192 58 C193 66 186 70 181 64 C178 48 166 36 148 32 C132 29 116 30 100 34 Z" fill="url(#caHand)" stroke="#c98d6d"/><ellipse cx="185" cy="62" rx="5" ry="4" fill="#f8e5d8" stroke="#d9a487" stroke-width=".8"/></g>
+<g class="ca-fold"><path d="M92 131 C122 131 136 122 140 100 C143 74 146 46 160 46 C174 46 177 74 180 100 C184 122 198 131 228 131 Z" fill="url(#caFat)" stroke="#e5ad90" stroke-width="5" stroke-linejoin="round"/><path d="M160 52 V128" stroke="#e5ad90" stroke-width="2.5"/><path d="M151 58 C148 80 147 105 145 122" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/></g>
+<g class="ca-thumb"><path d="M20 30 C60 28 100 40 128 52 C136 55 140 60 138 66 C136 71 130 72 125 69 C102 58 70 52 30 58 Z" fill="url(#caHand)" stroke="#c98d6d"/><ellipse cx="133" cy="63" rx="5" ry="4" fill="#f8e5d8" stroke="#d9a487" stroke-width=".8" transform="rotate(25 133 63)"/></g>
+<g class="ca-1cm"><path d="M126 70 V92" stroke="#d2412c" stroke-width="1.6" stroke-dasharray="2.5 2"/><path d="M122 70 h8 M122 92 h8" stroke="#d2412c" stroke-width="1.6"/><text x="119" y="85" text-anchor="end" font-size="12" font-weight="700" fill="#b33a28">1 cm</text></g>
+<g class="ca-cal"><g class="ca-armR"><path d="M262 64 L190 88 L183 89 L183 99 L191 98 L266 74Z" fill="url(#caMetal)" stroke="#6c737b" stroke-width=".8"/><rect x="180" y="87" width="9" height="14" rx="3" fill="#33383d"/></g>
+<path d="M250 30 h40 a10 10 0 0 1 10 10 v34 a10 10 0 0 1 -10 10 h-40 a10 10 0 0 1 -10 -10 v-34 a10 10 0 0 1 10 -10z" fill="#2f3337"/>
+<path d="M268 84 l14 34 h-18 l-10 -34z" fill="#3d4348"/><g class="ca-lever"><path d="M254 84 l2 32 h-12 l-4 -32z" fill="#50575e"/></g>
+<circle cx="272" cy="40" r="26" fill="#fff" stroke="#a7aeb6" stroke-width="2"/><g stroke="#444" stroke-width="1.1">${tk}</g>
+<g class="ca-needle"><line x1="272" y1="40" x2="272" y2="20" stroke="#e5533d" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="272" cy="40" r="3.2" fill="#2f3337"/></g>
+<g class="ca-read"><rect x="196" y="98" width="70" height="26" rx="13" fill="#2f3337"/><text x="231" y="116" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">12 mm</text></g>
+</g></g>
+<g class="ca-cap" font-size="13" font-weight="700" fill="#3a2a24"><text x="10" y="190" class="c1">1. Pinch skin + fat, lift it off the muscle</text><text x="10" y="190" class="c2">2. Jaws 1 cm below your fingers, halfway down</text><text x="10" y="190" class="c3">3. Keep pinching, read the dial after 2 s</text><text x="10" y="190" class="c4">4. Open the jaws, let go. Repeat 2–3 times</text></g>
+</svg>`})();
+
 
 document.addEventListener('click',e=>{const tk=e.target.closest('[data-take]');if(!tk)return;const m=docs.get(tk.dataset.take);if(m&&m.kind==='inj'){e.stopImmediatePropagation();e.preventDefault();askSite(tk.dataset.take)}},true);
 const _repSt=document.createElement('style');_repSt.textContent=REPCSS+`@media print{body>*:not(#repOv){display:none!important}#repOv{position:static!important;inset:auto!important;background:#fff!important;overflow:visible!important}#repOv .ohead,#repOv .noprint{display:none!important}#repOv>div{overflow:visible!important;padding:0!important}@page{margin:14mm}}`;document.head.appendChild(_repSt);
