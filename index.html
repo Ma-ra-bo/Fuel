@@ -1875,6 +1875,7 @@ function renderBody(){
   $('#bmiTxt').textContent=p.height&&kg?`BMI ${w1(kg/((p.height/100)**2))}. BMI doesn't tell fat from muscle, so body fat % is a better guide.`:'Add your height and a weigh-in to see your BMI.';
   const sitesNow=[...document.querySelectorAll('#bfSites input')].map(i=>i.dataset.k).join();
   if(sitesNow!==bfSites().join())bfFields();
+  if(figSex!==bodySex()){figSex=bodySex();drawFig(null);drawMFig(mFigKey);renderInj()}
   const list=all('bf').map(([id,d])=>({id,...d})).sort((x,y)=>x.date<y.date?1:-1);
   $('#bfList').innerHTML=list.length?list.slice(0,20).map(b=>`<li><span class="nm">${esc(dayName(b.date))}<div class="muted" style="font-size:13px">${esc(b.method)}-site · ${esc(fmt(b.sum))} mm total</div></span><span class="kc">${esc(w1(b.pct))}%</span><button class="del" data-del="${esc(b.id)}" aria-label="Remove measurement">×</button></li>`).join(''):`<li class="empty">No measurements yet.</li>`;
 }
@@ -3198,8 +3199,9 @@ function drawFig(active){
   const zl=$('#bfZoomL');if(zl)zl.textContent=`${S.n}: pinch a ${dirTxt} fold, measure on the right side of your body.`;
 }
 /* tape measurements */
+let figSex=null,mFigKey=null;
 function drawMFig(active){
-  const k0=active||'waist';if(!BODY){loadBody().then(()=>drawMFig(active));return}
+  const k0=active||mFigKey||'waist';mFigKey=k0;if(!BODY){loadBody().then(()=>drawMFig(active));return}
   const inner=(k,G)=>MS.map(([key],i)=>{const t=G.tape[key];if(!t)return'';const[cx,cy,hw]=t,on=key===k0,ry=Math.max(3*k,hw*.16),bx=key==='arm'||key==='thigh'?cx-hw-11*k:cx+hw+11*k;
     return`<g class="mt2${on?' on':''}" data-ms="${key}"><ellipse cx="${cx}" cy="${cy}" rx="${hw}" ry="${ry}" class="tape back" stroke-width="${(on?3:2)*k}"/><path d="M${cx-hw} ${cy} A${hw} ${ry} 0 0 0 ${cx+hw} ${cy}" class="tape front" stroke-width="${(on?4.5:3)*k}" stroke-dasharray="${on?`${7*k} ${4*k}`:'none'}"/>${mk(k,bx,cy,i+1,'mtn')}</g>`}).join('');
   $('#mFig').setAttribute('viewBox','0 0 200 300');$('#mFig').innerHTML=bodyFig('front',10,2,180,296,inner);
