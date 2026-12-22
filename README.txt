@@ -172,6 +172,16 @@ TIPS
   200 easy, tasty treats (burgers, pizza, pasta, Asian and Mexican favourites,
   Lithuanian classics, snacks and desserts), each with a full cooking-mode
   guide. They never appear in your everyday suggestions or auto meal plans.
+- Copy a meal: "Copy yesterday" or "Copy…" on any meal copies food from any of
+  the last 30 days into today.
+- Recipes: change the number of servings (amounts scale), rate recipes, keep
+  notes, and find them again under "Cook again". "What's in my fridge" shows
+  what you can make with what you have and adds missing items to your list.
+- Hands-free cooking: in cooking mode tap 🔊 to hear each step, and 🎤 to say
+  "next", "back", "repeat" or "start timer" (voice commands need internet).
+- Dark mode: follow your phone, always on, or only in the evening (Settings).
+- Photos: compare any two progress photos with a before/after slider.
+- Optional "forgot to log?" reminders at the times you choose.
 - Reminders: Plan > Meds > Water & medication reminders. Tap "Allow
   notifications" once. Water reminders run every 1-3 hours between the times
   you pick and stop when you reach your goal. Medication reminders come at the

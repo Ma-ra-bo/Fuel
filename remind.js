@@ -7,8 +7,8 @@
   const mins=s=>{const[h,m]=String(s||'0:0').split(':').map(Number);return h*60+(m||0)};
   const intv=m=>m.sched==='daily'?1:m.sched==='weekly'?7:m.sched==='every'?Math.max(2,+m.every||2):0;
   const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
-  const RDEF={water:{on:false,every:90,from:'08:00',to:'21:00',stop:true},meds:true,appt:'1h'};
-  function settings(docs){const r=docs.get('remind')||{};return{...RDEF,...r,water:{...RDEF.water,...(r.water||{})}}}
+  const RDEF={water:{on:false,every:90,from:'08:00',to:'21:00',stop:true},meds:true,appt:'1h',log:{on:false,times:['14:00','20:00']}};
+  function settings(docs){const r=docs.get('remind')||{};return{...RDEF,...r,water:{...RDEF.water,...(r.water||{})},log:{...RDEF.log,...(r.log||{})}}}
   const DAY=864e5;
   // All the times of day a medication is due ("morning and evening" = two times).
   function medTimes(m){const t=(m.times&&m.times.length?m.times:[m.time||'09:00']).filter(Boolean);return[...new Set(t)].sort()}
@@ -55,6 +55,10 @@
       if(s!=null&&!fired[k]&&!(w.stop&&n>=goal)&&!recent){fired[k]=now;
         out.push({tag:'water',title:'Time for some water',body:n>=goal?`You’ve had ${n} glasses today, goal reached. Keep it up.`:`${n} of ${goal} glasses so far today.`,data:{kind:'water'},actions:[{action:'water',title:'+1 glass'}]})}
     }
+    // "forgot to log?" check at the chosen times, only if nothing was logged in the 4 hours before
+    if(R.log&&R.log.on){const nowM=(now-parse(today).getTime())/6e4;let last=0,nT=0;for(const[,d]of docs)if(d&&d.type==='food'&&d.date===today){nT++;if((d.t||0)>last)last=d.t||0}
+      for(const t of R.log.times||[]){const s=mins(t),k=`log@${today}@${t}`;if(nowM>=s&&nowM-s<90&&!fired[k]&&now-last>4*36e5){fired[k]=now;
+        out.push({tag:'log',title:nT?'Forgot to log?':'Nothing logged yet today',body:nT?`Your last entry was at ${hm(last)}. Tap to add what you’ve eaten.`:'Tap to add what you’ve eaten so far.',data:{kind:'log'},actions:[{action:'food',title:'Log food'}]})}}}
     // weekly backup reminder (daytime only)
     const bk=(docs.get('meta_backup')||{}).at||0,hr=new Date(now).getHours();let nf=0;for(const[,d]of docs)if(d&&d.type==='food'){if(++nf>=5)break}
     if(R.backup!==false&&nf>=5&&now-bk>7*864e5&&hr>=10&&hr<20&&!(fired.bk&&now-fired.bk<7*864e5)){fired.bk=now;
