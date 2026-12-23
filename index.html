@@ -47,6 +47,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+#scan:has(>#scanImg[hidden]){grid-template-columns:minmax(0,1fr)}
+#scanMsg{display:grid;gap:6px}.scname{font:700 17px var(--fh);line-height:1.25}.scchips{display:flex;flex-wrap:wrap;gap:6px}.scchip{font-size:13px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+#scanMsg small{font-size:13px}#scanTot{margin:10px 0 8px;font-size:15px}#scanAddRow .primary{min-height:48px}
 .dymini{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;cursor:pointer}.dymini>span:first-child{font-size:24px}.dymini>span:nth-child(2){flex:1;display:grid}.dymini b{font-size:15px}.dymini small{font-size:13px;color:var(--mute)}.dymini>span:last-child{font-size:24px;color:var(--mute)}
 .dymeals .dyml{display:flex;align-items:center;gap:8px}.dyml .nm{flex:1;display:grid;gap:1px}.dyml small{font-size:12px;color:var(--mute)}.dyml .fbtn{text-align:left;font-size:15px}.dyact{display:flex;gap:6px;flex:none}.dyact .ghostbtn{min-width:40px;padding:6px 8px}.dyact .primary{min-height:40px;padding:6px 12px}.dyok{font-size:13px;font-weight:700;color:#2fb344}.dyempty .nm span{font-size:14px}
 details.sec>summary{display:flex;align-items:center;gap:8px}details.sec>summary .sct{flex:none;display:flex;align-items:center;gap:6px}details.sec>summary .sct small{font:500 13px var(--fb);color:var(--mute)}
@@ -584,6 +587,7 @@ details.card[open]>summary{margin-bottom:12px}
             <label>Amount<input id="aQty" type="number" inputmode="decimal" min="0" step="any" value="1"></label>
             <label>Unit<select id="aUnit"></select></label>
           </div>
+          <div id="scanAddRow" hidden><p id="scanTot"></p><div style="display:flex;gap:8px"><button type="button" class="primary" id="scanAdd" style="flex:1"></button><button type="button" class="ghostbtn" id="scanEdit" style="flex:none">Edit</button></div></div>
         </div>
       </div>
       <div class="chips" id="recent" style="margin-top:10px"></div>
@@ -1683,11 +1687,20 @@ function applyAmount(){
   const gr=u==='serv'?(label.serving_size||0)*q:u==='g'?q:u==='pack'?(label.package_size||0)*q:0;labelG=gr;
   const mm=v=>v!=null&&gr?Math.round(v*gr/10)/10:'';
   $('#fCarb').value=mm(label.carbs_100);$('#fFat').value=mm(label.fat_100);$('#fFib').value=mm(label.nut&&label.nut.fibre);
+  scanTotDraw();
 }
+function scanTotDraw(){const t=$('#scanTot');if(!t)return;const k=$('#fKcal').value,p=$('#fProt').value,mn=(MEALS.find(m=>m[0]===curMeal)||[0,'your log'])[1];
+  t.innerHTML=k!==''?`That’s <b>${fmt(+k)} kcal</b>${p!==''?` · <b>${w1(+p)} g</b> protein`:''}`:'';
+  $('#scanAdd').textContent=`Add to ${mn.toLowerCase()}`}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#scanAdd')){if(!$('#fName').value.trim()){$('#manDet').open=true;$('#fName').focus();toast('Type the food name first');return}
+    if($('#fKcal').value===''){$('#manDet').open=true;$('#fKcal').focus();return}$('#addForm').requestSubmit();return}
+  if(e.target.closest('#scanEdit')){$('#manDet').open=true;$('#manDet').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(e.target.closest('[data-meal]'))setTimeout(scanTotDraw,0)});
 async function scan(file){
   if(!file||ocrBusy)return;
   ocrBusy=true;label=null;
-  if(scanMode==='rate')openRate();else{$('#scan').hidden=false;$('#amt').hidden=true;$('#scanImg').hidden=false;$('#scanImg').src=URL.createObjectURL(file)}
+  if(scanMode==='rate')openRate();else{$('#scan').hidden=false;$('#amt').hidden=true;$('#scanAddRow').hidden=true;$('#scanImg').hidden=false;$('#scanImg').src=URL.createObjectURL(file)}
   smsg('Reading label…');
   try{
     const [img,w]=await Promise.all([prep(file),getOcr()]);
@@ -2142,8 +2155,10 @@ function showLabel(r,src){
   if(r.kcal_100!=null)bits.push(`${fmt(r.kcal_100)} kcal / 100 ${r.base}`);
   if(r.protein_100!=null)bits.push(`${w1(r.protein_100)} g protein / 100 ${r.base}`);
   if(r.kcal_serving!=null)bits.push(`${fmt(r.kcal_serving)} kcal / serving`);
-  if(src==='barcode'){$('#fName').value=r.name||'';$('#scanMsg').textContent=`${r.name}: ${bits.join(' · ')}. Pick how much you ate, check, then tap Add.`}
-  else{$('#scanMsg').textContent=`Found: ${bits.join(' · ')}. Check these against the label, type the food name, and pick how much you ate.`;if(!$('#fName').value)$('#fName').focus()}
+  const chips=bits.map(b=>`<span class="scchip">${esc(b)}</span>`).join('');
+  if(src==='barcode'){$('#fName').value=r.name||'';$('#scanMsg').innerHTML=`<b class="scname">${esc(r.name||'Scanned product')}</b><div class="scchips">${chips}</div><small class="muted">Choose how much you ate, then tap Add.</small>`}
+  else{$('#scanMsg').innerHTML=`<b class="scname">Label found</b><div class="scchips">${chips}</div><small class="muted">Check these against the label, type the food name below and choose how much you ate.</small>`;$('#manDet').open=true;if(!$('#fName').value)setTimeout(()=>$('#fName').focus(),50)}
+  $('#scanAddRow').hidden=false;
   applyAmount();
 }
 
@@ -3834,7 +3849,7 @@ function closeBc(){
 function gotCode(c){bcBusy=true;try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}closeBc();lookup(String(c).replace(/\D/g,''))}
 async function lookup(code){
   if(!code||code.length<6){toast('That doesn’t look like a barcode');return}
-  label=null;if(scanMode==='rate')openRate();else{$('#scan').hidden=false;$('#scanImg').hidden=true;$('#amt').hidden=true}smsg(`Looking up ${code}…`);
+  label=null;if(scanMode==='rate')openRate();else{$('#scan').hidden=false;$('#scanImg').hidden=true;$('#amt').hidden=true;$('#scanAddRow').hidden=true}smsg(`Looking up ${code}…`);
   const cached=docs.get('bc_'+code);
   if(cached&&cached.label&&(cached.label.nut||scanMode!=='rate'||navigator.onLine===false)){showLabel(cached.label,'barcode');return}
   if(navigator.onLine===false){smsg('You’re offline. Barcode lookups need internet unless you’ve scanned this product before. Try Read label instead.');return}
